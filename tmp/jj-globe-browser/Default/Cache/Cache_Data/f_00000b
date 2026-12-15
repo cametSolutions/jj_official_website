@@ -1,0 +1,341 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/src/components/Footer.jsx");import __vite__cjsImport0_react_jsxDevRuntime from "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=b7658f9c"; const jsxDEV = __vite__cjsImport0_react_jsxDevRuntime["jsxDEV"];
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScope;
+let prevRefreshReg;
+let prevRefreshSig;
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+  prevRefreshReg = window.$RefreshReg$;
+  prevRefreshSig = window.$RefreshSig$;
+  window.$RefreshReg$ = RefreshRuntime.getRefreshReg("C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx");
+  window.$RefreshSig$ = RefreshRuntime.createSignatureFunctionForTransform;
+}
+import __vite__cjsImport3_reactRouterDom from "/node_modules/.vite/deps/react-router-dom.js?v=b7658f9c"; const Link = __vite__cjsImport3_reactRouterDom["Link"];
+import { Facebook, Instagram, Linkedin, Twitter } from "/node_modules/.vite/deps/lucide-react.js?v=b7658f9c";
+import "/src/components/footer.css?t=1796983549936";
+const website = "https://jjinternationalinstruments.com";
+const overseasEmail = "info@myjjonline.com";
+const quotePhones = [
+  ["+91 480 273 5959", "+914802735959"],
+  ["+91 480 273 5858", "+914802735858"]
+];
+const offices = [
+  {
+    title: "Corporate office",
+    company: "International Instruments",
+    address: "Kinfra Park P.O., Koratty, Thrissur District, Kerala, India 680 309",
+    phones: [["+91 94970 77 555", "+919497077555"], ["+91 98465 86 556", "+919846586556"]],
+    path: "/new-corporate-office-showroom/"
+  },
+  {
+    title: "Oman office",
+    company: "International Instruments",
+    address: "P.O. Box 487, P.C. 122, Building No. 579, Street No. 7723, Maabala Industrial Area, Muscat, Oman",
+    phones: [["+968 9905 3791", "+96899053791"]]
+  },
+  {
+    title: "USA office",
+    company: "International Instruments LLC",
+    address: "1000 Centre Green Way, Suite 200, Cary, NC 27513",
+    phones: [["+1 919 467 5278", "+19194675278"]]
+  },
+  {
+    title: "UAE office",
+    company: "International Instruments",
+    address: "Al Shmookh Building, UAQ Free Trade Zone, Umm Al Quwain, UAE",
+    phones: [["+971 50 757 1358", "+971507571358"]]
+  }
+];
+function Phones({ numbers }) {
+  return numbers.map(([label, number]) => /* @__PURE__ */ jsxDEV("a", { href: `tel:${number}`, children: label }, number, false, {
+    fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+    lineNumber: 59,
+    columnNumber: 43
+  }, this));
+}
+_c = Phones;
+function Email({ address }) {
+  return /* @__PURE__ */ jsxDEV("a", { href: `mailto:${address}`, children: address }, void 0, false, {
+    fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+    lineNumber: 63,
+    columnNumber: 10
+  }, this);
+}
+_c2 = Email;
+export default function Footer() {
+  return /* @__PURE__ */ jsxDEV("footer", { className: "jj-footer", children: [
+    /* @__PURE__ */ jsxDEV("div", { className: "wrap jj-footer-quote", children: [
+      /* @__PURE__ */ jsxDEV(Link, { className: "button", to: "/contact", children: "Get a quote" }, void 0, false, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+        lineNumber: 69,
+        columnNumber: 7
+      }, this),
+      /* @__PURE__ */ jsxDEV("div", { children: /* @__PURE__ */ jsxDEV(Phones, { numbers: quotePhones }, void 0, false, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+        lineNumber: 70,
+        columnNumber: 12
+      }, this) }, void 0, false, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+        lineNumber: 70,
+        columnNumber: 7
+      }, this)
+    ] }, void 0, true, {
+      fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+      lineNumber: 68,
+      columnNumber: 5
+    }, this),
+    /* @__PURE__ */ jsxDEV("div", { className: "wrap jj-footer-offices", children: offices.map((office, index) => /* @__PURE__ */ jsxDEV("section", { children: [
+      /* @__PURE__ */ jsxDEV("h2", { children: office.title }, void 0, false, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+        lineNumber: 74,
+        columnNumber: 9
+      }, this),
+      /* @__PURE__ */ jsxDEV("address", { children: [
+        /* @__PURE__ */ jsxDEV("strong", { children: office.company }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+          lineNumber: 76,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ jsxDEV("p", { children: office.path ? /* @__PURE__ */ jsxDEV("a", { href: website + office.path, children: office.address }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+          lineNumber: 77,
+          columnNumber: 29
+        }, this) : office.address }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+          lineNumber: 77,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ jsxDEV("div", { className: "jj-footer-phones", children: /* @__PURE__ */ jsxDEV(Phones, { numbers: office.phones }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+          lineNumber: 78,
+          columnNumber: 45
+        }, this) }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+          lineNumber: 78,
+          columnNumber: 11
+        }, this),
+        index > 0 && /* @__PURE__ */ jsxDEV(Email, { address: overseasEmail }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+          lineNumber: 79,
+          columnNumber: 25
+        }, this)
+      ] }, void 0, true, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+        lineNumber: 75,
+        columnNumber: 9
+      }, this)
+    ] }, office.title, true, {
+      fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+      lineNumber: 73,
+      columnNumber: 39
+    }, this)) }, void 0, false, {
+      fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+      lineNumber: 72,
+      columnNumber: 5
+    }, this),
+    /* @__PURE__ */ jsxDEV("dl", { className: "wrap jj-footer-contacts", children: [
+      /* @__PURE__ */ jsxDEV("div", { children: [
+        /* @__PURE__ */ jsxDEV("dt", { children: "Customer care" }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+          lineNumber: 84,
+          columnNumber: 12
+        }, this),
+        /* @__PURE__ */ jsxDEV("dd", { children: [
+          /* @__PURE__ */ jsxDEV(Email, { address: "jjcare@myjjonline.com" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+            lineNumber: 84,
+            columnNumber: 38
+          }, this),
+          /* @__PURE__ */ jsxDEV("a", { href: "tel:+919497066333", children: "+91 94970 66 333" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+            lineNumber: 84,
+            columnNumber: 79
+          }, this)
+        ] }, void 0, true, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+          lineNumber: 84,
+          columnNumber: 34
+        }, this)
+      ] }, void 0, true, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+        lineNumber: 84,
+        columnNumber: 7
+      }, this),
+      /* @__PURE__ */ jsxDEV("div", { children: [
+        /* @__PURE__ */ jsxDEV("dt", { children: "Estimates" }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+          lineNumber: 85,
+          columnNumber: 12
+        }, this),
+        /* @__PURE__ */ jsxDEV("dd", { children: /* @__PURE__ */ jsxDEV(Email, { address: "jjestimate@myjjonline.com" }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+          lineNumber: 85,
+          columnNumber: 34
+        }, this) }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+          lineNumber: 85,
+          columnNumber: 30
+        }, this)
+      ] }, void 0, true, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+        lineNumber: 85,
+        columnNumber: 7
+      }, this),
+      /* @__PURE__ */ jsxDEV("div", { children: [
+        /* @__PURE__ */ jsxDEV("dt", { children: "Accounts" }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+          lineNumber: 86,
+          columnNumber: 12
+        }, this),
+        /* @__PURE__ */ jsxDEV("dd", { children: /* @__PURE__ */ jsxDEV(Email, { address: "accounts@myjjonline.com" }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+          lineNumber: 86,
+          columnNumber: 33
+        }, this) }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+          lineNumber: 86,
+          columnNumber: 29
+        }, this)
+      ] }, void 0, true, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+        lineNumber: 86,
+        columnNumber: 7
+      }, this)
+    ] }, void 0, true, {
+      fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+      lineNumber: 83,
+      columnNumber: 5
+    }, this),
+    /* @__PURE__ */ jsxDEV("div", { className: "jj-footer-base", children: /* @__PURE__ */ jsxDEV("div", { className: "wrap jj-footer-base-inner", children: [
+      /* @__PURE__ */ jsxDEV("div", { children: [
+        /* @__PURE__ */ jsxDEV("div", { className: "jj-footer-policies", children: [
+          /* @__PURE__ */ jsxDEV("a", { href: website + "/refund-and-cancellation/", children: "Cancellation and refund policy" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+            lineNumber: 92,
+            columnNumber: 13
+          }, this),
+          /* @__PURE__ */ jsxDEV("a", { href: website + "/privacy-policy/", children: "Privacy policy" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+            lineNumber: 93,
+            columnNumber: 13
+          }, this)
+        ] }, void 0, true, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+          lineNumber: 91,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ jsxDEV("p", { children: [
+          "© ",
+          (/* @__PURE__ */ new Date()).getFullYear(),
+          " JJ International Instruments. All rights reserved."
+        ] }, void 0, true, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+          lineNumber: 95,
+          columnNumber: 11
+        }, this)
+      ] }, void 0, true, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+        lineNumber: 90,
+        columnNumber: 9
+      }, this),
+      /* @__PURE__ */ jsxDEV(
+        "img",
+        {
+          className: "jj-footer-cards",
+          src: "/images/payment-card-logos.png",
+          width: "768",
+          height: "132",
+          loading: "lazy",
+          alt: "Visa, Mastercard, American Express and Discover"
+        },
+        void 0,
+        false,
+        {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+          lineNumber: 97,
+          columnNumber: 9
+        },
+        this
+      ),
+      /* @__PURE__ */ jsxDEV("div", { className: "jj-footer-social", "aria-label": "Social platforms shown on the original JJ website", children: [
+        /* @__PURE__ */ jsxDEV("span", { role: "img", "aria-label": "Facebook", children: /* @__PURE__ */ jsxDEV(Facebook, { size: 17 }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+          lineNumber: 100,
+          columnNumber: 50
+        }, this) }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+          lineNumber: 100,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ jsxDEV("span", { role: "img", "aria-label": "LinkedIn", children: /* @__PURE__ */ jsxDEV(Linkedin, { size: 17 }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+          lineNumber: 101,
+          columnNumber: 50
+        }, this) }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+          lineNumber: 101,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ jsxDEV("span", { role: "img", "aria-label": "Twitter", children: /* @__PURE__ */ jsxDEV(Twitter, { size: 17 }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+          lineNumber: 102,
+          columnNumber: 49
+        }, this) }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+          lineNumber: 102,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ jsxDEV("span", { role: "img", "aria-label": "Instagram", children: /* @__PURE__ */ jsxDEV(Instagram, { size: 17 }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+          lineNumber: 103,
+          columnNumber: 51
+        }, this) }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+          lineNumber: 103,
+          columnNumber: 11
+        }, this)
+      ] }, void 0, true, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+        lineNumber: 99,
+        columnNumber: 9
+      }, this)
+    ] }, void 0, true, {
+      fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+      lineNumber: 89,
+      columnNumber: 7
+    }, this) }, void 0, false, {
+      fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+      lineNumber: 88,
+      columnNumber: 5
+    }, this)
+  ] }, void 0, true, {
+    fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx",
+    lineNumber: 67,
+    columnNumber: 10
+  }, this);
+}
+_c3 = Footer;
+var _c, _c2, _c3;
+$RefreshReg$(_c, "Phones");
+$RefreshReg$(_c2, "Email");
+$RefreshReg$(_c3, "Footer");
+if (import.meta.hot && !inWebWorker) {
+  window.$RefreshReg$ = prevRefreshReg;
+  window.$RefreshSig$ = prevRefreshSig;
+}
+if (import.meta.hot && !inWebWorker) {
+  RefreshRuntime.__hmr_import(import.meta.url).then((currentExports) => {
+    RefreshRuntime.registerExportsForReactRefresh("C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("C:/Users/hp/Desktop/jjwebsite/frontend/src/components/Footer.jsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+
+//# sourceMappingURL=data:application/json;base64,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QUFBQSxlQUFtQixLQUExRDtBQUFBO0FBQUE7QUFBQTtBQUFBLGVBQTREO0FBQUEsUUFDNUQsdUJBQUMsVUFBSyxNQUFLLE9BQU0sY0FBVyxXQUFVLGlDQUFDLFdBQVEsTUFBTSxNQUFmO0FBQUE7QUFBQTtBQUFBO0FBQUEsZUFBa0IsS0FBeEQ7QUFBQTtBQUFBO0FBQUE7QUFBQSxlQUEwRDtBQUFBLFFBQzFELHVCQUFDLFVBQUssTUFBSyxPQUFNLGNBQVcsYUFBWSxpQ0FBQyxhQUFVLE1BQU0sTUFBakI7QUFBQTtBQUFBO0FBQUE7QUFBQSxlQUFvQixLQUE1RDtBQUFBO0FBQUE7QUFBQTtBQUFBLGVBQThEO0FBQUEsV0FKaEU7QUFBQTtBQUFBO0FBQUE7QUFBQSxhQUtBO0FBQUEsU0FmRjtBQUFBO0FBQUE7QUFBQTtBQUFBLFdBZ0JBLEtBakJGO0FBQUE7QUFBQTtBQUFBO0FBQUEsV0FrQkE7QUFBQSxPQXZDSztBQUFBO0FBQUE7QUFBQTtBQUFBLFNBd0NQO0FBQ0Y7QUFBQ0MsTUExQ3VCTDtBQUFNLElBQUFILElBQUFFLEtBQUFNO0FBQUEsYUFBQVIsSUFBQTtBQUFBLGFBQUFFLEtBQUE7QUFBQSxhQUFBTSxLQUFBIiwibmFtZXMiOlsiTGluayIsIkZhY2Vib29rIiwiSW5zdGFncmFtIiwiTGlua2VkaW4iLCJUd2l0dGVyIiwid2Vic2l0ZSIsIm92ZXJzZWFzRW1haWwiLCJxdW90ZVBob25lcyIsIm9mZmljZXMiLCJ0aXRsZSIsImNvbXBhbnkiLCJhZGRyZXNzIiwicGhvbmVzIiwicGF0aCIsIlBob25lcyIsIm51bWJlcnMiLCJtYXAiLCJsYWJlbCIsIm51bWJlciIsIl9jIiwiRW1haWwiLCJfYzIiLCJGb290ZXIiLCJvZmZpY2UiLCJpbmRleCIsIkRhdGUiLCJnZXRGdWxsWWVhciIsIl9jMyJdLCJpZ25vcmVMaXN0IjpbXSwic291cmNlcyI6WyJGb290ZXIuanN4Il0sInNvdXJjZXNDb250ZW50IjpbImltcG9ydCB7IExpbmsgfSBmcm9tICdyZWFjdC1yb3V0ZXItZG9tJztcbmltcG9ydCB7IEZhY2Vib29rLCBJbnN0YWdyYW0sIExpbmtlZGluLCBUd2l0dGVyIH0gZnJvbSAnbHVjaWRlLXJlYWN0JztcbmltcG9ydCAnLi9mb290ZXIuY3NzJztcblxuY29uc3Qgd2Vic2l0ZSA9ICdodHRwczovL2pqaW50ZXJuYXRpb25hbGluc3RydW1lbnRzLmNvbSc7XG5jb25zdCBvdmVyc2Vhc0VtYWlsID0gJ2luZm9AbXlqam9ubGluZS5jb20nO1xuY29uc3QgcXVvdGVQaG9uZXMgPSBbXG4gIFsnKzkxIDQ4MCAyNzMgNTk1OScsICcrOTE0ODAyNzM1OTU5J10sXG4gIFsnKzkxIDQ4MCAyNzMgNTg1OCcsICcrOTE0ODAyNzM1ODU4J10sXG5dO1xuY29uc3Qgb2ZmaWNlcyA9IFtcbiAge1xuICAgIHRpdGxlOiAnQ29ycG9yYXRlIG9mZmljZScsXG4gICAgY29tcGFueTogJ0ludGVybmF0aW9uYWwgSW5zdHJ1bWVudHMnLFxuICAgIGFkZHJlc3M6ICdLaW5mcmEgUGFyayBQLk8uLCBLb3JhdHR5LCBUaHJpc3N1ciBEaXN0cmljdCwgS2VyYWxhLCBJbmRpYSA2ODAgMzA5JyxcbiAgICBwaG9uZXM6IFtbJys5MSA5NDk3MCA3NyA1NTUnLCAnKzkxOTQ5NzA3NzU1NSddLCBbJys5MSA5ODQ2NSA4NiA1NTYnLCAnKzkxOTg0NjU4NjU1NiddXSxcbiAgICBwYXRoOiAnL25ldy1jb3Jwb3JhdGUtb2ZmaWNlLXNob3dyb29tLycsXG4gIH0sXG4gIHtcbiAgICB0aXRsZTogJ09tYW4gb2ZmaWNlJyxcbiAgICBjb21wYW55OiAnSW50ZXJuYXRpb25hbCBJbnN0cnVtZW50cycsXG4gICAgYWRkcmVzczogJ1AuTy4gQm94IDQ4NywgUC5DLiAxMjIsIEJ1aWxkaW5nIE5vLiA1NzksIFN0cmVldCBOby4gNzcyMywgTWFhYmFsYSBJbmR1c3RyaWFsIEFyZWEsIE11c2NhdCwgT21hbicsXG4gICAgcGhvbmVzOiBbWycrOTY4IDk5MDUgMzc5MScsICcrOTY4OTkwNTM3OTEnXV0sXG4gIH0sXG4gIHtcbiAgICB0aXRsZTogJ1VTQSBvZmZpY2UnLFxuICAgIGNvbXBhbnk6ICdJbnRlcm5hdGlvbmFsIEluc3RydW1lbnRzIExMQycsXG4gICAgYWRkcmVzczogJzEwMDAgQ2VudHJlIEdyZWVuIFdheSwgU3VpdGUgMjAwLCBDYXJ5LCBOQyAyNzUxMycsXG4gICAgcGhvbmVzOiBbWycrMSA5MTkgNDY3IDUyNzgnLCAnKzE5MTk0Njc1Mjc4J11dLFxuICB9LFxuICB7XG4gICAgdGl0bGU6ICdVQUUgb2ZmaWNlJyxcbiAgICBjb21wYW55OiAnSW50ZXJuYXRpb25hbCBJbnN0cnVtZW50cycsXG4gICAgYWRkcmVzczogJ0FsIFNobW9va2ggQnVpbGRpbmcsIFVBUSBGcmVlIFRyYWRlIFpvbmUsIFVtbSBBbCBRdXdhaW4sIFVBRScsXG4gICAgcGhvbmVzOiBbWycrOTcxIDUwIDc1NyAxMzU4JywgJys5NzE1MDc1NzEzNTgnXV0sXG4gIH0sXG5dO1xuXG5mdW5jdGlvbiBQaG9uZXMoeyBudW1iZXJzIH0pIHtcbiAgcmV0dXJuIG51bWJlcnMubWFwKChbbGFiZWwsIG51bWJlcl0pID0+IDxhIGtleT17bnVtYmVyfSBocmVmPXtgdGVsOiR7bnVtYmVyfWB9PntsYWJlbH08L2E+KTtcbn1cblxuZnVuY3Rpb24gRW1haWwoeyBhZGRyZXNzIH0pIHtcbiAgcmV0dXJuIDxhIGhyZWY9e2BtYWlsdG86JHthZGRyZXNzfWB9PnthZGRyZXNzfTwvYT47XG59XG5cbmV4cG9ydCBkZWZhdWx0IGZ1bmN0aW9uIEZvb3RlcigpIHtcbiAgcmV0dXJuIDxmb290ZXIgY2xhc3NOYW1lPVwiamotZm9vdGVyXCI+XG4gICAgPGRpdiBjbGFzc05hbWU9XCJ3cmFwIGpqLWZvb3Rlci1xdW90ZVwiPlxuICAgICAgPExpbmsgY2xhc3NOYW1lPVwiYnV0dG9uXCIgdG89XCIvY29udGFjdFwiPkdldCBhIHF1b3RlPC9MaW5rPlxuICAgICAgPGRpdj48UGhvbmVzIG51bWJlcnM9e3F1b3RlUGhvbmVzfS8+PC9kaXY+XG4gICAgPC9kaXY+XG4gICAgPGRpdiBjbGFzc05hbWU9XCJ3cmFwIGpqLWZvb3Rlci1vZmZpY2VzXCI+XG4gICAgICB7b2ZmaWNlcy5tYXAoKG9mZmljZSwgaW5kZXgpID0+IDxzZWN0aW9uIGtleT17b2ZmaWNlLnRpdGxlfT5cbiAgICAgICAgPGgyPntvZmZpY2UudGl0bGV9PC9oMj5cbiAgICAgICAgPGFkZHJlc3M+XG4gICAgICAgICAgPHN0cm9uZz57b2ZmaWNlLmNvbXBhbnl9PC9zdHJvbmc+XG4gICAgICAgICAgPHA+e29mZmljZS5wYXRoID8gPGEgaHJlZj17d2Vic2l0ZSArIG9mZmljZS5wYXRofT57b2ZmaWNlLmFkZHJlc3N9PC9hPiA6IG9mZmljZS5hZGRyZXNzfTwvcD5cbiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImpqLWZvb3Rlci1waG9uZXNcIj48UGhvbmVzIG51bWJlcnM9e29mZmljZS5waG9uZXN9Lz48L2Rpdj5cbiAgICAgICAgICB7aW5kZXggPiAwICYmIDxFbWFpbCBhZGRyZXNzPXtvdmVyc2Vhc0VtYWlsfS8+fVxuICAgICAgICA8L2FkZHJlc3M+XG4gICAgICA8L3NlY3Rpb24+KX1cbiAgICA8L2Rpdj5cbiAgICA8ZGwgY2xhc3NOYW1lPVwid3JhcCBqai1mb290ZXItY29udGFjdHNcIj5cbiAgICAgIDxkaXY+PGR0PkN1c3RvbWVyIGNhcmU8L2R0PjxkZD48RW1haWwgYWRkcmVzcz1cImpqY2FyZUBteWpqb25saW5lLmNvbVwiLz48YSBocmVmPVwidGVsOis5MTk0OTcwNjYzMzNcIj4rOTEgOTQ5NzAgNjYgMzMzPC9hPjwvZGQ+PC9kaXY+XG4gICAgICA8ZGl2PjxkdD5Fc3RpbWF0ZXM8L2R0PjxkZD48RW1haWwgYWRkcmVzcz1cImpqZXN0aW1hdGVAbXlqam9ubGluZS5jb21cIi8+PC9kZD48L2Rpdj5cbiAgICAgIDxkaXY+PGR0PkFjY291bnRzPC9kdD48ZGQ+PEVtYWlsIGFkZHJlc3M9XCJhY2NvdW50c0BteWpqb25saW5lLmNvbVwiLz48L2RkPjwvZGl2PlxuICAgIDwvZGw+XG4gICAgPGRpdiBjbGFzc05hbWU9XCJqai1mb290ZXItYmFzZVwiPlxuICAgICAgPGRpdiBjbGFzc05hbWU9XCJ3cmFwIGpqLWZvb3Rlci1iYXNlLWlubmVyXCI+XG4gICAgICAgIDxkaXY+XG4gICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJqai1mb290ZXItcG9saWNpZXNcIj5cbiAgICAgICAgICAgIDxhIGhyZWY9e3dlYnNpdGUgKyAnL3JlZnVuZC1hbmQtY2FuY2VsbGF0aW9uLyd9PkNhbmNlbGxhdGlvbiBhbmQgcmVmdW5kIHBvbGljeTwvYT5cbiAgICAgICAgICAgIDxhIGhyZWY9e3dlYnNpdGUgKyAnL3ByaXZhY3ktcG9saWN5Lyd9PlByaXZhY3kgcG9saWN5PC9hPlxuICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgIDxwPsKpIHtuZXcgRGF0ZSgpLmdldEZ1bGxZZWFyKCl9IEpKIEludGVybmF0aW9uYWwgSW5zdHJ1bWVudHMuIEFsbCByaWdodHMgcmVzZXJ2ZWQuPC9wPlxuICAgICAgICA8L2Rpdj5cbiAgICAgICAgPGltZyBjbGFzc05hbWU9XCJqai1mb290ZXItY2FyZHNcIiBzcmM9XCIvaW1hZ2VzL3BheW1lbnQtY2FyZC1sb2dvcy5wbmdcIiB3aWR0aD1cIjc2OFwiIGhlaWdodD1cIjEzMlwiXG4gICAgICAgICAgbG9hZGluZz1cImxhenlcIiBhbHQ9XCJWaXNhLCBNYXN0ZXJjYXJkLCBBbWVyaWNhbiBFeHByZXNzIGFuZCBEaXNjb3ZlclwiLz5cbiAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJqai1mb290ZXItc29jaWFsXCIgYXJpYS1sYWJlbD1cIlNvY2lhbCBwbGF0Zm9ybXMgc2hvd24gb24gdGhlIG9yaWdpbmFsIEpKIHdlYnNpdGVcIj5cbiAgICAgICAgICA8c3BhbiByb2xlPVwiaW1nXCIgYXJpYS1sYWJlbD1cIkZhY2Vib29rXCI+PEZhY2Vib29rIHNpemU9ezE3fS8+PC9zcGFuPlxuICAgICAgICAgIDxzcGFuIHJvbGU9XCJpbWdcIiBhcmlhLWxhYmVsPVwiTGlua2VkSW5cIj48TGlua2VkaW4gc2l6ZT17MTd9Lz48L3NwYW4+XG4gICAgICAgICAgPHNwYW4gcm9sZT1cImltZ1wiIGFyaWEtbGFiZWw9XCJUd2l0dGVyXCI+PFR3aXR0ZXIgc2l6ZT17MTd9Lz48L3NwYW4+XG4gICAgICAgICAgPHNwYW4gcm9sZT1cImltZ1wiIGFyaWEtbGFiZWw9XCJJbnN0YWdyYW1cIj48SW5zdGFncmFtIHNpemU9ezE3fS8+PC9zcGFuPlxuICAgICAgICA8L2Rpdj5cbiAgICAgIDwvZGl2PlxuICAgIDwvZGl2PlxuICA8L2Zvb3Rlcj47XG59XHJcbiJdLCJmaWxlIjoiQzovVXNlcnMvaHAvRGVza3RvcC9qandlYnNpdGUvZnJvbnRlbmQvc3JjL2NvbXBvbmVudHMvRm9vdGVyLmpzeCJ9

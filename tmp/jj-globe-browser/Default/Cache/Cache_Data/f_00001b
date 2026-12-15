@@ -1,0 +1,242 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/src/components/CompanyConnections.jsx");import __vite__cjsImport0_react_jsxDevRuntime from "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=b7658f9c"; const jsxDEV = __vite__cjsImport0_react_jsxDevRuntime["jsxDEV"];
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScope;
+let prevRefreshReg;
+let prevRefreshSig;
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+  prevRefreshReg = window.$RefreshReg$;
+  prevRefreshSig = window.$RefreshSig$;
+  window.$RefreshReg$ = RefreshRuntime.getRefreshReg("C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx");
+  window.$RefreshSig$ = RefreshRuntime.createSignatureFunctionForTransform;
+}
+const offices = [
+  { name: "United States", x: 103, y: 144, labelY: 171, path: "M325 203 Q219 38 103 144" },
+  { name: "UAE", x: 250, y: 126, labelY: 108, path: "M325 203 Q326 130 250 126" },
+  { name: "Oman", x: 353, y: 115, labelY: 95, path: "M325 203 Q397 166 353 115" }
+];
+export default function CompanyConnections() {
+  return /* @__PURE__ */ jsxDEV("figure", { className: "company-connections", "data-reveal-item": true, children: [
+    /* @__PURE__ */ jsxDEV("svg", { viewBox: "0 0 470 300", role: "img", "aria-labelledby": "company-connections-title", children: [
+      /* @__PURE__ */ jsxDEV("title", { id: "company-connections-title", children: "A rotating globe showing JJ instruments and catalogue information moving from Kerala, India, to its offices in the United States, UAE and Oman" }, void 0, false, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+        lineNumber: 29,
+        columnNumber: 7
+      }, this),
+      /* @__PURE__ */ jsxDEV("defs", { children: /* @__PURE__ */ jsxDEV("radialGradient", { id: "company-globe-light", cx: ".37", cy: ".32", r: ".68", children: [
+        /* @__PURE__ */ jsxDEV("stop", { stopColor: "#bb90cc", stopOpacity: ".46" }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+          lineNumber: 32,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ jsxDEV("stop", { offset: "1", stopColor: "#2d1c3a", stopOpacity: ".65" }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+          lineNumber: 33,
+          columnNumber: 11
+        }, this)
+      ] }, void 0, true, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+        lineNumber: 31,
+        columnNumber: 9
+      }, this) }, void 0, false, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+        lineNumber: 30,
+        columnNumber: 7
+      }, this),
+      /* @__PURE__ */ jsxDEV("g", { className: "company-globe-grid", fill: "none", children: [
+        /* @__PURE__ */ jsxDEV("circle", { cx: "235", cy: "150", r: "128", fill: "url(#company-globe-light)" }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+          lineNumber: 37,
+          columnNumber: 9
+        }, this),
+        /* @__PURE__ */ jsxDEV("circle", { cx: "235", cy: "150", r: "128" }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+          lineNumber: 38,
+          columnNumber: 9
+        }, this),
+        /* @__PURE__ */ jsxDEV("ellipse", { cx: "235", cy: "150", rx: "128", ry: "83" }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+          lineNumber: 39,
+          columnNumber: 9
+        }, this),
+        /* @__PURE__ */ jsxDEV("ellipse", { cx: "235", cy: "150", rx: "128", ry: "40" }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+          lineNumber: 40,
+          columnNumber: 9
+        }, this),
+        /* @__PURE__ */ jsxDEV("path", { d: "M107 150H363" }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+          lineNumber: 41,
+          columnNumber: 9
+        }, this),
+        [0, 1, 2, 3, 4, 5].map((index) => /* @__PURE__ */ jsxDEV(
+          "path",
+          {
+            className: "company-globe-meridian",
+            style: { "--spin-delay": `${-index * 2}s`, "--rest-angle": `${index * 30}deg` },
+            d: "M235 22 A128 128 0 0 1 235 278"
+          },
+          index,
+          false,
+          {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+            lineNumber: 42,
+            columnNumber: 44
+          },
+          this
+        ))
+      ] }, void 0, true, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+        lineNumber: 36,
+        columnNumber: 7
+      }, this),
+      offices.map(({ name, x, y, labelY, path }, index) => /* @__PURE__ */ jsxDEV("g", { children: [
+        /* @__PURE__ */ jsxDEV("path", { className: "company-connection-line", d: path }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+          lineNumber: 48,
+          columnNumber: 9
+        }, this),
+        [0, 1].map((type) => /* @__PURE__ */ jsxDEV("g", { className: "company-route-packet", opacity: "0", children: [
+          /* @__PURE__ */ jsxDEV(
+            "animateMotion",
+            {
+              path,
+              dur: "6s",
+              begin: `${index * 0.7 + type * 2.6}s`,
+              keyPoints: "0;1;1",
+              keyTimes: "0;.48;1",
+              calcMode: "linear",
+              repeatCount: "indefinite"
+            },
+            void 0,
+            false,
+            {
+              fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+              lineNumber: 50,
+              columnNumber: 11
+            },
+            this
+          ),
+          /* @__PURE__ */ jsxDEV(
+            "animate",
+            {
+              attributeName: "opacity",
+              values: "0;1;1;0;0",
+              keyTimes: "0;.05;.39;.48;1",
+              dur: "6s",
+              begin: `${index * 0.7 + type * 2.6}s`,
+              repeatCount: "indefinite"
+            },
+            void 0,
+            false,
+            {
+              fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+              lineNumber: 52,
+              columnNumber: 11
+            },
+            this
+          ),
+          /* @__PURE__ */ jsxDEV("circle", { r: "10", fill: type ? "#f5e3ff" : "#ffe5c1" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+            lineNumber: 54,
+            columnNumber: 11
+          }, this),
+          type ? /* @__PURE__ */ jsxDEV("path", { d: "M-3 -5H2L5 -2V5H-3ZM-1 0H3M-1 2H3", className: "company-packet-icon" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+            lineNumber: 55,
+            columnNumber: 19
+          }, this) : /* @__PURE__ */ jsxDEV("path", { d: "M-5 -2 0 -5 5 -2V3L0 6 -5 3ZM-5 -2 0 1 5 -2M0 1V6", className: "company-packet-icon" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+            lineNumber: 56,
+            columnNumber: 11
+          }, this)
+        ] }, type, true, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+          lineNumber: 49,
+          columnNumber: 31
+        }, this)),
+        /* @__PURE__ */ jsxDEV("circle", { className: "company-office-dot", cx: x, cy: y, r: "4" }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+          lineNumber: 58,
+          columnNumber: 9
+        }, this),
+        /* @__PURE__ */ jsxDEV("text", { className: "company-office-label", x, y: labelY, textAnchor: "middle", children: name }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+          lineNumber: 59,
+          columnNumber: 9
+        }, this)
+      ] }, name, true, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+        lineNumber: 47,
+        columnNumber: 61
+      }, this)),
+      /* @__PURE__ */ jsxDEV("circle", { className: "company-home-halo", cx: "325", cy: "203", r: "14" }, void 0, false, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+        lineNumber: 61,
+        columnNumber: 7
+      }, this),
+      /* @__PURE__ */ jsxDEV("circle", { className: "company-office-dot company-home-dot", cx: "325", cy: "203", r: "6" }, void 0, false, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+        lineNumber: 62,
+        columnNumber: 7
+      }, this),
+      /* @__PURE__ */ jsxDEV("text", { className: "company-office-label company-home-label", x: "325", y: "235", textAnchor: "middle", children: "Kerala, India" }, void 0, false, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+        lineNumber: 63,
+        columnNumber: 7
+      }, this),
+      /* @__PURE__ */ jsxDEV("text", { className: "company-home-caption", x: "325", y: "253", textAnchor: "middle", children: "Manufacturing base" }, void 0, false, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+        lineNumber: 64,
+        columnNumber: 7
+      }, this)
+    ] }, void 0, true, {
+      fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+      lineNumber: 28,
+      columnNumber: 5
+    }, this),
+    /* @__PURE__ */ jsxDEV("figcaption", { className: "company-connections-legend", children: [
+      /* @__PURE__ */ jsxDEV("span", { children: "Instruments" }, void 0, false, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+        lineNumber: 67,
+        columnNumber: 7
+      }, this),
+      /* @__PURE__ */ jsxDEV("span", { children: "Catalogue information" }, void 0, false, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+        lineNumber: 67,
+        columnNumber: 31
+      }, this)
+    ] }, void 0, true, {
+      fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+      lineNumber: 66,
+      columnNumber: 5
+    }, this)
+  ] }, void 0, true, {
+    fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx",
+    lineNumber: 27,
+    columnNumber: 10
+  }, this);
+}
+_c = CompanyConnections;
+var _c;
+$RefreshReg$(_c, "CompanyConnections");
+if (import.meta.hot && !inWebWorker) {
+  window.$RefreshReg$ = prevRefreshReg;
+  window.$RefreshSig$ = prevRefreshSig;
+}
+if (import.meta.hot && !inWebWorker) {
+  RefreshRuntime.__hmr_import(import.meta.url).then((currentExports) => {
+    RefreshRuntime.registerExportsForReactRefresh("C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("C:/Users/hp/Desktop/jjwebsite/frontend/src/components/CompanyConnections.jsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+
+//# sourceMappingURL=data:application/json;base64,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LElBQUcsT0FBTSxHQUFFLFFBQTFEO0FBQUE7QUFBQTtBQUFBO0FBQUEsYUFBOEQ7QUFBQSxNQUM5RCx1QkFBQyxZQUFPLFdBQVUsdUNBQXNDLElBQUcsT0FBTSxJQUFHLE9BQU0sR0FBRSxPQUE1RTtBQUFBO0FBQUE7QUFBQTtBQUFBLGFBQStFO0FBQUEsTUFDL0UsdUJBQUMsVUFBSyxXQUFVLDJDQUEwQyxHQUFFLE9BQU0sR0FBRSxPQUFNLFlBQVcsVUFBUyw2QkFBOUY7QUFBQTtBQUFBO0FBQUE7QUFBQSxhQUEyRztBQUFBLE1BQzNHLHVCQUFDLFVBQUssV0FBVSx3QkFBdUIsR0FBRSxPQUFNLEdBQUUsT0FBTSxZQUFXLFVBQVMsa0NBQTNFO0FBQUE7QUFBQTtBQUFBO0FBQUEsYUFBNkY7QUFBQSxTQXBDL0Y7QUFBQTtBQUFBO0FBQUE7QUFBQSxXQXFDQTtBQUFBLElBQ0EsdUJBQUMsZ0JBQVcsV0FBVSw4QkFDcEI7QUFBQSw2QkFBQyxVQUFLLDJCQUFOO0FBQUE7QUFBQTtBQUFBO0FBQUEsYUFBaUI7QUFBQSxNQUFPLHVCQUFDLFVBQUsscUNBQU47QUFBQTtBQUFBO0FBQUE7QUFBQSxhQUEyQjtBQUFBLFNBRHJEO0FBQUE7QUFBQTtBQUFBO0FBQUEsV0FFQTtBQUFBLE9BekNLO0FBQUE7QUFBQTtBQUFBO0FBQUEsU0EwQ1A7QUFDRjtBQUFDUyxLQTVDdUJKO0FBQWtCLElBQUFJO0FBQUEsYUFBQUEsSUFBQSIsIm5hbWVzIjpbIm9mZmljZXMiLCJuYW1lIiwieCIsInkiLCJsYWJlbFkiLCJwYXRoIiwiQ29tcGFueUNvbm5lY3Rpb25zIiwibWFwIiwiaW5kZXgiLCJ0eXBlIiwiX2MiXSwiaWdub3JlTGlzdCI6W10sInNvdXJjZXMiOlsiQ29tcGFueUNvbm5lY3Rpb25zLmpzeCJdLCJzb3VyY2VzQ29udGVudCI6WyJjb25zdCBvZmZpY2VzID0gW1xuICB7IG5hbWU6ICdVbml0ZWQgU3RhdGVzJywgeDogMTAzLCB5OiAxNDQsIGxhYmVsWTogMTcxLCBwYXRoOiAnTTMyNSAyMDMgUTIxOSAzOCAxMDMgMTQ0JyB9LFxuICB7IG5hbWU6ICdVQUUnLCB4OiAyNTAsIHk6IDEyNiwgbGFiZWxZOiAxMDgsIHBhdGg6ICdNMzI1IDIwMyBRMzI2IDEzMCAyNTAgMTI2JyB9LFxuICB7IG5hbWU6ICdPbWFuJywgeDogMzUzLCB5OiAxMTUsIGxhYmVsWTogOTUsIHBhdGg6ICdNMzI1IDIwMyBRMzk3IDE2NiAzNTMgMTE1JyB9LFxuXTtcblxuZXhwb3J0IGRlZmF1bHQgZnVuY3Rpb24gQ29tcGFueUNvbm5lY3Rpb25zKCkge1xuICByZXR1cm4gPGZpZ3VyZSBjbGFzc05hbWU9XCJjb21wYW55LWNvbm5lY3Rpb25zXCIgZGF0YS1yZXZlYWwtaXRlbT5cbiAgICA8c3ZnIHZpZXdCb3g9XCIwIDAgNDcwIDMwMFwiIHJvbGU9XCJpbWdcIiBhcmlhLWxhYmVsbGVkYnk9XCJjb21wYW55LWNvbm5lY3Rpb25zLXRpdGxlXCI+XG4gICAgICA8dGl0bGUgaWQ9XCJjb21wYW55LWNvbm5lY3Rpb25zLXRpdGxlXCI+QSByb3RhdGluZyBnbG9iZSBzaG93aW5nIEpKIGluc3RydW1lbnRzIGFuZCBjYXRhbG9ndWUgaW5mb3JtYXRpb24gbW92aW5nIGZyb20gS2VyYWxhLCBJbmRpYSwgdG8gaXRzIG9mZmljZXMgaW4gdGhlIFVuaXRlZCBTdGF0ZXMsIFVBRSBhbmQgT21hbjwvdGl0bGU+XG4gICAgICA8ZGVmcz5cbiAgICAgICAgPHJhZGlhbEdyYWRpZW50IGlkPVwiY29tcGFueS1nbG9iZS1saWdodFwiIGN4PVwiLjM3XCIgY3k9XCIuMzJcIiByPVwiLjY4XCI+XG4gICAgICAgICAgPHN0b3Agc3RvcENvbG9yPVwiI2JiOTBjY1wiIHN0b3BPcGFjaXR5PVwiLjQ2XCIvPlxuICAgICAgICAgIDxzdG9wIG9mZnNldD1cIjFcIiBzdG9wQ29sb3I9XCIjMmQxYzNhXCIgc3RvcE9wYWNpdHk9XCIuNjVcIi8+XG4gICAgICAgIDwvcmFkaWFsR3JhZGllbnQ+XG4gICAgICA8L2RlZnM+XG4gICAgICA8ZyBjbGFzc05hbWU9XCJjb21wYW55LWdsb2JlLWdyaWRcIiBmaWxsPVwibm9uZVwiPlxuICAgICAgICA8Y2lyY2xlIGN4PVwiMjM1XCIgY3k9XCIxNTBcIiByPVwiMTI4XCIgZmlsbD1cInVybCgjY29tcGFueS1nbG9iZS1saWdodClcIi8+XG4gICAgICAgIDxjaXJjbGUgY3g9XCIyMzVcIiBjeT1cIjE1MFwiIHI9XCIxMjhcIi8+XG4gICAgICAgIDxlbGxpcHNlIGN4PVwiMjM1XCIgY3k9XCIxNTBcIiByeD1cIjEyOFwiIHJ5PVwiODNcIi8+XG4gICAgICAgIDxlbGxpcHNlIGN4PVwiMjM1XCIgY3k9XCIxNTBcIiByeD1cIjEyOFwiIHJ5PVwiNDBcIi8+XG4gICAgICAgIDxwYXRoIGQ9XCJNMTA3IDE1MEgzNjNcIi8+XG4gICAgICAgIHtbMCwgMSwgMiwgMywgNCwgNV0ubWFwKGluZGV4ID0+IDxwYXRoIGtleT17aW5kZXh9XG4gICAgICAgICAgY2xhc3NOYW1lPVwiY29tcGFueS1nbG9iZS1tZXJpZGlhblwiXG4gICAgICAgICAgc3R5bGU9e3sgJy0tc3Bpbi1kZWxheSc6IGAkey1pbmRleCAqIDJ9c2AsICctLXJlc3QtYW5nbGUnOiBgJHtpbmRleCAqIDMwfWRlZ2AgfX1cbiAgICAgICAgICBkPVwiTTIzNSAyMiBBMTI4IDEyOCAwIDAgMSAyMzUgMjc4XCIvPil9XG4gICAgICA8L2c+XG4gICAgICB7b2ZmaWNlcy5tYXAoKHsgbmFtZSwgeCwgeSwgbGFiZWxZLCBwYXRoIH0sIGluZGV4KSA9PiA8ZyBrZXk9e25hbWV9PlxuICAgICAgICA8cGF0aCBjbGFzc05hbWU9XCJjb21wYW55LWNvbm5lY3Rpb24tbGluZVwiIGQ9e3BhdGh9Lz5cbiAgICAgICAge1swLCAxXS5tYXAodHlwZSA9PiA8ZyBrZXk9e3R5cGV9IGNsYXNzTmFtZT1cImNvbXBhbnktcm91dGUtcGFja2V0XCIgb3BhY2l0eT1cIjBcIj5cbiAgICAgICAgICA8YW5pbWF0ZU1vdGlvbiBwYXRoPXtwYXRofSBkdXI9XCI2c1wiIGJlZ2luPXtgJHtpbmRleCAqIC43ICsgdHlwZSAqIDIuNn1zYH1cbiAgICAgICAgICAgIGtleVBvaW50cz1cIjA7MTsxXCIga2V5VGltZXM9XCIwOy40ODsxXCIgY2FsY01vZGU9XCJsaW5lYXJcIiByZXBlYXRDb3VudD1cImluZGVmaW5pdGVcIi8+XG4gICAgICAgICAgPGFuaW1hdGUgYXR0cmlidXRlTmFtZT1cIm9wYWNpdHlcIiB2YWx1ZXM9XCIwOzE7MTswOzBcIiBrZXlUaW1lcz1cIjA7LjA1Oy4zOTsuNDg7MVwiXG4gICAgICAgICAgICBkdXI9XCI2c1wiIGJlZ2luPXtgJHtpbmRleCAqIC43ICsgdHlwZSAqIDIuNn1zYH0gcmVwZWF0Q291bnQ9XCJpbmRlZmluaXRlXCIvPlxuICAgICAgICAgIDxjaXJjbGUgcj1cIjEwXCIgZmlsbD17dHlwZSA/ICcjZjVlM2ZmJyA6ICcjZmZlNWMxJ30vPlxuICAgICAgICAgIHt0eXBlID8gPHBhdGggZD1cIk0tMyAtNUgyTDUgLTJWNUgtM1pNLTEgMEgzTS0xIDJIM1wiIGNsYXNzTmFtZT1cImNvbXBhbnktcGFja2V0LWljb25cIi8+XG4gICAgICAgICAgICA6IDxwYXRoIGQ9XCJNLTUgLTIgMCAtNSA1IC0yVjNMMCA2IC01IDNaTS01IC0yIDAgMSA1IC0yTTAgMVY2XCIgY2xhc3NOYW1lPVwiY29tcGFueS1wYWNrZXQtaWNvblwiLz59XG4gICAgICAgIDwvZz4pfVxuICAgICAgICA8Y2lyY2xlIGNsYXNzTmFtZT1cImNvbXBhbnktb2ZmaWNlLWRvdFwiIGN4PXt4fSBjeT17eX0gcj1cIjRcIi8+XG4gICAgICAgIDx0ZXh0IGNsYXNzTmFtZT1cImNvbXBhbnktb2ZmaWNlLWxhYmVsXCIgeD17eH0geT17bGFiZWxZfSB0ZXh0QW5jaG9yPVwibWlkZGxlXCI+e25hbWV9PC90ZXh0PlxuICAgICAgPC9nPil9XG4gICAgICA8Y2lyY2xlIGNsYXNzTmFtZT1cImNvbXBhbnktaG9tZS1oYWxvXCIgY3g9XCIzMjVcIiBjeT1cIjIwM1wiIHI9XCIxNFwiLz5cbiAgICAgIDxjaXJjbGUgY2xhc3NOYW1lPVwiY29tcGFueS1vZmZpY2UtZG90IGNvbXBhbnktaG9tZS1kb3RcIiBjeD1cIjMyNVwiIGN5PVwiMjAzXCIgcj1cIjZcIi8+XG4gICAgICA8dGV4dCBjbGFzc05hbWU9XCJjb21wYW55LW9mZmljZS1sYWJlbCBjb21wYW55LWhvbWUtbGFiZWxcIiB4PVwiMzI1XCIgeT1cIjIzNVwiIHRleHRBbmNob3I9XCJtaWRkbGVcIj5LZXJhbGEsIEluZGlhPC90ZXh0PlxuICAgICAgPHRleHQgY2xhc3NOYW1lPVwiY29tcGFueS1ob21lLWNhcHRpb25cIiB4PVwiMzI1XCIgeT1cIjI1M1wiIHRleHRBbmNob3I9XCJtaWRkbGVcIj5NYW51ZmFjdHVyaW5nIGJhc2U8L3RleHQ+XG4gICAgPC9zdmc+XG4gICAgPGZpZ2NhcHRpb24gY2xhc3NOYW1lPVwiY29tcGFueS1jb25uZWN0aW9ucy1sZWdlbmRcIj5cbiAgICAgIDxzcGFuPkluc3RydW1lbnRzPC9zcGFuPjxzcGFuPkNhdGFsb2d1ZSBpbmZvcm1hdGlvbjwvc3Bhbj5cbiAgICA8L2ZpZ2NhcHRpb24+XG4gIDwvZmlndXJlPjtcbn1cbiJdLCJmaWxlIjoiQzovVXNlcnMvaHAvRGVza3RvcC9qandlYnNpdGUvZnJvbnRlbmQvc3JjL2NvbXBvbmVudHMvQ29tcGFueUNvbm5lY3Rpb25zLmpzeCJ9

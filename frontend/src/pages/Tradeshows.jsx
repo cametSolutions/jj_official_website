@@ -1,0 +1,6 @@
+import { Link } from 'react-router-dom';
+import { ArrowRight, CalendarDays, MapPin } from 'lucide-react';
+
+export default function Tradeshows() {
+  return <main className="inner-page"><section className="catalogue-hero"><div className="wrap"><div className="eyebrow"><span className="eyebrow-line"/> MEET JJ IN PERSON</div><h1>Trade shows<br/><em>& exhibitions.</em></h1><p>Trade show information published by JJ International Instruments.</p><div className="breadcrumbs">Home <span>/</span> Tradeshows</div></div></section><section className="wrap trade-page"><div className="trade-archive-label">PAST LISTING · 2026</div><article className="trade-card"><div className="trade-date"><CalendarDays/><span>AUG</span><b>13—16</b><small>2026</small></div><div className="trade-details"><span className="eyebrow">TRAUMACON 2026</span><h2>Traumacon · Mumbai</h2><p>Hotel Hyatt Place, The Westin Mumbai Powai Lake, Maharashtra</p><div className="trade-location"><MapPin size={15}/> Mumbai, India</div></div></article><div className="trade-note"><p>This is the trade show listing shown on JJ International’s reference website. The event dates have passed; contact the team for the next schedule.</p><Link className="button button-dark" to="/contact">Ask about upcoming shows <ArrowRight size={16}/></Link></div></section></main>;
+}

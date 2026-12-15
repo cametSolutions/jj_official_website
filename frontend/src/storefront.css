@@ -1,0 +1,128 @@
+:root{
+  --navy:#173833;
+  --navy-deep:#102c28;
+  --ink:#173833;
+  --blue:#14594c;
+  --cyan:#abd7c6;
+  --line:#d6e2da;
+  --mist:#f5f7f4;
+}
+:focus-visible{outline:3px solid #297461;outline-offset:4px}
+.skip-link{position:fixed;top:8px;left:8px;z-index:99;padding:12px;background:white;transform:translateY(-160%)}
+.skip-link:focus{transform:none}
+.site-header{height:82px;gap:14px}
+.site-header .brand-logo-frame{width:clamp(228px,25vw,305px)}
+.site-header .main-nav{gap:clamp(9px,1.25vw,18px);font-size:12px}
+.button,.text-link{font-size:13px}
+.button:disabled{opacity:.55;cursor:wait;transform:none}
+.medical-home{font-size:16px}
+.medical-hero{background:#f9fcfb;color:#122f32;overflow:hidden}
+.medical-hero-grid{display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);min-height:555px}
+.medical-hero-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:66px clamp(28px,5vw,74px) 66px max(36px,calc((100vw - 1240px)/2));animation:rise-in .55s ease-out both}
+.medical-hero .eyebrow{color:#286b65;font-size:11px;letter-spacing:.13em}
+.medical-hero .eyebrow-line{background:#118879}
+.medical-hero h1{font:800 clamp(47px,6vw,91px)/.99 var(--sans);letter-spacing:-.073em;margin:20px 0}
+.medical-hero h1 em{display:block;color:#126d62;font-style:normal}
+.medical-lead{color:#405e60;line-height:1.7;max-width:420px;margin:0 0 26px}
+.medical-primary{background:#126e63;color:white}
+.medical-primary:hover{background:#0a534c}
+.medical-secondary{color:#146257;border-color:#8cb9b3;background:transparent}
+.medical-secondary:hover{background:#e4f4f0}
+.medical-hero .button{border-radius:30px;padding-inline:18px;font-size:13px}
+.medical-quick{background:#eaf5f1;border-bottom:1px solid #d6eae3}
+.medical-quick>.wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.medical-quick>.wrap>*{display:flex;align-items:center;gap:13px;padding:20px 18px}
+.medical-quick>.wrap>*+*{border-left:1px solid #cddfe4}
+.medical-quick svg,.medical-capabilities svg{color:#14594c;flex-shrink:0}
+.medical-quick span{display:grid;gap:4px}
+.medical-quick small{font-size:12px;color:#516c7b}
+.medical-section{padding-block:clamp(44px,7vw,94px)}
+.medical-section h2,.medical-contact h2,.shop-page h1{font:700 clamp(28px,4vw,51px)/1.09 var(--sans);letter-spacing:-.045em}
+.medical-section .eyebrow{font-size:11px;color:#14594c}
+.medical-categories{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.medical-categories a{display:flex;flex-direction:column;justify-content:space-between;min-width:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#eaf5f1;transition:box-shadow .25s,transform .25s}
+.medical-categories a:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.medical-categories img{width:100%;height:155px;object-fit:contain;padding:12px}
+.medical-categories span{font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:5px;padding:13px 10px;background:white;min-height:56px}
+.medical-categories svg{flex-shrink:0}
+.medical-featured{background:#eff4ef}
+.medical-featured .product-card,.shop-page .product-card,.catalogue-results .product-card{background:white;padding:12px;border:1px solid var(--line);border-radius:12px}
+.product-photo{height:220px;background:#edf2ed}
+.product-photo>a{height:100%;display:block}
+.product-photo img{object-fit:contain}
+.product-card h3{font:700 17px/1.3 var(--sans)}
+.product-card>p{font-size:13px;color:#536c80}
+.product-meta,.product-meta small,.product-card-bottom>.price-pending{font-size:10px;color:#486579}
+.product-card>.add-to-cart-button{margin-top:10px;font-size:12px;min-height:42px}
+.wishlist-button{position:absolute;top:8px;right:8px;border:1px solid var(--line);background:white;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;cursor:pointer}
+.medical-company,.medical-contact-inner{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px}
+.medical-company p,.medical-capabilities p{line-height:1.65;color:#45635b}
+.medical-capabilities{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.medical-capabilities article,.medical-capabilities blockquote{margin:0;border:1px solid var(--line);padding:24px;border-radius:12px;background:#f5f7f4}
+.medical-capabilities h3{margin:12px 0 0;font:700 19px var(--sans)}
+.client-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:22px}
+.client-grid>div{display:grid;place-items:center;text-align:center;gap:8px;padding:14px;background:white;border:1px solid var(--line);border-radius:8px;font-size:13px}
+.client-grid img{width:115px;height:58px;object-fit:contain}
+.client-grid img[hidden]{display:none}
+.medical-contact{background:#0b293e;color:white;padding-block:55px}
+.medical-contact p{color:#d1e4ee}
+.medical-contact-inner>.button{justify-self:end}
+.shop-page{padding-block:clamp(28px,6vw,75px);min-height:50vh}
+.shop-page h1{margin:0 0 20px}
+.shop-page h2{margin:24px 0 12px;font:700 clamp(22px,3vw,34px)/1.2 var(--sans)}
+.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,6vw,80px);margin:25px 0 44px}
+.detail-image{background:var(--mist);width:100%;height:420px;object-fit:contain;border:1px solid var(--line);border-radius:14px}
+.detail-layout .eyebrow{font-size:11px}
+.specs{padding:0;margin:20px 0;border-top:1px solid var(--line)}
+.specs div{display:grid;grid-template-columns:125px 1fr;border-bottom:1px solid var(--line);padding:10px 0;gap:10px}
+.specs dt{font-weight:700}
+.specs dd{margin:0}
+.thumb-row,.shop-actions,.admin-tabs{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-block:12px}
+.thumb-row button{padding:3px;border:1px solid var(--line);background:white;border-radius:5px}
+.thumb-row button[aria-pressed=true],.admin-tabs button[aria-pressed=true]{border-color:#14594c;background:#e8f6f8}
+.thumb-row img{width:65px;height:65px;object-fit:contain}
+.commerce-form{display:grid;gap:13px}
+.commerce-form label,.drawer-item label{display:grid;gap:5px;font-size:14px;font-weight:650}
+.commerce-form :is(input,select,textarea),.drawer-item input{max-width:100%;width:100%;border:1px solid #b8ccd8;border-radius:6px;padding:9px 10px;background:#fff;color:var(--ink)}
+.commerce-form input[type=number],.drawer-item input{max-width:110px}
+.account-form,.admin-editor{width:min(100%,640px);padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--mist)}
+.history-row{border-bottom:1px solid var(--line);padding:13px 0}
+.history-row h3,.history-row p{margin:0 0 6px}
+.admin-row{display:flex;justify-content:space-between;gap:12px}
+.commerce-form .admin-check{display:flex;align-items:center}
+.admin-check input[type=checkbox]{width:auto}
+.commerce-drawer{position:fixed;inset:0 0 0 auto;margin:0;height:100dvh;max-height:none;width:min(100%,500px);max-width:100%;border:0;padding:22px;overflow:auto;color:var(--ink);box-shadow:0 0 40px #001b4b44}
+.commerce-drawer[open]{animation:slide-in .26s ease-out}
+.commerce-drawer::backdrop{background:#102c28aa}
+.commerce-drawer .quote-form{padding:14px 0}
+.cart-photo{width:62px;height:65px;object-fit:contain;background:var(--mist)}
+.commerce-drawer .quote-success strong{overflow-wrap:anywhere}
+.page-enter{animation:page-enter .24s ease-out both}
+@keyframes page-enter{from{opacity:.75}to{opacity:1}}
+@keyframes slide-in{from{transform:translateX(100%)}to{transform:none}}
+@media(max-width:1100px){.medical-categories{grid-template-columns:repeat(3,1fr)}.site-header .main-nav{font-size:11px;gap:9px}}
+@media(max-width:800px){.detail-layout,.medical-company{grid-template-columns:1fr;gap:22px}.medical-hero-grid{grid-template-columns:1fr;min-height:0}.medical-hero-copy{padding:48px 24px 38px}.medical-quick>.wrap>*{padding:14px 8px}.medical-capabilities{grid-template-columns:1fr}.detail-image{height:330px}}
+@media(max-width:530px){.medical-hero h1{font-size:clamp(38px,11vw,56px)}.medical-quick>.wrap{grid-template-columns:1fr}.medical-quick>.wrap>*+*{border-left:0;border-top:1px solid #cddfe4}.medical-categories{grid-template-columns:repeat(2,1fr)}.medical-contact-inner{grid-template-columns:1fr;gap:10px}.medical-contact-inner>.button{justify-self:start}.medical-home .section-heading{align-items:start;flex-direction:column}.product-photo{height:160px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.site-header .brand-logo-frame,.footer-brand{display:flex;align-items:center;gap:10px}
+.site-header .brand-logo,.footer-brand .footer-brand-logo{width:56px;height:53px;flex:none;object-fit:contain;border-radius:5px;background:#fff}
+.jj-brand-name{display:grid;font:800 clamp(14px,1.55vw,21px)/1.12 var(--sans);letter-spacing:-.025em}
+.jj-brand-name span{font-size:.74em;font-weight:650;letter-spacing:.05em}
+
+.site-header .brand-logo-frame{background:transparent;border:0;box-shadow:none;padding:0}
+.site-header .jj-brand-name{font-size:clamp(15px,1.45vw,21px);gap:4px}
+.site-header .jj-brand-name span{font-size:10px;line-height:1.25;letter-spacing:0;color:#45635b}
+.header-auth{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.header-auth a{display:inline-flex;align-items:center;min-height:36px}
+.header-auth a:hover{color:#14594c}
+.header-auth a:last-child{padding-inline:9px;border:1px solid #b4c9bf;border-radius:5px;color:#14594c}
+.header-auth a:last-child:hover{background:#e8f1eb}
+@media(max-width:880px){
+  .header-auth{min-height:44px;padding-inline:8px}
+}
+@media(max-width:390px){
+  .site-header .brand-logo-frame{width:min(228px, calc(100vw - 90px));gap:7px}
+  .site-header .brand-logo{width:43px;height:42px}
+  .site-header .jj-brand-name{font-size:14px}
+}

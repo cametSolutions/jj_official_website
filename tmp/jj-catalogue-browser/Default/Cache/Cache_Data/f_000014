@@ -1,0 +1,326 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/src/pages/About.jsx");import __vite__cjsImport0_react_jsxDevRuntime from "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=b7658f9c"; const jsxDEV = __vite__cjsImport0_react_jsxDevRuntime["jsxDEV"];
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScope;
+let prevRefreshReg;
+let prevRefreshSig;
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+  prevRefreshReg = window.$RefreshReg$;
+  prevRefreshSig = window.$RefreshSig$;
+  window.$RefreshReg$ = RefreshRuntime.getRefreshReg("C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx");
+  window.$RefreshSig$ = RefreshRuntime.createSignatureFunctionForTransform;
+}
+import __vite__cjsImport3_reactRouterDom from "/node_modules/.vite/deps/react-router-dom.js?v=b7658f9c"; const Link = __vite__cjsImport3_reactRouterDom["Link"];
+import { ArrowRight, Globe2, HeartHandshake, Lightbulb, ShieldCheck } from "/node_modules/.vite/deps/lucide-react.js?v=b7658f9c";
+export default function About() {
+  return /* @__PURE__ */ jsxDEV("main", { className: "inner-page", children: [
+    /* @__PURE__ */ jsxDEV("section", { className: "editorial-hero wrap", "data-reveal": true, children: [
+      /* @__PURE__ */ jsxDEV("div", { children: [
+        /* @__PURE__ */ jsxDEV("div", { className: "eyebrow", children: [
+          /* @__PURE__ */ jsxDEV("span", { className: "eyebrow-line" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+            lineNumber: 23,
+            columnNumber: 153
+          }, this),
+          " OUR STORY · EST. 1999"
+        ] }, void 0, true, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+          lineNumber: 23,
+          columnNumber: 128
+        }, this),
+        /* @__PURE__ */ jsxDEV("h1", { children: [
+          "A Kerala story,",
+          /* @__PURE__ */ jsxDEV("br", {}, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+            lineNumber: 23,
+            columnNumber: 233
+          }, this),
+          /* @__PURE__ */ jsxDEV("em", { children: "made to travel." }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+            lineNumber: 23,
+            columnNumber: 239
+          }, this)
+        ] }, void 0, true, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+          lineNumber: 23,
+          columnNumber: 214
+        }, this),
+        /* @__PURE__ */ jsxDEV("p", { children: "Good instruments begin with listening. That belief has shaped JJ International from the very beginning." }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+          lineNumber: 23,
+          columnNumber: 268
+        }, this),
+        /* @__PURE__ */ jsxDEV("div", { className: "breadcrumbs", children: [
+          "Home ",
+          /* @__PURE__ */ jsxDEV("span", { children: "/" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+            lineNumber: 23,
+            columnNumber: 412
+          }, this),
+          " Our story"
+        ] }, void 0, true, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+          lineNumber: 23,
+          columnNumber: 378
+        }, this)
+      ] }, void 0, true, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+        lineNumber: 23,
+        columnNumber: 123
+      }, this),
+      /* @__PURE__ */ jsxDEV("img", { src: "/images/special-catalogue-cover.jpg", alt: "JJ International Instruments special catalogue cover", "data-reveal-image": true }, void 0, false, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+        lineNumber: 23,
+        columnNumber: 448
+      }, this)
+    ] }, void 0, true, {
+      fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+      lineNumber: 23,
+      columnNumber: 70
+    }, this),
+    /* @__PURE__ */ jsxDEV("section", { className: "story-body wrap", "data-reveal": true, children: [
+      /* @__PURE__ */ jsxDEV("div", { className: "section-kicker", children: "01   /   WHO WE ARE" }, void 0, false, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+        lineNumber: 23,
+        columnNumber: 633
+      }, this),
+      /* @__PURE__ */ jsxDEV("div", { className: "story-grid", children: [
+        /* @__PURE__ */ jsxDEV("h2", { children: [
+          "Made with care.",
+          /* @__PURE__ */ jsxDEV("br", {}, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+            lineNumber: 23,
+            columnNumber: 747
+          }, this),
+          /* @__PURE__ */ jsxDEV("em", { children: "Built on trust." }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+            lineNumber: 23,
+            columnNumber: 753
+          }, this)
+        ] }, void 0, true, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+          lineNumber: 23,
+          columnNumber: 728
+        }, this),
+        /* @__PURE__ */ jsxDEV("div", { children: [
+          /* @__PURE__ */ jsxDEV("p", { children: "JJ “International Instruments” is a well established company from south Indian state, Kerala – The renowned ‘Gods Own Country’. We are engaged in manufacturing and distribution of 100% pure quality stainless steel surgical instruments for all department of surgery since 1999. Our instruments are distributed throughout India and Middle East." }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+            lineNumber: 23,
+            columnNumber: 787
+          }, this),
+          /* @__PURE__ */ jsxDEV("p", { children: "Our dedicated research and development team works closely with surgeons to modify, design and manufacture complex instruments around their requirements. That partnership is at the heart of everything we make." }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+            lineNumber: 23,
+            columnNumber: 1136
+          }, this)
+        ] }, void 0, true, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+          lineNumber: 23,
+          columnNumber: 782
+        }, this)
+      ] }, void 0, true, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+        lineNumber: 23,
+        columnNumber: 700
+      }, this),
+      /* @__PURE__ */ jsxDEV("div", { className: "values-grid", children: [
+        /* @__PURE__ */ jsxDEV("article", { "data-reveal-item": true, children: [
+          /* @__PURE__ */ jsxDEV("span", { children: "01" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+            lineNumber: 23,
+            columnNumber: 1418
+          }, this),
+          /* @__PURE__ */ jsxDEV(HeartHandshake, {}, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+            lineNumber: 23,
+            columnNumber: 1433
+          }, this),
+          /* @__PURE__ */ jsxDEV("h3", { children: "Made together" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+            lineNumber: 23,
+            columnNumber: 1451
+          }, this),
+          /* @__PURE__ */ jsxDEV("p", { children: "We listen to the people who use our instruments and build around what they need." }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+            lineNumber: 23,
+            columnNumber: 1473
+          }, this)
+        ] }, void 0, true, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+          lineNumber: 23,
+          columnNumber: 1392
+        }, this),
+        /* @__PURE__ */ jsxDEV("article", { "data-reveal-item": true, children: [
+          /* @__PURE__ */ jsxDEV("span", { children: "02" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+            lineNumber: 23,
+            columnNumber: 1596
+          }, this),
+          /* @__PURE__ */ jsxDEV(ShieldCheck, {}, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+            lineNumber: 23,
+            columnNumber: 1611
+          }, this),
+          /* @__PURE__ */ jsxDEV("h3", { children: "Quality minded" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+            lineNumber: 23,
+            columnNumber: 1626
+          }, this),
+          /* @__PURE__ */ jsxDEV("p", { children: "Careful material selection and attention to detail guide our manufacturing work." }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+            lineNumber: 23,
+            columnNumber: 1649
+          }, this)
+        ] }, void 0, true, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+          lineNumber: 23,
+          columnNumber: 1570
+        }, this),
+        /* @__PURE__ */ jsxDEV("article", { "data-reveal-item": true, children: [
+          /* @__PURE__ */ jsxDEV("span", { children: "03" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+            lineNumber: 23,
+            columnNumber: 1772
+          }, this),
+          /* @__PURE__ */ jsxDEV(Lightbulb, {}, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+            lineNumber: 23,
+            columnNumber: 1787
+          }, this),
+          /* @__PURE__ */ jsxDEV("h3", { children: "Always curious" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+            lineNumber: 23,
+            columnNumber: 1800
+          }, this),
+          /* @__PURE__ */ jsxDEV("p", { children: "Our R&D team takes on complex ideas and makes them practical." }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+            lineNumber: 23,
+            columnNumber: 1823
+          }, this)
+        ] }, void 0, true, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+          lineNumber: 23,
+          columnNumber: 1746
+        }, this),
+        /* @__PURE__ */ jsxDEV("article", { "data-reveal-item": true, children: [
+          /* @__PURE__ */ jsxDEV("span", { children: "04" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+            lineNumber: 23,
+            columnNumber: 1931
+          }, this),
+          /* @__PURE__ */ jsxDEV(Globe2, {}, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+            lineNumber: 23,
+            columnNumber: 1946
+          }, this),
+          /* @__PURE__ */ jsxDEV("h3", { children: "Open to the world" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+            lineNumber: 23,
+            columnNumber: 1956
+          }, this),
+          /* @__PURE__ */ jsxDEV("p", { children: "Made in Kerala and shared with customers across global markets." }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+            lineNumber: 23,
+            columnNumber: 1982
+          }, this)
+        ] }, void 0, true, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+          lineNumber: 23,
+          columnNumber: 1905
+        }, this)
+      ] }, void 0, true, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+        lineNumber: 23,
+        columnNumber: 1363
+      }, this)
+    ] }, void 0, true, {
+      fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+      lineNumber: 23,
+      columnNumber: 584
+    }, this),
+    /* @__PURE__ */ jsxDEV("section", { className: "about-cta", children: /* @__PURE__ */ jsxDEV("div", { className: "wrap", children: [
+      /* @__PURE__ */ jsxDEV("div", { children: [
+        /* @__PURE__ */ jsxDEV("span", { className: "eyebrow", children: [
+          /* @__PURE__ */ jsxDEV("span", { className: "eyebrow-line" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+            lineNumber: 23,
+            columnNumber: 2162
+          }, this),
+          " WORK WITH JJ"
+        ] }, void 0, true, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+          lineNumber: 23,
+          columnNumber: 2136
+        }, this),
+        /* @__PURE__ */ jsxDEV("h2", { children: [
+          "Let’s make something",
+          /* @__PURE__ */ jsxDEV("br", {}, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+            lineNumber: 23,
+            columnNumber: 2239
+          }, this),
+          /* @__PURE__ */ jsxDEV("em", { children: "that works better." }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+            lineNumber: 23,
+            columnNumber: 2245
+          }, this)
+        ] }, void 0, true, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+          lineNumber: 23,
+          columnNumber: 2215
+        }, this)
+      ] }, void 0, true, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+        lineNumber: 23,
+        columnNumber: 2131
+      }, this),
+      /* @__PURE__ */ jsxDEV(Link, { className: "button button-white", to: "/services", children: [
+        "Explore our services ",
+        /* @__PURE__ */ jsxDEV(ArrowRight, { size: 16 }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+          lineNumber: 23,
+          columnNumber: 2357
+        }, this)
+      ] }, void 0, true, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+        lineNumber: 23,
+        columnNumber: 2283
+      }, this)
+    ] }, void 0, true, {
+      fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+      lineNumber: 23,
+      columnNumber: 2109
+    }, this) }, void 0, false, {
+      fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+      lineNumber: 23,
+      columnNumber: 2078
+    }, this)
+  ] }, void 0, true, {
+    fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx",
+    lineNumber: 23,
+    columnNumber: 41
+  }, this);
+}
+_c = About;
+var _c;
+$RefreshReg$(_c, "About");
+if (import.meta.hot && !inWebWorker) {
+  window.$RefreshReg$ = prevRefreshReg;
+  window.$RefreshSig$ = prevRefreshSig;
+}
+if (import.meta.hot && !inWebWorker) {
+  RefreshRuntime.__hmr_import(import.meta.url).then((currentExports) => {
+    RefreshRuntime.registerExportsForReactRefresh("C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("C:/Users/hp/Desktop/jjwebsite/frontend/src/pages/About.jsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+
+//# sourceMappingURL=data:application/json;base64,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QUFFO0FBQUEsYUFBMUQ7QUFBQTtBQUFBO0FBQUE7QUFBQSxlQUF1RTtBQUFBLFFBQU8sdUJBQUMsUUFBRztBQUFBO0FBQUEsVUFBb0IsdUJBQUMsVUFBRDtBQUFBO0FBQUE7QUFBQTtBQUFBLGlCQUFHO0FBQUEsVUFBRSx1QkFBQyxRQUFHLGtDQUFKO0FBQUE7QUFBQTtBQUFBO0FBQUEsaUJBQXNCO0FBQUEsYUFBbkQ7QUFBQTtBQUFBO0FBQUE7QUFBQSxlQUF3RDtBQUFBLFdBQTNJO0FBQUE7QUFBQTtBQUFBO0FBQUEsYUFBZ0o7QUFBQSxNQUFNLHVCQUFDLFFBQUssV0FBVSx1QkFBc0IsSUFBRyxhQUFZO0FBQUE7QUFBQSxRQUFxQix1QkFBQyxjQUFXLE1BQU0sTUFBbEI7QUFBQTtBQUFBO0FBQUE7QUFBQSxlQUFxQjtBQUFBLFdBQS9GO0FBQUE7QUFBQTtBQUFBO0FBQUEsYUFBaUc7QUFBQSxTQUE3UTtBQUFBO0FBQUE7QUFBQTtBQUFBLFdBQW9SLEtBQW5UO0FBQUE7QUFBQTtBQUFBO0FBQUEsV0FBeVQ7QUFBQSxPQUF0eUU7QUFBQTtBQUFBO0FBQUE7QUFBQSxTQUFnekU7QUFBUztBQUFDQyxLQUEzMEVEO0FBQUssSUFBQUM7QUFBQSxhQUFBQSxJQUFBIiwibmFtZXMiOlsiTGluayIsIkFycm93UmlnaHQiLCJHbG9iZTIiLCJIZWFydEhhbmRzaGFrZSIsIkxpZ2h0YnVsYiIsIlNoaWVsZENoZWNrIiwiQWJvdXQiLCJfYyJdLCJpZ25vcmVMaXN0IjpbXSwic291cmNlcyI6WyJBYm91dC5qc3giXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IHsgTGluayB9IGZyb20gJ3JlYWN0LXJvdXRlci1kb20nO1xuaW1wb3J0IHsgQXJyb3dSaWdodCwgR2xvYmUyLCBIZWFydEhhbmRzaGFrZSwgTGlnaHRidWxiLCBTaGllbGRDaGVjayB9IGZyb20gJ2x1Y2lkZS1yZWFjdCc7XG5cbmV4cG9ydCBkZWZhdWx0IGZ1bmN0aW9uIEFib3V0KCkgeyByZXR1cm4gPG1haW4gY2xhc3NOYW1lPVwiaW5uZXItcGFnZVwiPjxzZWN0aW9uIGNsYXNzTmFtZT1cImVkaXRvcmlhbC1oZXJvIHdyYXBcIiBkYXRhLXJldmVhbD48ZGl2PjxkaXYgY2xhc3NOYW1lPVwiZXllYnJvd1wiPjxzcGFuIGNsYXNzTmFtZT1cImV5ZWJyb3ctbGluZVwiLz4gT1VSIFNUT1JZIMK3IEVTVC4gMTk5OTwvZGl2PjxoMT5BIEtlcmFsYSBzdG9yeSw8YnIvPjxlbT5tYWRlIHRvIHRyYXZlbC48L2VtPjwvaDE+PHA+R29vZCBpbnN0cnVtZW50cyBiZWdpbiB3aXRoIGxpc3RlbmluZy4gVGhhdCBiZWxpZWYgaGFzIHNoYXBlZCBKSiBJbnRlcm5hdGlvbmFsIGZyb20gdGhlIHZlcnkgYmVnaW5uaW5nLjwvcD48ZGl2IGNsYXNzTmFtZT1cImJyZWFkY3J1bWJzXCI+SG9tZSA8c3Bhbj4vPC9zcGFuPiBPdXIgc3Rvcnk8L2Rpdj48L2Rpdj48aW1nIHNyYz1cIi9pbWFnZXMvc3BlY2lhbC1jYXRhbG9ndWUtY292ZXIuanBnXCIgYWx0PVwiSkogSW50ZXJuYXRpb25hbCBJbnN0cnVtZW50cyBzcGVjaWFsIGNhdGFsb2d1ZSBjb3ZlclwiIGRhdGEtcmV2ZWFsLWltYWdlLz48L3NlY3Rpb24+PHNlY3Rpb24gY2xhc3NOYW1lPVwic3RvcnktYm9keSB3cmFwXCIgZGF0YS1yZXZlYWw+PGRpdiBjbGFzc05hbWU9XCJzZWN0aW9uLWtpY2tlclwiPjAxICZuYnNwOyAvICZuYnNwOyBXSE8gV0UgQVJFPC9kaXY+PGRpdiBjbGFzc05hbWU9XCJzdG9yeS1ncmlkXCI+PGgyPk1hZGUgd2l0aCBjYXJlLjxici8+PGVtPkJ1aWx0IG9uIHRydXN0LjwvZW0+PC9oMj48ZGl2PjxwPkpKIOKAnEludGVybmF0aW9uYWwgSW5zdHJ1bWVudHPigJ0gaXMgYSB3ZWxsIGVzdGFibGlzaGVkIGNvbXBhbnkgZnJvbSBzb3V0aCBJbmRpYW4gc3RhdGUsIEtlcmFsYSDigJMgVGhlIHJlbm93bmVkIOKAmEdvZHMgT3duIENvdW50cnnigJkuIFdlIGFyZSBlbmdhZ2VkIGluIG1hbnVmYWN0dXJpbmcgYW5kIGRpc3RyaWJ1dGlvbiBvZiAxMDAlIHB1cmUgcXVhbGl0eSBzdGFpbmxlc3Mgc3RlZWwgc3VyZ2ljYWwgaW5zdHJ1bWVudHMgZm9yIGFsbCBkZXBhcnRtZW50IG9mIHN1cmdlcnkgc2luY2UgMTk5OS4gT3VyIGluc3RydW1lbnRzIGFyZSBkaXN0cmlidXRlZCB0aHJvdWdob3V0IEluZGlhIGFuZCBNaWRkbGUgRWFzdC48L3A+PHA+T3VyIGRlZGljYXRlZCByZXNlYXJjaCBhbmQgZGV2ZWxvcG1lbnQgdGVhbSB3b3JrcyBjbG9zZWx5IHdpdGggc3VyZ2VvbnMgdG8gbW9kaWZ5LCBkZXNpZ24gYW5kIG1hbnVmYWN0dXJlIGNvbXBsZXggaW5zdHJ1bWVudHMgYXJvdW5kIHRoZWlyIHJlcXVpcmVtZW50cy4gVGhhdCBwYXJ0bmVyc2hpcCBpcyBhdCB0aGUgaGVhcnQgb2YgZXZlcnl0aGluZyB3ZSBtYWtlLjwvcD48L2Rpdj48L2Rpdj48ZGl2IGNsYXNzTmFtZT1cInZhbHVlcy1ncmlkXCI+PGFydGljbGUgZGF0YS1yZXZlYWwtaXRlbT48c3Bhbj4wMTwvc3Bhbj48SGVhcnRIYW5kc2hha2UvPjxoMz5NYWRlIHRvZ2V0aGVyPC9oMz48cD5XZSBsaXN0ZW4gdG8gdGhlIHBlb3BsZSB3aG8gdXNlIG91ciBpbnN0cnVtZW50cyBhbmQgYnVpbGQgYXJvdW5kIHdoYXQgdGhleSBuZWVkLjwvcD48L2FydGljbGU+PGFydGljbGUgZGF0YS1yZXZlYWwtaXRlbT48c3Bhbj4wMjwvc3Bhbj48U2hpZWxkQ2hlY2svPjxoMz5RdWFsaXR5IG1pbmRlZDwvaDM+PHA+Q2FyZWZ1bCBtYXRlcmlhbCBzZWxlY3Rpb24gYW5kIGF0dGVudGlvbiB0byBkZXRhaWwgZ3VpZGUgb3VyIG1hbnVmYWN0dXJpbmcgd29yay48L3A+PC9hcnRpY2xlPjxhcnRpY2xlIGRhdGEtcmV2ZWFsLWl0ZW0+PHNwYW4+MDM8L3NwYW4+PExpZ2h0YnVsYi8+PGgzPkFsd2F5cyBjdXJpb3VzPC9oMz48cD5PdXIgUiZhbXA7RCB0ZWFtIHRha2VzIG9uIGNvbXBsZXggaWRlYXMgYW5kIG1ha2VzIHRoZW0gcHJhY3RpY2FsLjwvcD48L2FydGljbGU+PGFydGljbGUgZGF0YS1yZXZlYWwtaXRlbT48c3Bhbj4wNDwvc3Bhbj48R2xvYmUyLz48aDM+T3BlbiB0byB0aGUgd29ybGQ8L2gzPjxwPk1hZGUgaW4gS2VyYWxhIGFuZCBzaGFyZWQgd2l0aCBjdXN0b21lcnMgYWNyb3NzIGdsb2JhbCBtYXJrZXRzLjwvcD48L2FydGljbGU+PC9kaXY+PC9zZWN0aW9uPjxzZWN0aW9uIGNsYXNzTmFtZT1cImFib3V0LWN0YVwiPjxkaXYgY2xhc3NOYW1lPVwid3JhcFwiPjxkaXY+PHNwYW4gY2xhc3NOYW1lPVwiZXllYnJvd1wiPjxzcGFuIGNsYXNzTmFtZT1cImV5ZWJyb3ctbGluZVwiLz4gV09SSyBXSVRIIEpKPC9zcGFuPjxoMj5MZXTigJlzIG1ha2Ugc29tZXRoaW5nPGJyLz48ZW0+dGhhdCB3b3JrcyBiZXR0ZXIuPC9lbT48L2gyPjwvZGl2PjxMaW5rIGNsYXNzTmFtZT1cImJ1dHRvbiBidXR0b24td2hpdGVcIiB0bz1cIi9zZXJ2aWNlc1wiPkV4cGxvcmUgb3VyIHNlcnZpY2VzIDxBcnJvd1JpZ2h0IHNpemU9ezE2fS8+PC9MaW5rPjwvZGl2Pjwvc2VjdGlvbj48L21haW4+OyB9XG4iXSwiZmlsZSI6IkM6L1VzZXJzL2hwL0Rlc2t0b3Avamp3ZWJzaXRlL2Zyb250ZW5kL3NyYy9wYWdlcy9BYm91dC5qc3gifQ==

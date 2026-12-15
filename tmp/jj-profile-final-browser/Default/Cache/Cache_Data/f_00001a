@@ -1,0 +1,548 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/src/components/SurgicalPresenter.jsx");import __vite__cjsImport0_react_jsxDevRuntime from "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=0e89f7c9"; const jsxDEV = __vite__cjsImport0_react_jsxDevRuntime["jsxDEV"];
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScope;
+let prevRefreshReg;
+let prevRefreshSig;
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+  prevRefreshReg = window.$RefreshReg$;
+  prevRefreshSig = window.$RefreshSig$;
+  window.$RefreshReg$ = RefreshRuntime.getRefreshReg("C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx");
+  window.$RefreshSig$ = RefreshRuntime.createSignatureFunctionForTransform;
+}
+var _s = $RefreshSig$();
+import __vite__cjsImport3_react from "/node_modules/.vite/deps/react.js?v=0e89f7c9"; const useLayoutEffect = __vite__cjsImport3_react["useLayoutEffect"]; const useRef = __vite__cjsImport3_react["useRef"];
+import { m, useReducedMotion } from "/node_modules/.vite/deps/framer-motion.js?v=0e89f7c9";
+export default function SurgicalPresenter({ scope, cue }) {
+  _s();
+  const anchor = useRef(null);
+  const reduced = useReducedMotion();
+  useLayoutEffect(() => {
+    if (reduced) return;
+    const slot = anchor.current;
+    const travel = slot.firstElementChild;
+    let frame = 0;
+    function update() {
+      frame = 0;
+      const dock = scope.current?.querySelector(".surgical-presenter-dock");
+      if (!dock) return;
+      const from = slot.getBoundingClientRect();
+      const to = dock.getBoundingClientRect();
+      const x = to.left + to.width / 2 - from.left;
+      const y = to.top + to.height / 2 - from.top;
+      const start = Math.min(window.innerHeight * 0.68, from.top + window.scrollY - 24);
+      const distance = Math.max(1, y + start - window.innerHeight * 0.48);
+      const progress = Math.min(1, Math.max(0, (start - from.top) / distance));
+      const lateral = Math.min(1, progress / 0.46);
+      const left = x * lateral * lateral * (3 - 2 * lateral);
+      const stride = Math.sin(progress * Math.PI * 16);
+      const gait = Math.min(1, progress * 12, (1 - progress) * 12);
+      const descent = y * progress - Math.abs(stride) * gait * 6;
+      travel.style.transform = `translate3d(${left}px, ${descent}px, 0) scale(${1 - 0.42 * progress})`;
+      travel.style.setProperty("--presenter-stride", `${stride * gait * 22}deg`);
+      travel.style.setProperty("--presenter-lean", `${(-5 + stride * 2) * gait}deg`);
+      slot.toggleAttribute("data-presenter-travelling", progress > 0);
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    schedule();
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      travel.style.removeProperty("transform");
+      travel.style.removeProperty("--presenter-stride");
+      travel.style.removeProperty("--presenter-lean");
+      slot.removeAttribute("data-presenter-travelling");
+    };
+  }, [reduced, scope]);
+  return /* @__PURE__ */ jsxDEV("div", { className: "surgical-presenter-anchor", ref: anchor, "aria-hidden": "true", children: /* @__PURE__ */ jsxDEV("div", { className: "surgical-presenter-travel", children: /* @__PURE__ */ jsxDEV("div", { className: "performer-blocking", children: [
+    /* @__PURE__ */ jsxDEV("div", { className: "performer-shadow" }, void 0, false, {
+      fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+      lineNumber: 73,
+      columnNumber: 43
+    }, this),
+    /* @__PURE__ */ jsxDEV("svg", { className: "surgical-presenter-art", viewBox: "0 0 180 270", children: [
+      /* @__PURE__ */ jsxDEV("defs", { children: [
+        /* @__PURE__ */ jsxDEV("linearGradient", { id: "presenter-scrubs", x2: "1", y2: "1", children: [
+          /* @__PURE__ */ jsxDEV("stop", { stopColor: "#9878bd" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 76,
+            columnNumber: 63
+          }, this),
+          /* @__PURE__ */ jsxDEV("stop", { offset: "1", stopColor: "#493364" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 76,
+            columnNumber: 91
+          }, this)
+        ] }, void 0, true, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+          lineNumber: 76,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ jsxDEV("radialGradient", { id: "presenter-skin", cx: ".37", cy: ".28", r: ".76", children: [
+          /* @__PURE__ */ jsxDEV("stop", { stopColor: "#e7b18e" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 77,
+            columnNumber: 73
+          }, this),
+          /* @__PURE__ */ jsxDEV("stop", { offset: "1", stopColor: "#9a624c" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 77,
+            columnNumber: 101
+          }, this)
+        ] }, void 0, true, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+          lineNumber: 77,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ jsxDEV("linearGradient", { id: "presenter-mask", x2: "1", y2: "1", children: [
+          /* @__PURE__ */ jsxDEV("stop", { stopColor: "#edf8f2" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 78,
+            columnNumber: 61
+          }, this),
+          /* @__PURE__ */ jsxDEV("stop", { offset: "1", stopColor: "#8bb6ae" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 78,
+            columnNumber: 89
+          }, this)
+        ] }, void 0, true, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+          lineNumber: 78,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ jsxDEV("g", { id: "presenter-profile", children: [
+          /* @__PURE__ */ jsxDEV("path", { d: "M65 66Q64 44 89 43Q112 44 114 65L117 76L126 84L118 89Q118 110 102 119L80 114Q66 103 65 66Z", fill: "url(#presenter-skin)" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 80,
+            columnNumber: 13
+          }, this),
+          /* @__PURE__ */ jsxDEV("path", { d: "M65 72Q54 55 66 38Q80 24 106 34Q120 40 119 64L103 66L85 64L70 75Z", fill: "url(#presenter-scrubs)" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 81,
+            columnNumber: 13
+          }, this),
+          /* @__PURE__ */ jsxDEV("ellipse", { cx: "78", cy: "83", rx: "7", ry: "9", fill: "#be886c" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 82,
+            columnNumber: 13
+          }, this),
+          /* @__PURE__ */ jsxDEV("path", { d: "M68 58Q89 49 116 56", fill: "none", stroke: "#c4a9df", strokeWidth: "2" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 83,
+            columnNumber: 13
+          }, this),
+          /* @__PURE__ */ jsxDEV("circle", { cx: "110", cy: "75", r: "2.7", fill: "#382d29" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 84,
+            columnNumber: 13
+          }, this),
+          /* @__PURE__ */ jsxDEV("path", { d: "M109 98l7 1", stroke: "#865647", strokeWidth: "1.5", strokeLinecap: "round" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 85,
+            columnNumber: 13
+          }, this)
+        ] }, void 0, true, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+          lineNumber: 79,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ jsxDEV("g", { id: "presenter-profile-body", children: [
+          /* @__PURE__ */ jsxDEV("g", { className: "profile-step profile-step-back", children: [
+            /* @__PURE__ */ jsxDEV("path", { className: "profile-thigh", fill: "none", stroke: "#46345c", strokeWidth: "18", strokeLinecap: "round" }, void 0, false, {
+              fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+              lineNumber: 89,
+              columnNumber: 15
+            }, this),
+            /* @__PURE__ */ jsxDEV("path", { className: "profile-boot", fill: "none", stroke: "#30243d", strokeWidth: "8", strokeLinecap: "round" }, void 0, false, {
+              fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+              lineNumber: 90,
+              columnNumber: 15
+            }, this)
+          ] }, void 0, true, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 88,
+            columnNumber: 13
+          }, this),
+          /* @__PURE__ */ jsxDEV("path", { d: "M79 116Q95 112 107 130L110 156L104 190Q87 197 67 186L71 153Q66 132 79 116Z", fill: "url(#presenter-scrubs)" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 92,
+            columnNumber: 13
+          }, this),
+          /* @__PURE__ */ jsxDEV("path", { d: "M78 123Q89 120 101 135", fill: "none", stroke: "#ad8cc6", strokeWidth: "3" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 93,
+            columnNumber: 13
+          }, this),
+          /* @__PURE__ */ jsxDEV("g", { className: "profile-step", children: [
+            /* @__PURE__ */ jsxDEV("path", { className: "profile-thigh", fill: "none", stroke: "#715590", strokeWidth: "19", strokeLinecap: "round" }, void 0, false, {
+              fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+              lineNumber: 95,
+              columnNumber: 15
+            }, this),
+            /* @__PURE__ */ jsxDEV("path", { className: "profile-boot", fill: "none", stroke: "#39294a", strokeWidth: "9", strokeLinecap: "round" }, void 0, false, {
+              fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+              lineNumber: 96,
+              columnNumber: 15
+            }, this)
+          ] }, void 0, true, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 94,
+            columnNumber: 13
+          }, this)
+        ] }, void 0, true, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+          lineNumber: 87,
+          columnNumber: 11
+        }, this)
+      ] }, void 0, true, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+        lineNumber: 75,
+        columnNumber: 9
+      }, this),
+      /* @__PURE__ */ jsxDEV("g", { className: "performer-front-body", children: [
+        /* @__PURE__ */ jsxDEV("g", { className: "performer-leg performer-leg-left", children: [
+          /* @__PURE__ */ jsxDEV("path", { d: "M57 173H88L84 237H61Z", fill: "#624881" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 102,
+            columnNumber: 11
+          }, this),
+          /* @__PURE__ */ jsxDEV("path", { d: "M61 233H84L92 245Q91 251 84 251H54Q48 246 61 233Z", fill: "#372742" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 102,
+            columnNumber: 60
+          }, this)
+        ] }, void 0, true, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+          lineNumber: 101,
+          columnNumber: 9
+        }, this),
+        /* @__PURE__ */ jsxDEV("g", { className: "performer-leg performer-leg-right", children: [
+          /* @__PURE__ */ jsxDEV("path", { d: "M92 173H123L119 237H96Z", fill: "#4e386b" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 105,
+            columnNumber: 11
+          }, this),
+          /* @__PURE__ */ jsxDEV("path", { d: "M96 233H119L127 245Q126 251 119 251H89Q83 246 96 233Z", fill: "#30243d" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 105,
+            columnNumber: 62
+          }, this)
+        ] }, void 0, true, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+          lineNumber: 104,
+          columnNumber: 9
+        }, this),
+        /* @__PURE__ */ jsxDEV("path", { className: "performer-torso", d: "M34 181 L40 143 Q49 125 73 121 L106 121 Q133 124 142 148 L149 181 Q93 207 34 181Z", fill: "url(#presenter-scrubs)" }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+          lineNumber: 107,
+          columnNumber: 9
+        }, this),
+        /* @__PURE__ */ jsxDEV("g", { className: "performer-rest-arms", children: [
+          /* @__PURE__ */ jsxDEV("g", { className: "performer-arm performer-arm-left", children: [
+            /* @__PURE__ */ jsxDEV("path", { d: "M45 137Q36 134 32 148L26 168L43 172L53 149Z", fill: "url(#presenter-scrubs)" }, void 0, false, {
+              fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+              lineNumber: 110,
+              columnNumber: 13
+            }, this),
+            /* @__PURE__ */ jsxDEV("path", { d: "M29 166L42 170L37 193Q42 197 39 201L36 199L35 206Q33 214 26 209Q22 206 24 199Z", fill: "url(#presenter-skin)" }, void 0, false, {
+              fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+              lineNumber: 111,
+              columnNumber: 13
+            }, this),
+            /* @__PURE__ */ jsxDEV("path", { d: "m28 201-1 5m5-4-1 6", stroke: "#9a624c", strokeWidth: "1", strokeLinecap: "round" }, void 0, false, {
+              fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+              lineNumber: 112,
+              columnNumber: 13
+            }, this)
+          ] }, void 0, true, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 109,
+            columnNumber: 11
+          }, this),
+          /* @__PURE__ */ jsxDEV("g", { className: "performer-arm performer-arm-right", children: /* @__PURE__ */ jsxDEV(
+            m.g,
+            {
+              style: { transformOrigin: "135px 143px" },
+              initial: { rotate: 0 },
+              animate: cue > 0 && !reduced ? { rotate: [0, -88, 0] } : { rotate: 0 },
+              transition: { duration: reduced ? 0 : 0.68, ease: "easeInOut" },
+              children: [
+                /* @__PURE__ */ jsxDEV("path", { d: "M135 137Q144 134 148 148L154 168L137 172L127 149Z", fill: "url(#presenter-scrubs)" }, void 0, false, {
+                  fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+                  lineNumber: 118,
+                  columnNumber: 15
+                }, this),
+                /* @__PURE__ */ jsxDEV("path", { d: "M151 166L138 170L143 193Q138 197 141 201L144 199L145 206Q147 214 154 209Q158 206 156 199Z", fill: "url(#presenter-skin)" }, void 0, false, {
+                  fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+                  lineNumber: 119,
+                  columnNumber: 15
+                }, this),
+                /* @__PURE__ */ jsxDEV("path", { d: "m152 201 1 5m-5-4 1 6", stroke: "#9a624c", strokeWidth: "1", strokeLinecap: "round" }, void 0, false, {
+                  fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+                  lineNumber: 120,
+                  columnNumber: 15
+                }, this)
+              ]
+            },
+            cue,
+            true,
+            {
+              fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+              lineNumber: 115,
+              columnNumber: 13
+            },
+            this
+          ) }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 114,
+            columnNumber: 11
+          }, this)
+        ] }, void 0, true, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+          lineNumber: 108,
+          columnNumber: 9
+        }, this),
+        /* @__PURE__ */ jsxDEV("path", { d: "M75 108H105V128L90 144 75 128Z", fill: "url(#presenter-skin)" }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+          lineNumber: 124,
+          columnNumber: 9
+        }, this),
+        /* @__PURE__ */ jsxDEV("path", { d: "m69 126 21 18 20-18", fill: "none", stroke: "#c4a9df", strokeWidth: "3" }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+          lineNumber: 125,
+          columnNumber: 9
+        }, this),
+        /* @__PURE__ */ jsxDEV("g", { className: "performer-front-face", children: [
+          /* @__PURE__ */ jsxDEV("path", { d: "M55 62 Q56 38 90 36 Q124 38 126 62 L123 92 Q116 119 90 124 Q63 119 57 93Z", fill: "url(#presenter-skin)" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 127,
+            columnNumber: 9
+          }, this),
+          /* @__PURE__ */ jsxDEV("path", { d: "M55 64 Q48 52 57 37 Q74 20 105 24 Q126 29 131 47 L126 65 Q90 53 55 64Z", fill: "url(#presenter-scrubs)" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 128,
+            columnNumber: 9
+          }, this),
+          /* @__PURE__ */ jsxDEV("path", { d: "M59 53 Q91 42 124 54", fill: "none", stroke: "#c4a9df", strokeOpacity: ".55", strokeWidth: "2" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 129,
+            columnNumber: 9
+          }, this),
+          /* @__PURE__ */ jsxDEV("path", { d: "M85 101Q90 104 95 101", fill: "none", stroke: "#865647", strokeWidth: "1.7", strokeLinecap: "round" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 130,
+            columnNumber: 9
+          }, this),
+          /* @__PURE__ */ jsxDEV("g", { className: "performer-mask", children: [
+            /* @__PURE__ */ jsxDEV("path", { d: "m64 86-9-8m62 8 9-8", stroke: "#d3e8e2", strokeWidth: "3" }, void 0, false, {
+              fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+              lineNumber: 132,
+              columnNumber: 9
+            }, this),
+            /* @__PURE__ */ jsxDEV("path", { d: "M62 86 Q90 73 119 86 L114 107 Q93 125 67 107Z", fill: "url(#presenter-mask)" }, void 0, false, {
+              fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+              lineNumber: 133,
+              columnNumber: 9
+            }, this),
+            /* @__PURE__ */ jsxDEV("path", { d: "M72 95Q90 102 109 95M74 102Q90 109 106 103", fill: "none", stroke: "#608e85", strokeOpacity: ".52" }, void 0, false, {
+              fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+              lineNumber: 134,
+              columnNumber: 9
+            }, this)
+          ] }, void 0, true, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 131,
+            columnNumber: 9
+          }, this),
+          /* @__PURE__ */ jsxDEV("path", { d: "M68 70q7-4 14 0m16 0q7-4 14 0", fill: "none", stroke: "#53382e", strokeLinecap: "round", strokeWidth: "2.5" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 136,
+            columnNumber: 9
+          }, this),
+          /* @__PURE__ */ jsxDEV("circle", { cx: "76", cy: "76", r: "2.7", fill: "#382d29" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 137,
+            columnNumber: 9
+          }, this),
+          /* @__PURE__ */ jsxDEV("circle", { cx: "105", cy: "76", r: "2.7", fill: "#382d29" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 137,
+            columnNumber: 58
+          }, this)
+        ] }, void 0, true, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+          lineNumber: 126,
+          columnNumber: 9
+        }, this)
+      ] }, void 0, true, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+        lineNumber: 100,
+        columnNumber: 9
+      }, this),
+      /* @__PURE__ */ jsxDEV("g", { className: "performer-profile-left", children: /* @__PURE__ */ jsxDEV("g", { transform: "translate(180 0) scale(-1 1)", children: [
+        /* @__PURE__ */ jsxDEV("use", { href: "#presenter-profile-body" }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+          lineNumber: 141,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ jsxDEV("use", { href: "#presenter-profile" }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+          lineNumber: 142,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ jsxDEV("path", { className: "profile-free-arm", d: "M85 138 91 162 85 189", fill: "none", stroke: "#755692", strokeWidth: "15", strokeLinecap: "round" }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+          lineNumber: 143,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ jsxDEV("circle", { className: "profile-free-arm", cx: "85", cy: "193", r: "6", fill: "url(#presenter-skin)" }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+          lineNumber: 144,
+          columnNumber: 11
+        }, this)
+      ] }, void 0, true, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+        lineNumber: 140,
+        columnNumber: 47
+      }, this) }, void 0, false, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+        lineNumber: 140,
+        columnNumber: 9
+      }, this),
+      /* @__PURE__ */ jsxDEV("g", { className: "performer-profile-right", children: [
+        /* @__PURE__ */ jsxDEV("use", { href: "#presenter-profile-body" }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+          lineNumber: 147,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ jsxDEV("use", { href: "#presenter-profile" }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+          lineNumber: 148,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ jsxDEV("path", { d: "m78 84 21 6 25-7-3 19-20 14-9-9 7-17", fill: "url(#presenter-mask)", stroke: "#d5ebe4", strokeWidth: "1.5" }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+          lineNumber: 149,
+          columnNumber: 11
+        }, this)
+      ] }, void 0, true, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+        lineNumber: 146,
+        columnNumber: 9
+      }, this),
+      /* @__PURE__ */ jsxDEV("g", { className: "performer-acting-arms", children: /* @__PURE__ */ jsxDEV("path", { d: "M45 147 38 166 46 153M134 145 148 166 137 153", fill: "none", stroke: "#745695", strokeWidth: "14", strokeLinecap: "round" }, void 0, false, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+        lineNumber: 152,
+        columnNumber: 11
+      }, this) }, void 0, false, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+        lineNumber: 151,
+        columnNumber: 9
+      }, this),
+      /* @__PURE__ */ jsxDEV("g", { className: "performer-profile-carry", children: /* @__PURE__ */ jsxDEV("path", { d: "M81 137 99 166 138 150M96 139 83 164 44 150", fill: "none", stroke: "#745695", strokeWidth: "11", strokeLinecap: "round" }, void 0, false, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+        lineNumber: 155,
+        columnNumber: 11
+      }, this) }, void 0, false, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+        lineNumber: 154,
+        columnNumber: 9
+      }, this),
+      /* @__PURE__ */ jsxDEV("g", { className: "performer-tray", children: [
+        /* @__PURE__ */ jsxDEV("path", { d: "m33 144 17-12h83l16 12-10 15H43Z", fill: "#a9a3b4", stroke: "#f2e9f3", strokeWidth: "2" }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+          lineNumber: 158,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ jsxDEV("path", { d: "M43 153h95l-3 6H46Z", fill: "#6d637c" }, void 0, false, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+          lineNumber: 159,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ jsxDEV("g", { className: "performer-tray-tools", fill: "none", stroke: "#fff6ff", strokeWidth: "2", strokeLinecap: "round", children: [
+          /* @__PURE__ */ jsxDEV("path", { d: "m59 140 23 6m-20-3a3 2 0 1 0 0 .1m23 4 23-7m-15-2 27 7m-19-10 28 6m-79 0 14 3" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 161,
+            columnNumber: 13
+          }, this),
+          /* @__PURE__ */ jsxDEV("path", { d: "m69 135 24 6m19 7 18-4", stroke: "#d2c6db" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 162,
+            columnNumber: 13
+          }, this)
+        ] }, void 0, true, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+          lineNumber: 160,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ jsxDEV("g", { className: "performer-tray-grip", fill: "url(#presenter-skin)", children: [
+          /* @__PURE__ */ jsxDEV("path", { d: "M34 147q5-5 10 0l5 7q0 7-6 7l-8-3q-5-4-1-11Z" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 165,
+            columnNumber: 13
+          }, this),
+          /* @__PURE__ */ jsxDEV("path", { d: "M146 147q-5-5-10 0l-5 7q0 7 6 7l8-3q5-4 1-11Z" }, void 0, false, {
+            fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+            lineNumber: 166,
+            columnNumber: 13
+          }, this)
+        ] }, void 0, true, {
+          fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+          lineNumber: 164,
+          columnNumber: 11
+        }, this)
+      ] }, void 0, true, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+        lineNumber: 157,
+        columnNumber: 9
+      }, this)
+    ] }, void 0, true, {
+      fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+      lineNumber: 74,
+      columnNumber: 7
+    }, this)
+  ] }, void 0, true, {
+    fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+    lineNumber: 73,
+    columnNumber: 7
+  }, this) }, void 0, false, {
+    fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+    lineNumber: 72,
+    columnNumber: 5
+  }, this) }, void 0, false, {
+    fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx",
+    lineNumber: 71,
+    columnNumber: 10
+  }, this);
+}
+_s(SurgicalPresenter, "4nlwX75yVE2pYsBccNdnvNbJXYg=", false, function() {
+  return [useReducedMotion];
+});
+_c = SurgicalPresenter;
+var _c;
+$RefreshReg$(_c, "SurgicalPresenter");
+if (import.meta.hot && !inWebWorker) {
+  window.$RefreshReg$ = prevRefreshReg;
+  window.$RefreshSig$ = prevRefreshSig;
+}
+if (import.meta.hot && !inWebWorker) {
+  RefreshRuntime.__hmr_import(import.meta.url).then((currentExports) => {
+    RefreshRuntime.registerExportsForReactRefresh("C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("C:/Users/hp/Desktop/jjwebsite/frontend/src/components/SurgicalPresenter.jsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+
+//# sourceMappingURL=data:application/json;base64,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QUEsaUJBQWlEO0FBQUEsYUFGbkQ7QUFBQTtBQUFBO0FBQUE7QUFBQSxlQUdBO0FBQUEsUUFDQSx1QkFBQyxPQUFFLFdBQVUsdUJBQXNCLE1BQUssd0JBQ3RDO0FBQUEsaUNBQUMsVUFBSyxHQUFFLGtEQUFSO0FBQUE7QUFBQTtBQUFBO0FBQUEsaUJBQXNEO0FBQUEsVUFDdEQsdUJBQUMsVUFBSyxHQUFFLG1EQUFSO0FBQUE7QUFBQTtBQUFBO0FBQUEsaUJBQXVEO0FBQUEsYUFGekQ7QUFBQTtBQUFBO0FBQUE7QUFBQSxlQUdBO0FBQUEsV0FWRjtBQUFBO0FBQUE7QUFBQTtBQUFBLGFBV0E7QUFBQSxTQTlGRjtBQUFBO0FBQUE7QUFBQTtBQUFBLFdBK0ZBO0FBQUEsT0FoR0E7QUFBQTtBQUFBO0FBQUE7QUFBQSxTQWdHTSxLQWpHUjtBQUFBO0FBQUE7QUFBQTtBQUFBLFNBa0dBLEtBbkdLO0FBQUE7QUFBQTtBQUFBO0FBQUEsU0FvR1A7QUFDRjtBQUFDQyxHQXJKdUJILG1CQUFpQjtBQUFBLFVBRXZCRCxnQkFBZ0I7QUFBQTtBQUFBLEtBRlZDO0FBQWlCLElBQUF1RDtBQUFBLGFBQUFBLElBQUEiLCJuYW1lcyI6WyJ1c2VMYXlvdXRFZmZlY3QiLCJ1c2VSZWYiLCJtIiwidXNlUmVkdWNlZE1vdGlvbiIsIlN1cmdpY2FsUHJlc2VudGVyIiwic2NvcGUiLCJjdWUiLCJfcyIsImFuY2hvciIsInJlZHVjZWQiLCJzbG90IiwiY3VycmVudCIsInRyYXZlbCIsImZpcnN0RWxlbWVudENoaWxkIiwiZnJhbWUiLCJ1cGRhdGUiLCJkb2NrIiwicXVlcnlTZWxlY3RvciIsImZyb20iLCJnZXRCb3VuZGluZ0NsaWVudFJlY3QiLCJ0byIsIngiLCJsZWZ0Iiwid2lkdGgiLCJ5IiwidG9wIiwiaGVpZ2h0Iiwic3RhcnQiLCJNYXRoIiwibWluIiwid2luZG93IiwiaW5uZXJIZWlnaHQiLCJzY3JvbGxZIiwiZGlzdGFuY2UiLCJtYXgiLCJwcm9ncmVzcyIsImxhdGVyYWwiLCJzdHJpZGUiLCJzaW4iLCJQSSIsImdhaXQiLCJkZXNjZW50IiwiYWJzIiwic3R5bGUiLCJ0cmFuc2Zvcm0iLCJzZXRQcm9wZXJ0eSIsInRvZ2dsZUF0dHJpYnV0ZSIsInNjaGVkdWxlIiwicmVxdWVzdEFuaW1hdGlvbkZyYW1lIiwiYWRkRXZlbnRMaXN0ZW5lciIsInBhc3NpdmUiLCJjYW5jZWxBbmltYXRpb25GcmFtZSIsInJlbW92ZUV2ZW50TGlzdGVuZXIiLCJyZW1vdmVQcm9wZXJ0eSIsInJlbW92ZUF0dHJpYnV0ZSIsInRyYW5zZm9ybU9yaWdpbiIsInJvdGF0ZSIsImR1cmF0aW9uIiwiZWFzZSIsIl9jIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbIlN1cmdpY2FsUHJlc2VudGVyLmpzeCJdLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgeyB1c2VMYXlvdXRFZmZlY3QsIHVzZVJlZiB9IGZyb20gJ3JlYWN0JztcbmltcG9ydCB7IG0sIHVzZVJlZHVjZWRNb3Rpb24gfSBmcm9tICdmcmFtZXItbW90aW9uJztcblxuZXhwb3J0IGRlZmF1bHQgZnVuY3Rpb24gU3VyZ2ljYWxQcmVzZW50ZXIoeyBzY29wZSwgY3VlIH0pIHtcbiAgY29uc3QgYW5jaG9yID0gdXNlUmVmKG51bGwpO1xuICBjb25zdCByZWR1Y2VkID0gdXNlUmVkdWNlZE1vdGlvbigpO1xuXG4gIHVzZUxheW91dEVmZmVjdCgoKSA9PiB7XG4gICAgaWYgKHJlZHVjZWQpIHJldHVybjtcbiAgICBjb25zdCBzbG90ID0gYW5jaG9yLmN1cnJlbnQ7XG4gICAgY29uc3QgdHJhdmVsID0gc2xvdC5maXJzdEVsZW1lbnRDaGlsZDtcbiAgICBsZXQgZnJhbWUgPSAwO1xuICAgIGZ1bmN0aW9uIHVwZGF0ZSgpIHtcbiAgICAgIGZyYW1lID0gMDtcbiAgICAgIGNvbnN0IGRvY2sgPSBzY29wZS5jdXJyZW50Py5xdWVyeVNlbGVjdG9yKCcuc3VyZ2ljYWwtcHJlc2VudGVyLWRvY2snKTtcbiAgICAgIGlmICghZG9jaykgcmV0dXJuO1xuICAgICAgY29uc3QgZnJvbSA9IHNsb3QuZ2V0Qm91bmRpbmdDbGllbnRSZWN0KCk7XG4gICAgICBjb25zdCB0byA9IGRvY2suZ2V0Qm91bmRpbmdDbGllbnRSZWN0KCk7XG4gICAgICBjb25zdCB4ID0gdG8ubGVmdCArIHRvLndpZHRoIC8gMiAtIGZyb20ubGVmdDtcbiAgICAgIGNvbnN0IHkgPSB0by50b3AgKyB0by5oZWlnaHQgLyAyIC0gZnJvbS50b3A7XG4gICAgICBjb25zdCBzdGFydCA9IE1hdGgubWluKHdpbmRvdy5pbm5lckhlaWdodCAqIC42OCwgZnJvbS50b3AgKyB3aW5kb3cuc2Nyb2xsWSAtIDI0KTtcbiAgICAgIGNvbnN0IGRpc3RhbmNlID0gTWF0aC5tYXgoMSwgeSArIHN0YXJ0IC0gd2luZG93LmlubmVySGVpZ2h0ICogLjQ4KTtcbiAgICAgIGNvbnN0IHByb2dyZXNzID0gTWF0aC5taW4oMSwgTWF0aC5tYXgoMCwgKHN0YXJ0IC0gZnJvbS50b3ApIC8gZGlzdGFuY2UpKTtcbiAgICAgIC8vIFJlYWNoIHRoZSBsZWZ0IGxhbmUgZWFybHksIHRoZW4gZm9sbG93IGl0IGRvd24gdG8gdGhlIHNwZWNpYWx0eSBsaXN0LlxuICAgICAgY29uc3QgbGF0ZXJhbCA9IE1hdGgubWluKDEsIHByb2dyZXNzIC8gLjQ2KTtcbiAgICAgIGNvbnN0IGxlZnQgPSB4ICogbGF0ZXJhbCAqIGxhdGVyYWwgKiAoMyAtIDIgKiBsYXRlcmFsKTtcbiAgICAgIGNvbnN0IHN0cmlkZSA9IE1hdGguc2luKHByb2dyZXNzICogTWF0aC5QSSAqIDE2KTtcbiAgICAgIGNvbnN0IGdhaXQgPSBNYXRoLm1pbigxLCBwcm9ncmVzcyAqIDEyLCAoMSAtIHByb2dyZXNzKSAqIDEyKTtcbiAgICAgIGNvbnN0IGRlc2NlbnQgPSB5ICogcHJvZ3Jlc3MgLSBNYXRoLmFicyhzdHJpZGUpICogZ2FpdCAqIDY7XG4gICAgICB0cmF2ZWwuc3R5bGUudHJhbnNmb3JtID0gYHRyYW5zbGF0ZTNkKCR7bGVmdH1weCwgJHtkZXNjZW50fXB4LCAwKSBzY2FsZSgkezEgLSAuNDIgKiBwcm9ncmVzc30pYDtcbiAgICAgIHRyYXZlbC5zdHlsZS5zZXRQcm9wZXJ0eSgnLS1wcmVzZW50ZXItc3RyaWRlJywgYCR7c3RyaWRlICogZ2FpdCAqIDIyfWRlZ2ApO1xuICAgICAgdHJhdmVsLnN0eWxlLnNldFByb3BlcnR5KCctLXByZXNlbnRlci1sZWFuJywgYCR7KC01ICsgc3RyaWRlICogMikgKiBnYWl0fWRlZ2ApO1xuICAgICAgc2xvdC50b2dnbGVBdHRyaWJ1dGUoJ2RhdGEtcHJlc2VudGVyLXRyYXZlbGxpbmcnLCBwcm9ncmVzcyA+IDApO1xuICAgIH1cbiAgICBmdW5jdGlvbiBzY2hlZHVsZSgpIHtcbiAgICAgIGlmICghZnJhbWUpIGZyYW1lID0gcmVxdWVzdEFuaW1hdGlvbkZyYW1lKHVwZGF0ZSk7XG4gICAgfVxuICAgIHdpbmRvdy5hZGRFdmVudExpc3RlbmVyKCdzY3JvbGwnLCBzY2hlZHVsZSwgeyBwYXNzaXZlOiB0cnVlIH0pO1xuICAgIHdpbmRvdy5hZGRFdmVudExpc3RlbmVyKCdyZXNpemUnLCBzY2hlZHVsZSk7XG4gICAgc2NoZWR1bGUoKTtcbiAgICByZXR1cm4gKCkgPT4ge1xuICAgICAgY2FuY2VsQW5pbWF0aW9uRnJhbWUoZnJhbWUpO1xuICAgICAgd2luZG93LnJlbW92ZUV2ZW50TGlzdGVuZXIoJ3Njcm9sbCcsIHNjaGVkdWxlKTtcbiAgICAgIHdpbmRvdy5yZW1vdmVFdmVudExpc3RlbmVyKCdyZXNpemUnLCBzY2hlZHVsZSk7XG4gICAgICB0cmF2ZWwuc3R5bGUucmVtb3ZlUHJvcGVydHkoJ3RyYW5zZm9ybScpO1xuICAgICAgdHJhdmVsLnN0eWxlLnJlbW92ZVByb3BlcnR5KCctLXByZXNlbnRlci1zdHJpZGUnKTtcbiAgICAgIHRyYXZlbC5zdHlsZS5yZW1vdmVQcm9wZXJ0eSgnLS1wcmVzZW50ZXItbGVhbicpO1xuICAgICAgc2xvdC5yZW1vdmVBdHRyaWJ1dGUoJ2RhdGEtcHJlc2VudGVyLXRyYXZlbGxpbmcnKTtcbiAgICB9O1xuICB9LCBbcmVkdWNlZCwgc2NvcGVdKTtcblxuICByZXR1cm4gPGRpdiBjbGFzc05hbWU9XCJzdXJnaWNhbC1wcmVzZW50ZXItYW5jaG9yXCIgcmVmPXthbmNob3J9IGFyaWEtaGlkZGVuPVwidHJ1ZVwiPlxuICAgIDxkaXYgY2xhc3NOYW1lPVwic3VyZ2ljYWwtcHJlc2VudGVyLXRyYXZlbFwiPlxuICAgICAgPGRpdiBjbGFzc05hbWU9XCJwZXJmb3JtZXItYmxvY2tpbmdcIj48ZGl2IGNsYXNzTmFtZT1cInBlcmZvcm1lci1zaGFkb3dcIi8+XG4gICAgICA8c3ZnIGNsYXNzTmFtZT1cInN1cmdpY2FsLXByZXNlbnRlci1hcnRcIiB2aWV3Qm94PVwiMCAwIDE4MCAyNzBcIj5cbiAgICAgICAgPGRlZnM+XG4gICAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPVwicHJlc2VudGVyLXNjcnVic1wiIHgyPVwiMVwiIHkyPVwiMVwiPjxzdG9wIHN0b3BDb2xvcj1cIiM5ODc4YmRcIi8+PHN0b3Agb2Zmc2V0PVwiMVwiIHN0b3BDb2xvcj1cIiM0OTMzNjRcIi8+PC9saW5lYXJHcmFkaWVudD5cbiAgICAgICAgICA8cmFkaWFsR3JhZGllbnQgaWQ9XCJwcmVzZW50ZXItc2tpblwiIGN4PVwiLjM3XCIgY3k9XCIuMjhcIiByPVwiLjc2XCI+PHN0b3Agc3RvcENvbG9yPVwiI2U3YjE4ZVwiLz48c3RvcCBvZmZzZXQ9XCIxXCIgc3RvcENvbG9yPVwiIzlhNjI0Y1wiLz48L3JhZGlhbEdyYWRpZW50PlxuICAgICAgICAgIDxsaW5lYXJHcmFkaWVudCBpZD1cInByZXNlbnRlci1tYXNrXCIgeDI9XCIxXCIgeTI9XCIxXCI+PHN0b3Agc3RvcENvbG9yPVwiI2VkZjhmMlwiLz48c3RvcCBvZmZzZXQ9XCIxXCIgc3RvcENvbG9yPVwiIzhiYjZhZVwiLz48L2xpbmVhckdyYWRpZW50PlxuICAgICAgICAgIDxnIGlkPVwicHJlc2VudGVyLXByb2ZpbGVcIj5cbiAgICAgICAgICAgIDxwYXRoIGQ9XCJNNjUgNjZRNjQgNDQgODkgNDNRMTEyIDQ0IDExNCA2NUwxMTcgNzZMMTI2IDg0TDExOCA4OVExMTggMTEwIDEwMiAxMTlMODAgMTE0UTY2IDEwMyA2NSA2NlpcIiBmaWxsPVwidXJsKCNwcmVzZW50ZXItc2tpbilcIi8+XG4gICAgICAgICAgICA8cGF0aCBkPVwiTTY1IDcyUTU0IDU1IDY2IDM4UTgwIDI0IDEwNiAzNFExMjAgNDAgMTE5IDY0TDEwMyA2Nkw4NSA2NEw3MCA3NVpcIiBmaWxsPVwidXJsKCNwcmVzZW50ZXItc2NydWJzKVwiLz5cbiAgICAgICAgICAgIDxlbGxpcHNlIGN4PVwiNzhcIiBjeT1cIjgzXCIgcng9XCI3XCIgcnk9XCI5XCIgZmlsbD1cIiNiZTg4NmNcIi8+XG4gICAgICAgICAgICA8cGF0aCBkPVwiTTY4IDU4UTg5IDQ5IDExNiA1NlwiIGZpbGw9XCJub25lXCIgc3Ryb2tlPVwiI2M0YTlkZlwiIHN0cm9rZVdpZHRoPVwiMlwiLz5cbiAgICAgICAgICAgIDxjaXJjbGUgY3g9XCIxMTBcIiBjeT1cIjc1XCIgcj1cIjIuN1wiIGZpbGw9XCIjMzgyZDI5XCIvPlxuICAgICAgICAgICAgPHBhdGggZD1cIk0xMDkgOThsNyAxXCIgc3Ryb2tlPVwiIzg2NTY0N1wiIHN0cm9rZVdpZHRoPVwiMS41XCIgc3Ryb2tlTGluZWNhcD1cInJvdW5kXCIvPlxuICAgICAgICAgIDwvZz5cbiAgICAgICAgICA8ZyBpZD1cInByZXNlbnRlci1wcm9maWxlLWJvZHlcIj5cbiAgICAgICAgICAgIDxnIGNsYXNzTmFtZT1cInByb2ZpbGUtc3RlcCBwcm9maWxlLXN0ZXAtYmFja1wiPlxuICAgICAgICAgICAgICA8cGF0aCBjbGFzc05hbWU9XCJwcm9maWxlLXRoaWdoXCIgZmlsbD1cIm5vbmVcIiBzdHJva2U9XCIjNDYzNDVjXCIgc3Ryb2tlV2lkdGg9XCIxOFwiIHN0cm9rZUxpbmVjYXA9XCJyb3VuZFwiLz5cbiAgICAgICAgICAgICAgPHBhdGggY2xhc3NOYW1lPVwicHJvZmlsZS1ib290XCIgZmlsbD1cIm5vbmVcIiBzdHJva2U9XCIjMzAyNDNkXCIgc3Ryb2tlV2lkdGg9XCI4XCIgc3Ryb2tlTGluZWNhcD1cInJvdW5kXCIvPlxuICAgICAgICAgICAgPC9nPlxuICAgICAgICAgICAgPHBhdGggZD1cIk03OSAxMTZROTUgMTEyIDEwNyAxMzBMMTEwIDE1NkwxMDQgMTkwUTg3IDE5NyA2NyAxODZMNzEgMTUzUTY2IDEzMiA3OSAxMTZaXCIgZmlsbD1cInVybCgjcHJlc2VudGVyLXNjcnVicylcIi8+XG4gICAgICAgICAgICA8cGF0aCBkPVwiTTc4IDEyM1E4OSAxMjAgMTAxIDEzNVwiIGZpbGw9XCJub25lXCIgc3Ryb2tlPVwiI2FkOGNjNlwiIHN0cm9rZVdpZHRoPVwiM1wiLz5cbiAgICAgICAgICAgIDxnIGNsYXNzTmFtZT1cInByb2ZpbGUtc3RlcFwiPlxuICAgICAgICAgICAgICA8cGF0aCBjbGFzc05hbWU9XCJwcm9maWxlLXRoaWdoXCIgZmlsbD1cIm5vbmVcIiBzdHJva2U9XCIjNzE1NTkwXCIgc3Ryb2tlV2lkdGg9XCIxOVwiIHN0cm9rZUxpbmVjYXA9XCJyb3VuZFwiLz5cbiAgICAgICAgICAgICAgPHBhdGggY2xhc3NOYW1lPVwicHJvZmlsZS1ib290XCIgZmlsbD1cIm5vbmVcIiBzdHJva2U9XCIjMzkyOTRhXCIgc3Ryb2tlV2lkdGg9XCI5XCIgc3Ryb2tlTGluZWNhcD1cInJvdW5kXCIvPlxuICAgICAgICAgICAgPC9nPlxuICAgICAgICAgIDwvZz5cbiAgICAgICAgPC9kZWZzPlxuICAgICAgICA8ZyBjbGFzc05hbWU9XCJwZXJmb3JtZXItZnJvbnQtYm9keVwiPlxuICAgICAgICA8ZyBjbGFzc05hbWU9XCJwZXJmb3JtZXItbGVnIHBlcmZvcm1lci1sZWctbGVmdFwiPlxuICAgICAgICAgIDxwYXRoIGQ9XCJNNTcgMTczSDg4TDg0IDIzN0g2MVpcIiBmaWxsPVwiIzYyNDg4MVwiLz48cGF0aCBkPVwiTTYxIDIzM0g4NEw5MiAyNDVROTEgMjUxIDg0IDI1MUg1NFE0OCAyNDYgNjEgMjMzWlwiIGZpbGw9XCIjMzcyNzQyXCIvPlxuICAgICAgICA8L2c+XG4gICAgICAgIDxnIGNsYXNzTmFtZT1cInBlcmZvcm1lci1sZWcgcGVyZm9ybWVyLWxlZy1yaWdodFwiPlxuICAgICAgICAgIDxwYXRoIGQ9XCJNOTIgMTczSDEyM0wxMTkgMjM3SDk2WlwiIGZpbGw9XCIjNGUzODZiXCIvPjxwYXRoIGQ9XCJNOTYgMjMzSDExOUwxMjcgMjQ1UTEyNiAyNTEgMTE5IDI1MUg4OVE4MyAyNDYgOTYgMjMzWlwiIGZpbGw9XCIjMzAyNDNkXCIvPlxuICAgICAgICA8L2c+XG4gICAgICAgIDxwYXRoIGNsYXNzTmFtZT1cInBlcmZvcm1lci10b3Jzb1wiIGQ9XCJNMzQgMTgxIEw0MCAxNDMgUTQ5IDEyNSA3MyAxMjEgTDEwNiAxMjEgUTEzMyAxMjQgMTQyIDE0OCBMMTQ5IDE4MSBROTMgMjA3IDM0IDE4MVpcIiBmaWxsPVwidXJsKCNwcmVzZW50ZXItc2NydWJzKVwiLz5cbiAgICAgICAgPGcgY2xhc3NOYW1lPVwicGVyZm9ybWVyLXJlc3QtYXJtc1wiPlxuICAgICAgICAgIDxnIGNsYXNzTmFtZT1cInBlcmZvcm1lci1hcm0gcGVyZm9ybWVyLWFybS1sZWZ0XCI+XG4gICAgICAgICAgICA8cGF0aCBkPVwiTTQ1IDEzN1EzNiAxMzQgMzIgMTQ4TDI2IDE2OEw0MyAxNzJMNTMgMTQ5WlwiIGZpbGw9XCJ1cmwoI3ByZXNlbnRlci1zY3J1YnMpXCIvPlxuICAgICAgICAgICAgPHBhdGggZD1cIk0yOSAxNjZMNDIgMTcwTDM3IDE5M1E0MiAxOTcgMzkgMjAxTDM2IDE5OUwzNSAyMDZRMzMgMjE0IDI2IDIwOVEyMiAyMDYgMjQgMTk5WlwiIGZpbGw9XCJ1cmwoI3ByZXNlbnRlci1za2luKVwiLz5cbiAgICAgICAgICAgIDxwYXRoIGQ9XCJtMjggMjAxLTEgNW01LTQtMSA2XCIgc3Ryb2tlPVwiIzlhNjI0Y1wiIHN0cm9rZVdpZHRoPVwiMVwiIHN0cm9rZUxpbmVjYXA9XCJyb3VuZFwiLz5cbiAgICAgICAgICA8L2c+XG4gICAgICAgICAgPGcgY2xhc3NOYW1lPVwicGVyZm9ybWVyLWFybSBwZXJmb3JtZXItYXJtLXJpZ2h0XCI+XG4gICAgICAgICAgICA8bS5nIGtleT17Y3VlfSBzdHlsZT17eyB0cmFuc2Zvcm1PcmlnaW46ICcxMzVweCAxNDNweCcgfX0gaW5pdGlhbD17eyByb3RhdGU6IDAgfX1cbiAgICAgICAgICAgICAgYW5pbWF0ZT17Y3VlID4gMCAmJiAhcmVkdWNlZCA/IHsgcm90YXRlOiBbMCwgLTg4LCAwXSB9IDogeyByb3RhdGU6IDAgfX1cbiAgICAgICAgICAgICAgdHJhbnNpdGlvbj17eyBkdXJhdGlvbjogcmVkdWNlZCA/IDAgOiAuNjgsIGVhc2U6ICdlYXNlSW5PdXQnIH19PlxuICAgICAgICAgICAgICA8cGF0aCBkPVwiTTEzNSAxMzdRMTQ0IDEzNCAxNDggMTQ4TDE1NCAxNjhMMTM3IDE3MkwxMjcgMTQ5WlwiIGZpbGw9XCJ1cmwoI3ByZXNlbnRlci1zY3J1YnMpXCIvPlxuICAgICAgICAgICAgICA8cGF0aCBkPVwiTTE1MSAxNjZMMTM4IDE3MEwxNDMgMTkzUTEzOCAxOTcgMTQxIDIwMUwxNDQgMTk5TDE0NSAyMDZRMTQ3IDIxNCAxNTQgMjA5UTE1OCAyMDYgMTU2IDE5OVpcIiBmaWxsPVwidXJsKCNwcmVzZW50ZXItc2tpbilcIi8+XG4gICAgICAgICAgICAgIDxwYXRoIGQ9XCJtMTUyIDIwMSAxIDVtLTUtNCAxIDZcIiBzdHJva2U9XCIjOWE2MjRjXCIgc3Ryb2tlV2lkdGg9XCIxXCIgc3Ryb2tlTGluZWNhcD1cInJvdW5kXCIvPlxuICAgICAgICAgICAgPC9tLmc+XG4gICAgICAgICAgPC9nPlxuICAgICAgICA8L2c+XG4gICAgICAgIDxwYXRoIGQ9XCJNNzUgMTA4SDEwNVYxMjhMOTAgMTQ0IDc1IDEyOFpcIiBmaWxsPVwidXJsKCNwcmVzZW50ZXItc2tpbilcIi8+XG4gICAgICAgIDxwYXRoIGQ9XCJtNjkgMTI2IDIxIDE4IDIwLTE4XCIgZmlsbD1cIm5vbmVcIiBzdHJva2U9XCIjYzRhOWRmXCIgc3Ryb2tlV2lkdGg9XCIzXCIvPlxuICAgICAgICA8ZyBjbGFzc05hbWU9XCJwZXJmb3JtZXItZnJvbnQtZmFjZVwiPlxuICAgICAgICA8cGF0aCBkPVwiTTU1IDYyIFE1NiAzOCA5MCAzNiBRMTI0IDM4IDEyNiA2MiBMMTIzIDkyIFExMTYgMTE5IDkwIDEyNCBRNjMgMTE5IDU3IDkzWlwiIGZpbGw9XCJ1cmwoI3ByZXNlbnRlci1za2luKVwiLz5cbiAgICAgICAgPHBhdGggZD1cIk01NSA2NCBRNDggNTIgNTcgMzcgUTc0IDIwIDEwNSAyNCBRMTI2IDI5IDEzMSA0NyBMMTI2IDY1IFE5MCA1MyA1NSA2NFpcIiBmaWxsPVwidXJsKCNwcmVzZW50ZXItc2NydWJzKVwiLz5cbiAgICAgICAgPHBhdGggZD1cIk01OSA1MyBROTEgNDIgMTI0IDU0XCIgZmlsbD1cIm5vbmVcIiBzdHJva2U9XCIjYzRhOWRmXCIgc3Ryb2tlT3BhY2l0eT1cIi41NVwiIHN0cm9rZVdpZHRoPVwiMlwiLz5cbiAgICAgICAgPHBhdGggZD1cIk04NSAxMDFROTAgMTA0IDk1IDEwMVwiIGZpbGw9XCJub25lXCIgc3Ryb2tlPVwiIzg2NTY0N1wiIHN0cm9rZVdpZHRoPVwiMS43XCIgc3Ryb2tlTGluZWNhcD1cInJvdW5kXCIvPlxuICAgICAgICA8ZyBjbGFzc05hbWU9XCJwZXJmb3JtZXItbWFza1wiPlxuICAgICAgICA8cGF0aCBkPVwibTY0IDg2LTktOG02MiA4IDktOFwiIHN0cm9rZT1cIiNkM2U4ZTJcIiBzdHJva2VXaWR0aD1cIjNcIi8+XG4gICAgICAgIDxwYXRoIGQ9XCJNNjIgODYgUTkwIDczIDExOSA4NiBMMTE0IDEwNyBROTMgMTI1IDY3IDEwN1pcIiBmaWxsPVwidXJsKCNwcmVzZW50ZXItbWFzaylcIi8+XG4gICAgICAgIDxwYXRoIGQ9XCJNNzIgOTVROTAgMTAyIDEwOSA5NU03NCAxMDJROTAgMTA5IDEwNiAxMDNcIiBmaWxsPVwibm9uZVwiIHN0cm9rZT1cIiM2MDhlODVcIiBzdHJva2VPcGFjaXR5PVwiLjUyXCIvPlxuICAgICAgICA8L2c+XG4gICAgICAgIDxwYXRoIGQ9XCJNNjggNzBxNy00IDE0IDBtMTYgMHE3LTQgMTQgMFwiIGZpbGw9XCJub25lXCIgc3Ryb2tlPVwiIzUzMzgyZVwiIHN0cm9rZUxpbmVjYXA9XCJyb3VuZFwiIHN0cm9rZVdpZHRoPVwiMi41XCIvPlxuICAgICAgICA8Y2lyY2xlIGN4PVwiNzZcIiBjeT1cIjc2XCIgcj1cIjIuN1wiIGZpbGw9XCIjMzgyZDI5XCIvPjxjaXJjbGUgY3g9XCIxMDVcIiBjeT1cIjc2XCIgcj1cIjIuN1wiIGZpbGw9XCIjMzgyZDI5XCIvPlxuICAgICAgICA8L2c+XG4gICAgICAgIDwvZz5cbiAgICAgICAgPGcgY2xhc3NOYW1lPVwicGVyZm9ybWVyLXByb2ZpbGUtbGVmdFwiPjxnIHRyYW5zZm9ybT1cInRyYW5zbGF0ZSgxODAgMCkgc2NhbGUoLTEgMSlcIj5cbiAgICAgICAgICA8dXNlIGhyZWY9XCIjcHJlc2VudGVyLXByb2ZpbGUtYm9keVwiLz5cbiAgICAgICAgICA8dXNlIGhyZWY9XCIjcHJlc2VudGVyLXByb2ZpbGVcIi8+XG4gICAgICAgICAgPHBhdGggY2xhc3NOYW1lPVwicHJvZmlsZS1mcmVlLWFybVwiIGQ9XCJNODUgMTM4IDkxIDE2MiA4NSAxODlcIiBmaWxsPVwibm9uZVwiIHN0cm9rZT1cIiM3NTU2OTJcIiBzdHJva2VXaWR0aD1cIjE1XCIgc3Ryb2tlTGluZWNhcD1cInJvdW5kXCIvPlxuICAgICAgICAgIDxjaXJjbGUgY2xhc3NOYW1lPVwicHJvZmlsZS1mcmVlLWFybVwiIGN4PVwiODVcIiBjeT1cIjE5M1wiIHI9XCI2XCIgZmlsbD1cInVybCgjcHJlc2VudGVyLXNraW4pXCIvPlxuICAgICAgICA8L2c+PC9nPlxuICAgICAgICA8ZyBjbGFzc05hbWU9XCJwZXJmb3JtZXItcHJvZmlsZS1yaWdodFwiPlxuICAgICAgICAgIDx1c2UgaHJlZj1cIiNwcmVzZW50ZXItcHJvZmlsZS1ib2R5XCIvPlxuICAgICAgICAgIDx1c2UgaHJlZj1cIiNwcmVzZW50ZXItcHJvZmlsZVwiLz5cbiAgICAgICAgICA8cGF0aCBkPVwibTc4IDg0IDIxIDYgMjUtNy0zIDE5LTIwIDE0LTktOSA3LTE3XCIgZmlsbD1cInVybCgjcHJlc2VudGVyLW1hc2spXCIgc3Ryb2tlPVwiI2Q1ZWJlNFwiIHN0cm9rZVdpZHRoPVwiMS41XCIvPlxuICAgICAgICA8L2c+XG4gICAgICAgIDxnIGNsYXNzTmFtZT1cInBlcmZvcm1lci1hY3RpbmctYXJtc1wiPlxuICAgICAgICAgIDxwYXRoIGQ9XCJNNDUgMTQ3IDM4IDE2NiA0NiAxNTNNMTM0IDE0NSAxNDggMTY2IDEzNyAxNTNcIiBmaWxsPVwibm9uZVwiIHN0cm9rZT1cIiM3NDU2OTVcIiBzdHJva2VXaWR0aD1cIjE0XCIgc3Ryb2tlTGluZWNhcD1cInJvdW5kXCIvPlxuICAgICAgICA8L2c+XG4gICAgICAgIDxnIGNsYXNzTmFtZT1cInBlcmZvcm1lci1wcm9maWxlLWNhcnJ5XCI+XG4gICAgICAgICAgPHBhdGggZD1cIk04MSAxMzcgOTkgMTY2IDEzOCAxNTBNOTYgMTM5IDgzIDE2NCA0NCAxNTBcIiBmaWxsPVwibm9uZVwiIHN0cm9rZT1cIiM3NDU2OTVcIiBzdHJva2VXaWR0aD1cIjExXCIgc3Ryb2tlTGluZWNhcD1cInJvdW5kXCIvPlxuICAgICAgICA8L2c+XG4gICAgICAgIDxnIGNsYXNzTmFtZT1cInBlcmZvcm1lci10cmF5XCI+XG4gICAgICAgICAgPHBhdGggZD1cIm0zMyAxNDQgMTctMTJoODNsMTYgMTItMTAgMTVINDNaXCIgZmlsbD1cIiNhOWEzYjRcIiBzdHJva2U9XCIjZjJlOWYzXCIgc3Ryb2tlV2lkdGg9XCIyXCIvPlxuICAgICAgICAgIDxwYXRoIGQ9XCJNNDMgMTUzaDk1bC0zIDZINDZaXCIgZmlsbD1cIiM2ZDYzN2NcIi8+XG4gICAgICAgICAgPGcgY2xhc3NOYW1lPVwicGVyZm9ybWVyLXRyYXktdG9vbHNcIiBmaWxsPVwibm9uZVwiIHN0cm9rZT1cIiNmZmY2ZmZcIiBzdHJva2VXaWR0aD1cIjJcIiBzdHJva2VMaW5lY2FwPVwicm91bmRcIj5cbiAgICAgICAgICAgIDxwYXRoIGQ9XCJtNTkgMTQwIDIzIDZtLTIwLTNhMyAyIDAgMSAwIDAgLjFtMjMgNCAyMy03bS0xNS0yIDI3IDdtLTE5LTEwIDI4IDZtLTc5IDAgMTQgM1wiLz5cbiAgICAgICAgICAgIDxwYXRoIGQ9XCJtNjkgMTM1IDI0IDZtMTkgNyAxOC00XCIgc3Ryb2tlPVwiI2QyYzZkYlwiLz5cbiAgICAgICAgICA8L2c+XG4gICAgICAgICAgPGcgY2xhc3NOYW1lPVwicGVyZm9ybWVyLXRyYXktZ3JpcFwiIGZpbGw9XCJ1cmwoI3ByZXNlbnRlci1za2luKVwiPlxuICAgICAgICAgICAgPHBhdGggZD1cIk0zNCAxNDdxNS01IDEwIDBsNSA3cTAgNy02IDdsLTgtM3EtNS00LTEtMTFaXCIvPlxuICAgICAgICAgICAgPHBhdGggZD1cIk0xNDYgMTQ3cS01LTUtMTAgMGwtNSA3cTAgNyA2IDdsOC0zcTUtNCAxLTExWlwiLz5cbiAgICAgICAgICA8L2c+XG4gICAgICAgIDwvZz5cbiAgICAgIDwvc3ZnPjwvZGl2PlxuICAgIDwvZGl2PlxuICA8L2Rpdj47XG59XG4iXSwiZmlsZSI6IkM6L1VzZXJzL2hwL0Rlc2t0b3Avamp3ZWJzaXRlL2Zyb250ZW5kL3NyYy9jb21wb25lbnRzL1N1cmdpY2FsUHJlc2VudGVyLmpzeCJ9

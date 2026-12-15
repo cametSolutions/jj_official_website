@@ -1,0 +1,23 @@
+.home-product-selection { margin-block: clamp(24px, 4vw, 44px); }
+.home-product-selection-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.home-product-selection-heading h3 { margin: 0; font: 600 clamp(23px, 3vw, 34px)/1.12 var(--serif); color: var(--editorial-ink); }
+.home-product-selection-heading > div { display: flex; gap: 6px; }
+.home-product-selection-heading button { min-height: 40px; padding-inline: 13px; border: 1px solid var(--editorial-line); border-radius: 20px; background: var(--editorial-surface); color: var(--editorial-accent); cursor: pointer; }
+.home-product-selection-heading button[aria-pressed="true"] { background: var(--editorial-accent); color: var(--editorial-surface); }
+.home-product-selection :is(button, a):focus-visible { outline: 2px solid var(--editorial-accent); outline-offset: 3px; }
+.home-product-selection .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.home-product-selection .product-card > p { overflow-wrap: anywhere; }
+.medical-home .home-product-selection .add-to-cart-button,
+.medical-home .featured-studio-actions .add-to-cart-button {
+  color: var(--editorial-surface);
+  background: var(--editorial-accent);
+  border-color: var(--editorial-accent);
+}
+.medical-home .home-product-selection .add-to-cart-button:hover,
+.medical-home .featured-studio-actions .add-to-cart-button:hover {
+  background: var(--editorial-ink);
+  border-color: var(--editorial-ink);
+}
+@media (min-width: 760px) {
+  .home-product-selection .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

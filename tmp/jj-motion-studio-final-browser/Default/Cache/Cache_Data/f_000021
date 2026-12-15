@@ -1,0 +1,146 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/src/components/MotionInstrumentCanvas.jsx");import __vite__cjsImport0_react_jsxDevRuntime from "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=7a55e0e9"; const Fragment = __vite__cjsImport0_react_jsxDevRuntime["Fragment"]; const jsxDEV = __vite__cjsImport0_react_jsxDevRuntime["jsxDEV"];
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScope;
+let prevRefreshReg;
+let prevRefreshSig;
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+  prevRefreshReg = window.$RefreshReg$;
+  prevRefreshSig = window.$RefreshSig$;
+  window.$RefreshReg$ = RefreshRuntime.getRefreshReg("C:/Users/hp/Desktop/jjwebsite/frontend/src/components/MotionInstrumentCanvas.jsx");
+  window.$RefreshSig$ = RefreshRuntime.createSignatureFunctionForTransform;
+}
+var _s = $RefreshSig$();
+import { Canvas, useFrame, useThree } from "/node_modules/.vite/deps/@react-three_fiber.js?v=7a55e0e9";
+import __vite__cjsImport4_react from "/node_modules/.vite/deps/react.js?v=7a55e0e9"; const useEffect = __vite__cjsImport4_react["useEffect"]; const useMemo = __vite__cjsImport4_react["useMemo"]; const useRef = __vite__cjsImport4_react["useRef"];
+import { MathUtils, PMREMGenerator } from "/node_modules/.vite/deps/three.js?v=7a55e0e9";
+import { RoomEnvironment } from "/node_modules/.vite/deps/three_addons_environments_RoomEnvironment__js.js?v=7a55e0e9";
+import { createScissors } from "/src/components/instrumentScene.js?t=1797063508155";
+function Instrument({ progress, pointer, onReady }) {
+  _s();
+  const { gl, scene } = useThree();
+  const rig = useRef(null);
+  const ready = useRef(false);
+  const { scissors, arms, resources } = useMemo(createScissors, []);
+  useEffect(() => {
+    const studio = new RoomEnvironment();
+    const pmrem = new PMREMGenerator(gl);
+    const environment = pmrem.fromScene(studio, 0.035, 0.1, 35, { size: 128 });
+    scene.environment = environment.texture;
+    studio.dispose();
+    pmrem.dispose();
+    return () => {
+      scene.environment = null;
+      environment.dispose();
+      resources.forEach((resource) => resource.dispose());
+    };
+  }, [gl, resources, scene]);
+  useFrame(({ clock, camera, size }, delta) => {
+    const p = progress.current;
+    const t = clock.elapsedTime;
+    const x = pointer.current.x;
+    const y = pointer.current.y;
+    const widthFit = Math.min(1, size.width / size.height * 1.55);
+    const opening = 0.1 + Math.sin(t * 0.85) * 0.025 + p * 0.08;
+    arms[0].rotation.z = -opening;
+    arms[1].rotation.z = opening;
+    rig.current.position.x = MathUtils.damp(rig.current.position.x, (p * 1.02 - 0.32 + x * 0.16) * widthFit, 6, delta);
+    rig.current.position.y = Math.sin(t * 0.75) * 0.075 + 0.12;
+    rig.current.rotation.set(0.19 + y * 0.13 + p * 0.35, -0.23 + x * 0.38 + Math.sin(t * 0.48) * 0.24 + p * Math.PI * 1.85, -0.96 + p * 1.52);
+    rig.current.scale.setScalar(widthFit * (1.02 + Math.sin(p * Math.PI) * 0.27 - p * 0.15));
+    camera.position.x = MathUtils.damp(camera.position.x, (x * 0.55 - p * 0.64) * widthFit, 5, delta);
+    camera.position.y = MathUtils.damp(camera.position.y, -0.09 + y * 0.28 + p * 0.25, 5, delta);
+    camera.position.z = 6.9 - Math.sin(p * Math.PI) * 1.04 + p * 0.15;
+    camera.lookAt(0, 0, 0);
+    scene.environmentRotation.y = t * 0.12 + p * 1.7;
+    if (!ready.current && gl.info.render.calls > 0) {
+      ready.current = true;
+      onReady();
+    }
+  });
+  return /* @__PURE__ */ jsxDEV(Fragment, { children: [
+    /* @__PURE__ */ jsxDEV("ambientLight", { intensity: 0.65 }, void 0, false, {
+      fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/MotionInstrumentCanvas.jsx",
+      lineNumber: 71,
+      columnNumber: 5
+    }, this),
+    /* @__PURE__ */ jsxDEV("directionalLight", { position: [-3, 5, 4], intensity: 3, color: "#fff3e6" }, void 0, false, {
+      fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/MotionInstrumentCanvas.jsx",
+      lineNumber: 72,
+      columnNumber: 5
+    }, this),
+    /* @__PURE__ */ jsxDEV("directionalLight", { position: [4, 1, -2], intensity: 2.2, color: "#a3d7ff" }, void 0, false, {
+      fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/MotionInstrumentCanvas.jsx",
+      lineNumber: 73,
+      columnNumber: 5
+    }, this),
+    /* @__PURE__ */ jsxDEV("group", { ref: rig, children: /* @__PURE__ */ jsxDEV("primitive", { object: scissors, dispose: null }, void 0, false, {
+      fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/MotionInstrumentCanvas.jsx",
+      lineNumber: 74,
+      columnNumber: 22
+    }, this) }, void 0, false, {
+      fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/MotionInstrumentCanvas.jsx",
+      lineNumber: 74,
+      columnNumber: 5
+    }, this)
+  ] }, void 0, true, {
+    fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/MotionInstrumentCanvas.jsx",
+    lineNumber: 70,
+    columnNumber: 10
+  }, this);
+}
+_s(Instrument, "SKKArtljLck8ZSSvV+GOvT7Tl6U=", false, function() {
+  return [useThree, useFrame];
+});
+_c = Instrument;
+export default function MotionInstrumentCanvas({ progress, pointer, onReady, visible }) {
+  return /* @__PURE__ */ jsxDEV(
+    Canvas,
+    {
+      role: "img",
+      "aria-label": "Representative 3D surgical scissors",
+      camera: { position: [0, 0, 7], fov: 43, near: 0.1, far: 30 },
+      gl: { alpha: true, antialias: true, powerPreference: "low-power" },
+      frameloop: visible ? "always" : "never",
+      dpr: [1, 1.5],
+      fallback: null,
+      children: /* @__PURE__ */ jsxDEV(Instrument, { progress, pointer, onReady }, void 0, false, {
+        fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/MotionInstrumentCanvas.jsx",
+        lineNumber: 83,
+        columnNumber: 5
+      }, this)
+    },
+    void 0,
+    false,
+    {
+      fileName: "C:/Users/hp/Desktop/jjwebsite/frontend/src/components/MotionInstrumentCanvas.jsx",
+      lineNumber: 79,
+      columnNumber: 10
+    },
+    this
+  );
+}
+_c2 = MotionInstrumentCanvas;
+var _c, _c2;
+$RefreshReg$(_c, "Instrument");
+$RefreshReg$(_c2, "MotionInstrumentCanvas");
+if (import.meta.hot && !inWebWorker) {
+  window.$RefreshReg$ = prevRefreshReg;
+  window.$RefreshSig$ = prevRefreshSig;
+}
+if (import.meta.hot && !inWebWorker) {
+  RefreshRuntime.__hmr_import(import.meta.url).then((currentExports) => {
+    RefreshRuntime.registerExportsForReactRefresh("C:/Users/hp/Desktop/jjwebsite/frontend/src/components/MotionInstrumentCanvas.jsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("C:/Users/hp/Desktop/jjwebsite/frontend/src/components/MotionInstrumentCanvas.jsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+
+//# sourceMappingURL=data:application/json;base64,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QU0sS0FBSUMsS0FBSyxHQUFHO0FBQUEsTUFDMUQsSUFBSSxFQUFFQyxPQUFPLE1BQU1DLFdBQVcsTUFBTUMsaUJBQWlCLFlBQVk7QUFBQSxNQUNqRSxXQUFXTixVQUFVLFdBQVc7QUFBQSxNQUFTLEtBQUssQ0FBQyxHQUFHLEdBQUc7QUFBQSxNQUFHLFVBQVU7QUFBQSxNQUNsRSxpQ0FBQyxjQUFXLFVBQW9CLFNBQWtCLFdBQWxEO0FBQUE7QUFBQTtBQUFBO0FBQUEsYUFBbUU7QUFBQTtBQUFBLElBSjlEO0FBQUE7QUFBQTtBQUFBO0FBQUE7QUFBQTtBQUFBO0FBQUE7QUFBQSxFQUtQO0FBQ0Y7QUFBQ08sTUFQdUJSO0FBQXNCLElBQUFTLElBQUFEO0FBQUEsYUFBQUMsSUFBQTtBQUFBLGFBQUFELEtBQUEiLCJuYW1lcyI6WyJDYW52YXMiLCJ1c2VGcmFtZSIsInVzZVRocmVlIiwidXNlRWZmZWN0IiwidXNlTWVtbyIsInVzZVJlZiIsIk1hdGhVdGlscyIsIlBNUkVNR2VuZXJhdG9yIiwiUm9vbUVudmlyb25tZW50IiwiY3JlYXRlU2Npc3NvcnMiLCJJbnN0cnVtZW50IiwicHJvZ3Jlc3MiLCJwb2ludGVyIiwib25SZWFkeSIsIl9zIiwiZ2wiLCJzY2VuZSIsInJpZyIsInJlYWR5Iiwic2Npc3NvcnMiLCJhcm1zIiwicmVzb3VyY2VzIiwic3R1ZGlvIiwicG1yZW0iLCJlbnZpcm9ubWVudCIsImZyb21TY2VuZSIsInNpemUiLCJ0ZXh0dXJlIiwiZGlzcG9zZSIsImZvckVhY2giLCJyZXNvdXJjZSIsImNsb2NrIiwiY2FtZXJhIiwiZGVsdGEiLCJwIiwiY3VycmVudCIsInQiLCJlbGFwc2VkVGltZSIsIngiLCJ5Iiwid2lkdGhGaXQiLCJNYXRoIiwibWluIiwid2lkdGgiLCJoZWlnaHQiLCJvcGVuaW5nIiwic2luIiwicm90YXRpb24iLCJ6IiwicG9zaXRpb24iLCJkYW1wIiwic2V0IiwiUEkiLCJzY2FsZSIsInNldFNjYWxhciIsImxvb2tBdCIsImVudmlyb25tZW50Um90YXRpb24iLCJpbmZvIiwicmVuZGVyIiwiY2FsbHMiLCJNb3Rpb25JbnN0cnVtZW50Q2FudmFzIiwidmlzaWJsZSIsImZvdiIsIm5lYXIiLCJmYXIiLCJhbHBoYSIsImFudGlhbGlhcyIsInBvd2VyUHJlZmVyZW5jZSIsIl9jMiIsIl9jIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbIk1vdGlvbkluc3RydW1lbnRDYW52YXMuanN4Il0sInNvdXJjZXNDb250ZW50IjpbImltcG9ydCB7IENhbnZhcywgdXNlRnJhbWUsIHVzZVRocmVlIH0gZnJvbSAnQHJlYWN0LXRocmVlL2ZpYmVyJztcbmltcG9ydCB7IHVzZUVmZmVjdCwgdXNlTWVtbywgdXNlUmVmIH0gZnJvbSAncmVhY3QnO1xuaW1wb3J0IHsgTWF0aFV0aWxzLCBQTVJFTUdlbmVyYXRvciB9IGZyb20gJ3RocmVlJztcbmltcG9ydCB7IFJvb21FbnZpcm9ubWVudCB9IGZyb20gJ3RocmVlL2FkZG9ucy9lbnZpcm9ubWVudHMvUm9vbUVudmlyb25tZW50LmpzJztcbmltcG9ydCB7IGNyZWF0ZVNjaXNzb3JzIH0gZnJvbSAnLi9pbnN0cnVtZW50U2NlbmUnO1xuXG5mdW5jdGlvbiBJbnN0cnVtZW50KHsgcHJvZ3Jlc3MsIHBvaW50ZXIsIG9uUmVhZHkgfSkge1xuICBjb25zdCB7IGdsLCBzY2VuZSB9ID0gdXNlVGhyZWUoKTtcbiAgY29uc3QgcmlnID0gdXNlUmVmKG51bGwpO1xuICBjb25zdCByZWFkeSA9IHVzZVJlZihmYWxzZSk7XG4gIGNvbnN0IHsgc2Npc3NvcnMsIGFybXMsIHJlc291cmNlcyB9ID0gdXNlTWVtbyhjcmVhdGVTY2lzc29ycywgW10pO1xuXG4gIHVzZUVmZmVjdCgoKSA9PiB7XG4gICAgY29uc3Qgc3R1ZGlvID0gbmV3IFJvb21FbnZpcm9ubWVudCgpO1xuICAgIGNvbnN0IHBtcmVtID0gbmV3IFBNUkVNR2VuZXJhdG9yKGdsKTtcbiAgICBjb25zdCBlbnZpcm9ubWVudCA9IHBtcmVtLmZyb21TY2VuZShzdHVkaW8sIC4wMzUsIC4xLCAzNSwgeyBzaXplOiAxMjggfSk7XG4gICAgc2NlbmUuZW52aXJvbm1lbnQgPSBlbnZpcm9ubWVudC50ZXh0dXJlO1xuICAgIHN0dWRpby5kaXNwb3NlKCk7XG4gICAgcG1yZW0uZGlzcG9zZSgpO1xuICAgIHJldHVybiAoKSA9PiB7XG4gICAgICBzY2VuZS5lbnZpcm9ubWVudCA9IG51bGw7XG4gICAgICBlbnZpcm9ubWVudC5kaXNwb3NlKCk7XG4gICAgICByZXNvdXJjZXMuZm9yRWFjaChyZXNvdXJjZSA9PiByZXNvdXJjZS5kaXNwb3NlKCkpO1xuICAgIH07XG4gIH0sIFtnbCwgcmVzb3VyY2VzLCBzY2VuZV0pO1xuXG4gIHVzZUZyYW1lKCh7IGNsb2NrLCBjYW1lcmEsIHNpemUgfSwgZGVsdGEpID0+IHtcbiAgICBjb25zdCBwID0gcHJvZ3Jlc3MuY3VycmVudDtcbiAgICBjb25zdCB0ID0gY2xvY2suZWxhcHNlZFRpbWU7XG4gICAgY29uc3QgeCA9IHBvaW50ZXIuY3VycmVudC54O1xuICAgIGNvbnN0IHkgPSBwb2ludGVyLmN1cnJlbnQueTtcbiAgICBjb25zdCB3aWR0aEZpdCA9IE1hdGgubWluKDEsIHNpemUud2lkdGggLyBzaXplLmhlaWdodCAqIDEuNTUpO1xuICAgIGNvbnN0IG9wZW5pbmcgPSAuMSArIE1hdGguc2luKHQgKiAuODUpICogLjAyNSArIHAgKiAuMDg7XG4gICAgYXJtc1swXS5yb3RhdGlvbi56ID0gLW9wZW5pbmc7XG4gICAgYXJtc1sxXS5yb3RhdGlvbi56ID0gb3BlbmluZztcbiAgICByaWcuY3VycmVudC5wb3NpdGlvbi54ID0gTWF0aFV0aWxzLmRhbXAocmlnLmN1cnJlbnQucG9zaXRpb24ueCwgKHAgKiAxLjAyIC0gLjMyICsgeCAqIC4xNikgKiB3aWR0aEZpdCwgNiwgZGVsdGEpO1xuICAgIHJpZy5jdXJyZW50LnBvc2l0aW9uLnkgPSBNYXRoLnNpbih0ICogLjc1KSAqIC4wNzUgKyAuMTI7XG4gICAgcmlnLmN1cnJlbnQucm90YXRpb24uc2V0KC4xOSArIHkgKiAuMTMgKyBwICogLjM1LCAtLjIzICsgeCAqIC4zOCArIE1hdGguc2luKHQgKiAuNDgpICogLjI0ICsgcCAqIE1hdGguUEkgKiAxLjg1LCAtLjk2ICsgcCAqIDEuNTIpO1xuICAgIHJpZy5jdXJyZW50LnNjYWxlLnNldFNjYWxhcih3aWR0aEZpdCAqICgxLjAyICsgTWF0aC5zaW4ocCAqIE1hdGguUEkpICogLjI3IC0gcCAqIC4xNSkpO1xuICAgIGNhbWVyYS5wb3NpdGlvbi54ID0gTWF0aFV0aWxzLmRhbXAoY2FtZXJhLnBvc2l0aW9uLngsICh4ICogLjU1IC0gcCAqIC42NCkgKiB3aWR0aEZpdCwgNSwgZGVsdGEpO1xuICAgIGNhbWVyYS5wb3NpdGlvbi55ID0gTWF0aFV0aWxzLmRhbXAoY2FtZXJhLnBvc2l0aW9uLnksIC0uMDkgKyB5ICogLjI4ICsgcCAqIC4yNSwgNSwgZGVsdGEpO1xuICAgIGNhbWVyYS5wb3NpdGlvbi56ID0gNi45IC0gTWF0aC5zaW4ocCAqIE1hdGguUEkpICogMS4wNCArIHAgKiAuMTU7XG4gICAgY2FtZXJhLmxvb2tBdCgwLCAwLCAwKTtcbiAgICBzY2VuZS5lbnZpcm9ubWVudFJvdGF0aW9uLnkgPSB0ICogLjEyICsgcCAqIDEuNztcbiAgICBpZiAoIXJlYWR5LmN1cnJlbnQgJiYgZ2wuaW5mby5yZW5kZXIuY2FsbHMgPiAwKSB7XG4gICAgICByZWFkeS5jdXJyZW50ID0gdHJ1ZTtcbiAgICAgIG9uUmVhZHkoKTtcbiAgICB9XG4gIH0pO1xuXG4gIHJldHVybiA8PlxuICAgIDxhbWJpZW50TGlnaHQgaW50ZW5zaXR5PXsuNjV9Lz5cbiAgICA8ZGlyZWN0aW9uYWxMaWdodCBwb3NpdGlvbj17Wy0zLCA1LCA0XX0gaW50ZW5zaXR5PXszfSBjb2xvcj1cIiNmZmYzZTZcIi8+XG4gICAgPGRpcmVjdGlvbmFsTGlnaHQgcG9zaXRpb249e1s0LCAxLCAtMl19IGludGVuc2l0eT17Mi4yfSBjb2xvcj1cIiNhM2Q3ZmZcIi8+XG4gICAgPGdyb3VwIHJlZj17cmlnfT48cHJpbWl0aXZlIG9iamVjdD17c2Npc3NvcnN9IGRpc3Bvc2U9e251bGx9Lz48L2dyb3VwPlxuICA8Lz47XG59XG5cbmV4cG9ydCBkZWZhdWx0IGZ1bmN0aW9uIE1vdGlvbkluc3RydW1lbnRDYW52YXMoeyBwcm9ncmVzcywgcG9pbnRlciwgb25SZWFkeSwgdmlzaWJsZSB9KSB7XG4gIHJldHVybiA8Q2FudmFzIHJvbGU9XCJpbWdcIiBhcmlhLWxhYmVsPVwiUmVwcmVzZW50YXRpdmUgM0Qgc3VyZ2ljYWwgc2Npc3NvcnNcIlxuICAgIGNhbWVyYT17eyBwb3NpdGlvbjogWzAsIDAsIDddLCBmb3Y6IDQzLCBuZWFyOiAuMSwgZmFyOiAzMCB9fVxuICAgIGdsPXt7IGFscGhhOiB0cnVlLCBhbnRpYWxpYXM6IHRydWUsIHBvd2VyUHJlZmVyZW5jZTogJ2xvdy1wb3dlcicgfX1cbiAgICBmcmFtZWxvb3A9e3Zpc2libGUgPyAnYWx3YXlzJyA6ICduZXZlcid9IGRwcj17WzEsIDEuNV19IGZhbGxiYWNrPXtudWxsfT5cbiAgICA8SW5zdHJ1bWVudCBwcm9ncmVzcz17cHJvZ3Jlc3N9IHBvaW50ZXI9e3BvaW50ZXJ9IG9uUmVhZHk9e29uUmVhZHl9Lz5cbiAgPC9DYW52YXM+O1xufVxuIl0sImZpbGUiOiJDOi9Vc2Vycy9ocC9EZXNrdG9wL2pqd2Vic2l0ZS9mcm9udGVuZC9zcmMvY29tcG9uZW50cy9Nb3Rpb25JbnN0cnVtZW50Q2FudmFzLmpzeCJ9

@@ -1,0 +1,203 @@
+/* Phase 1 uses the existing editorial palette and storefront surfaces. */
+.journey-marker {
+  position: fixed; z-index: 8; bottom: 10px; left: 12px;
+  max-width: calc(100vw - 82px); padding: 5px 8px;
+  color: var(--editorial-ink); background: var(--editorial-paper);
+  border: 1px solid var(--editorial-line); border-radius: 7px; font-size: 10px;
+  pointer-events: none;
+}
+.journey-marker b { margin-inline-start: 5px; color: var(--editorial-accent); }
+.journey-progress { height: 2px; margin-top: 3px; background: var(--editorial-line); }
+.journey-progress i { display: block; height: 100%; background: var(--editorial-accent); transform: scaleX(0); transform-origin: left; }
+.journey-hero-scene { position: absolute; inset: 0; overflow: hidden; }
+.journey-hero-scene .specialty-model { inset: 0; }
+.tray-sequence .surgical-presenter-art { animation: none; }
+.tray-sequence { --performer-walk: clamp(54px, 14vw, 120px); }
+.performer-blocking { position: relative; width: 0; height: 0; }
+.performer-shadow {
+  position: absolute; left: -36px; top: calc(var(--presenter-width) * .62);
+  width: 72px; height: 10px; border-radius: 50%; background: #48334f50; filter: blur(5px);
+}
+.performer-tray, .performer-acting-arms, .performer-workstand { opacity: 0; }
+.performer-profile-left, .performer-profile-right, .performer-profile-carry { opacity: 0; }
+.performer-front-body { transform-box: view-box; transform-origin: 50% 65%; }
+.profile-thigh { d: path("M88 180L94 211L94 243"); }
+.profile-boot { d: path("M88 245H107"); }
+.performer-torso { transform-box: view-box; transform-origin: 50% 55%; }
+.performer-leg { transform-box: view-box; transform-origin: 50% 67%; }
+.performer-arm { transform-box: view-box; }
+.performer-arm-left { transform-origin: 43px 143px; }
+.performer-arm-right { transform-origin: 137px 143px; }
+.performer-tray, .performer-acting-arms { transform-box: view-box; transform-origin: 50% 54%; }
+.performer-workstand { position: absolute; top: 53%; left: calc(50% - var(--performer-walk) - 27px); width: 54px; height: 47px; pointer-events: none; }
+.performer-workstand span { position: absolute; inset: 0 0 auto; height: 8px; border-radius: 3px; background: linear-gradient(#e5dbea,#a293b1); }
+.performer-workstand::before {
+  content: ''; position: absolute; inset: -5px -8px auto; height: 6px; border-radius: 4px;
+  background: linear-gradient(175deg, #f1e7f7, #9988a6);
+}
+.performer-workstand i { position: absolute; inset: 7px 9px 0; border-inline: 2px solid #9b88a4; }
+@media (prefers-reduced-motion: no-preference) {
+  .tray-sequence .performer-blocking { animation: performer-route 13.2s both; }
+  .tray-sequence .performer-shadow { animation: performer-landing-shadow 13.2s both; }
+  .tray-sequence .performer-leg-left { animation: performer-step 13.2s both; }
+  .tray-sequence .performer-leg-right { --step-direction: -1; animation: performer-step 13.2s both; }
+  .tray-sequence .performer-mask { animation: performer-mask-on 13.2s both; }
+  .tray-sequence .performer-acting-arms { animation: performer-reach 13.2s both; }
+  .tray-sequence .performer-front-grip-arm { animation: performer-elbow 13.2s both; }
+  .tray-sequence .performer-rest-arms { animation: performer-rest-arms 13.2s both; }
+  .tray-sequence .performer-arm-left { --step-direction: -.6; animation: performer-step 13.2s both; }
+  .tray-sequence .performer-arm-right { --step-direction: .6; animation: performer-step 13.2s both; }
+  .tray-sequence .performer-tray { animation: performer-toss 13.2s both; }
+  .tray-sequence .performer-tray-tools { animation: performer-tray-release 13.2s both; }
+  .tray-sequence .performer-tray-grip { animation: performer-grip-release 13.2s both; }
+  .tray-sequence .performer-front-body { animation: performer-body-front 13.2s both; }
+  .tray-sequence .performer-profile-left { animation: performer-body-left 13.2s both; }
+  .tray-sequence .performer-profile-right, .tray-sequence .performer-profile-carry { animation: performer-body-right 13.2s both; }
+  .tray-sequence .profile-thigh { animation: performer-knee-cycle 1.44s linear infinite; }
+  .tray-sequence .profile-boot { animation: performer-foot-cycle 1.44s linear infinite; }
+  /* A foot slides back relative to the body only while planted on the floor. */
+  .tray-sequence .performer-profile-left { --walk-start: 2.16s; }
+  .tray-sequence .performer-profile-right { --walk-start: 7.62s; }
+  .tray-sequence .profile-step { --walk-phase: 0s; }
+  .tray-sequence .profile-step-back { --walk-phase: -.72s; }
+  .tray-sequence .profile-step > path { animation-delay: calc(var(--walk-start, 2.16s) + var(--walk-phase)); }
+  .tray-sequence .profile-free-arm { transform-origin: 85px 139px; animation: performer-counter-swing 1.44s ease-in-out infinite; }
+  .tray-sequence .performer-workstand { animation: performer-station 13.2s both; }
+  .tray-sequence .instrument-fallback:not(.scene-active) { animation: performer-fallback-tools 13.8s both; }
+  .surgical-presenter-anchor[data-presenter-travelling] :is(.performer-blocking, .performer-shadow, .performer-leg, .performer-mask, .performer-acting-arms, .performer-tray, .performer-rest-arms, .performer-arm) { animation: none; }
+  .surgical-presenter-anchor[data-presenter-travelling] .performer-blocking { transform: rotate(var(--presenter-lean, 0deg)); }
+  .surgical-presenter-anchor[data-presenter-travelling] .performer-leg-left { transform: rotate(var(--presenter-stride, 0deg)); }
+  .surgical-presenter-anchor[data-presenter-travelling] .performer-leg-right { transform: rotate(calc(-1 * var(--presenter-stride, 0deg))); }
+  .surgical-presenter-anchor[data-presenter-travelling] .performer-arm-left { transform: rotate(calc(-.62 * var(--presenter-stride, 0deg))); }
+  .surgical-presenter-anchor[data-presenter-travelling] .performer-arm-right { transform: rotate(calc(.62 * var(--presenter-stride, 0deg))); }
+  .surgical-presenter-anchor[data-presenter-travelling] :is(.performer-front-body, .performer-profile-left, .performer-profile-right, .performer-profile-carry, .profile-thigh, .profile-boot, .profile-free-arm) { animation: none; }
+}
+@keyframes performer-route {
+  0%, 8% { transform: translate3d(var(--performer-walk),-43vh,0) scale(.74); opacity: 0; }
+  11% { opacity: 1; }
+  14% { transform: translate3d(var(--performer-walk),7px,0) scale(1.04,.91); animation-timing-function: ease-out; }
+  16.36% { transform: translate3d(var(--performer-walk),0,0); animation-timing-function: linear; }
+  49.09%, 57.73% { transform: translate3d(calc(-1 * var(--performer-walk)),0,0); animation-timing-function: linear; }
+  74.09%, 100% { transform: translate3d(0,0,0); }
+}
+@keyframes performer-step {
+  0%, 32%, 54%, 64%, 87%, 100% { transform: rotate(0); }
+  36%, 45%, 67%, 77% { transform: rotate(calc(17deg * var(--step-direction, 1))); }
+  40%, 50%, 72%, 83% { transform: rotate(calc(-16deg * var(--step-direction, 1))); }
+}
+@keyframes performer-landing-shadow { 0%, 11% { opacity: 0; transform: scaleX(.4); } 14% { opacity: .85; transform: scaleX(1.25); } 17%, 100% { opacity: 1; transform: scaleX(1); } }
+@keyframes performer-mask-on { 0%, 52% { opacity: 0; } 56%, 100% { opacity: 1; } }
+@keyframes performer-body-front {
+  0%, 15%, 52%, 56%, 76%, 100% { opacity: 1; transform: scaleX(1); }
+  17%, 49%, 59%, 74% { opacity: 0; transform: scaleX(.68); }
+}
+@keyframes performer-body-left { 0%, 15%, 52%, 100% { opacity: 0; } 17%, 49% { opacity: 1; } }
+@keyframes performer-body-right { 0%, 56%, 76%, 100% { opacity: 0; } 59%, 74% { opacity: 1; } }
+@keyframes performer-knee-cycle {
+  0%, 100% { d: path("M88 180L102 208L112 241"); }
+  25% { d: path("M88 180L91 211L92 241"); }
+  50% { d: path("M88 180L83 213L72 241"); }
+  75% { d: path("M88 180L111 201L92 221"); }
+}
+@keyframes performer-foot-cycle {
+  0%, 100% { d: path("M106 245H124"); }
+  25% { d: path("M86 245H104"); }
+  50% { d: path("M66 245H84"); }
+  75% { d: path("M86 224L103 228"); }
+}
+@keyframes performer-counter-swing { 0%, 100% { transform: rotate(19deg); } 50% { transform: rotate(-22deg); } }
+@keyframes performer-reach {
+  0%, 49%, 59%, 74%, 98%, 100% { opacity: 0; }
+  52%, 56%, 76%, 94% { opacity: 1; }
+}
+@keyframes performer-elbow {
+  0%, 49%, 98%, 100% { d: path("M48 140Q40 156 36 176L31 196"); }
+  52% { d: path("M48 140Q39 156 38 172L43 170"); }
+  57%, 76%, 87% { d: path("M48 140Q38 150 38 162L43 152"); }
+  89% { d: path("M48 140Q38 155 38 169L43 158"); }
+  92.05% { d: path("M48 140Q37 134 39 119L43 109"); }
+  94% { d: path("M48 140Q38 132 36 119L35 107"); }
+}
+@keyframes performer-rest-arms { 0%, 49%, 98%, 100% { opacity: 1; } 52%, 94% { opacity: 0; } }
+@keyframes performer-toss {
+  0%, 50% { opacity: 0; transform: translateY(18px); }
+  52% { opacity: 1; transform: translateY(18px); }
+  57%, 87% { opacity: 1; transform: translateY(0); }
+  89% { opacity: 1; transform: translateY(6px); }
+  92.05% { opacity: 1; transform: translateY(-43px); }
+  100% { opacity: 0; transform: translate(82px,-100px) rotate(63deg) scale(.77); }
+}
+@keyframes performer-grip-release { 0%, 92.05% { opacity: 1; } 92.3%, 100% { opacity: 0; } }
+@keyframes performer-tray-release { 0%, 92.05% { opacity: 1; } 92.3%, 100% { opacity: 0; } }
+@keyframes performer-station { 0%, 14% { opacity: 0; } 17%, 53% { opacity: .8; } 62%, 100% { opacity: 0; } }
+@keyframes performer-fallback-tools { 0%, 88% { opacity: 0; transform: scale(.55); } 100% { opacity: 1; transform: scale(1); } }
+.journey-hero-poster {
+  position: absolute; top: 12%; left: 72%; width: auto; height: 69%;
+  object-fit: contain; transform: rotate(31deg); mix-blend-mode: multiply;
+}
+.journey-hero-scene:has(.is-ready) .journey-hero-poster { visibility: hidden; }
+.journey-hero-beam, .journey-dust { position: absolute; inset: 0; pointer-events: none; }
+.journey-hero-beam {
+  background: linear-gradient(118deg, transparent 40%, color-mix(in srgb, var(--editorial-lavender) 62%, transparent) 53%, transparent 66%);
+  animation: journey-light-pass 8s ease-in-out infinite alternate;
+}
+.journey-dust {
+  background: radial-gradient(circle at 64% 29%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 77% 43%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 86% 36%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 69% 79%, #fff 0 1px, transparent 2px);
+  animation: journey-drift 7s ease-in-out infinite alternate;
+}
+.journey-opening {
+  position: absolute; inset: 0; z-index: 4; display: grid; place-items: center;
+  pointer-events: none; background: radial-gradient(ellipse, var(--editorial-accent), var(--navy-deep) 72%);
+  animation: journey-opening-cut 1.2s ease-out both;
+}
+.journey-opening svg { width: 66px; fill: none; stroke: var(--editorial-lavender); stroke-width: 1.5; }
+.journey-opening path { stroke-dasharray: 1; animation: journey-outline .8s ease-out both; }
+@keyframes journey-opening-cut { 0%, 36% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes journey-outline { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes journey-light-pass { from { transform: translateX(-21%); opacity: .18; } to { transform: translateX(22%); opacity: .62; } }
+@keyframes journey-drift { from { transform: translate(-9px, 7px); opacity: .25; } to { transform: translate(10px, -11px); opacity: .77; } }
+
+.journey-forge { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: 20px; }
+.journey-forge h2 { margin: 0 0 8px; font: 750 clamp(34px, 6vw, 77px)/.98 var(--sans); color: var(--editorial-ink); }
+.journey-forge-detail { max-width: 32ch; }
+.journey-forge-stage {
+  position: relative; isolation: isolate; display: grid; place-items: center; overflow: hidden;
+  min-height: clamp(230px, 33vw, 410px); border-radius: 16px;
+  background: radial-gradient(ellipse, var(--editorial-lavender), color-mix(in srgb, var(--editorial-accent) 42%, var(--editorial-lavender)));
+}
+.journey-forge-glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--editorial-accent) 65%, transparent), transparent 65%);
+}
+.journey-forge-stage .specialty-model { inset: 0; }
+.journey-forge-stage > img { height: 64%; max-height: 190px; width: auto; transform: rotate(32deg); mix-blend-mode: multiply; }
+.journey-forge-stage:has(.is-ready) > img { visibility: hidden; }
+.journey-manufacturing { position: relative; overflow: hidden; }
+.journey-manufacturing > i, .journey-home .featured-studio-stage::after {
+  position: absolute; inset: 0 auto 0 0; width: 17%; content: ''; pointer-events: none;
+  background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--editorial-lavender) 52%, transparent), transparent);
+}
+.journey-manufacturing > i { opacity: 0; }
+.journey-home .featured-studio-stage::after { opacity: 0; transform: translateX(-110%); }
+.journey-home .featured-studio-stage:hover::after { animation: journey-shine 1.2s ease-out; }
+@keyframes journey-shine { 20% { opacity: .8; } to { transform: translateX(650%); opacity: 0; } }
+.journey-home .partner-viewport { mask-image: linear-gradient(90deg, transparent, #000 6% 94%, transparent); }
+.journey-home .medical-contact { position: relative; isolation: isolate; overflow: hidden; }
+.journey-home .medical-contact::before {
+  position: absolute; inset: 0; content: ''; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at 72% 50%, color-mix(in srgb, var(--editorial-lavender) 23%, transparent), transparent 54%);
+  animation: journey-light-pass 11s ease-in-out infinite alternate;
+}
+.journey-home .medical-contact .button:hover { box-shadow: 0 0 23px color-mix(in srgb, var(--editorial-lavender) 67%, transparent); }
+@media (max-width: 650px) {
+  .journey-forge { grid-template-columns: minmax(0, 1fr); }
+  .journey-dust { display: none; }
+  .journey-hero-poster { left: 68%; height: 57%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-opening, .journey-dust, .journey-hero-beam, .journey-progress { display: none; }
+  .journey-home .featured-studio-stage:hover::after, .journey-home .medical-contact::before { animation: none; }
+}

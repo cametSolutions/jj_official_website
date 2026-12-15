@@ -1,0 +1,276 @@
+.topline, .footer { background: #173833; }
+.topline a b, .topline-promise svg, .footer-cta { color: #c7e5d7; }
+.site-header .bag-button { background: #14594c; }
+.site-header .bag-button span { background: #deeee5; color: #173833; }
+.main-nav > a::after { background: #14594c; }
+.editorial-hero h1 em, .catalogue-hero h1 em, .contact-hero h1 em { color: #14594c; }
+.medical-home .medical-section .eyebrow,
+.medical-home .medical-quick svg,
+.medical-home .medical-capabilities svg { color: #14594c; }
+
+.medical-hero {
+  --hero-sage-stops: #f9faf7 6%, #e3ede4 68%, #ceded0;
+  color: #173833;
+  background: radial-gradient(ellipse at 62% 43%, var(--hero-sage-stops));
+  padding-bottom: 36px;
+}
+
+.medical-hero-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  min-height: clamp(326px, 58svh, 450px);
+}
+
+.medical-hero-copy { padding: 28px 24px 28px 0; }
+.medical-hero .eyebrow { color: #14594c; }
+.medical-hero .eyebrow-line { background: #14594c; }
+.medical-hero h1 {
+  font-family: var(--sans);
+  font-size: clamp(38px, min(4.35vw, 8svh), 62px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -.045em;
+  margin: 12px 0 15px;
+}
+.medical-hero h1 em { color: #14594c; font-family: var(--serif); font-style: italic; font-weight: 500; }
+.medical-hero .medical-lead { color: #45635b; max-width: 430px; margin-bottom: 20px; }
+.medical-hero .button { min-height: 44px; border-radius: 8px; padding-inline: 14px; }
+.medical-primary { background: #14594c; color: #fff; }
+.medical-primary:hover { background: #103f36; }
+.medical-hero .medical-secondary { color: #173833; border-color: #b4c9bf; }
+.medical-hero .medical-secondary:hover { background: #e8f1eb; }
+
+.instrument-stage {
+  --stage-height: clamp(300px, 53svh, 410px);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  height: var(--stage-height);
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid #6e9484;
+  border-radius: 15px;
+  background:
+    linear-gradient(90deg, transparent calc(50% - .5px), #527d6a2b 50%, transparent calc(50% + .5px)),
+    linear-gradient(0deg, transparent calc(52% - .5px), #527d6a2b 52%, transparent calc(52% + .5px)),
+    radial-gradient(ellipse at 47% 43%, #e0eee3 2%, #9ebfaf 58%, #6e9888 100%);
+}
+.instrument-orbit {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: min(70%, calc(var(--stage-height) * .72));
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 1px solid #527d6a43;
+  border-radius: 50%;
+  box-shadow: 0 0 0 24px #527d6a0b, inset 0 0 75px #fff8;
+}
+.instrument-orbit::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border: 1px dashed #527d6a38;
+  border-radius: inherit;
+}
+.instrument-figure { width: 100%; margin: 0; }
+.instrument-lineup {
+  position: absolute;
+  inset: 6% 0 10%;
+  width: min(100%, calc(var(--stage-height) * 1.12));
+  margin-inline: auto;
+}
+.instrument-shadow {
+  position: absolute;
+  width: var(--size);
+  left: var(--left);
+  top: var(--top);
+  transform: translate(-50%, -50%) rotate(var(--angle));
+  filter: drop-shadow(10px 17px 9px #18382d49);
+  animation: instrument-arrive 1.2s var(--delay) cubic-bezier(.18,.75,.24,1) backwards,
+    instrument-float var(--period) calc(1.2s + var(--delay)) ease-in-out infinite;
+}
+.instrument-shadow img { display: block; width: 100%; height: auto; filter: grayscale(1); }
+.instrument-scissors {
+  --size: 20%; --left: 24%; --top: 51%; --angle: -23deg; --tilt: 25deg;
+  --entry-x: -125%; --entry-y: -84%; --delay: .12s; --period: 6.8s;
+  --drift-x: -63%; --drift-y: -61%; --turn: -15deg;
+  width: min(var(--size), calc(var(--stage-height) * .20));
+}
+.instrument-needle-holder {
+  --size: 42%; --left: 49%; --top: 53%; --angle: -28deg; --tilt: -30deg;
+  --entry-x: -47%; --entry-y: 24%; --delay: .26s; --period: 7.4s;
+  --drift-x: -46%; --drift-y: -62%; --turn: 20deg;
+  mix-blend-mode: multiply;
+  filter: none;
+}
+.instrument-needle-holder img { filter: contrast(1.08); }
+.instrument-scalpel {
+  --size: 9%; --left: 80%; --top: 49%; --angle: 23deg; --tilt: 27deg;
+  --entry-x: 100%; --entry-y: -87%; --delay: .4s; --period: 6.4s;
+  --drift-x: -20%; --drift-y: -40%; --turn: 14deg;
+  width: min(var(--size), calc(var(--stage-height) * .073));
+}
+.instrument-bayonet {
+  --size: 45%; --left: 49%; --top: 16%; --angle: 4deg; --tilt: 26deg;
+  --entry-x: -56%; --entry-y: -185%; --delay: .54s; --period: 8.2s;
+  --drift-x: -62%; --drift-y: -72%; --turn: -13deg;
+}
+.instrument-forceps {
+  --size: 42%; --left: 46%; --top: 88%; --angle: 7deg; --tilt: -32deg;
+  --entry-x: 26%; --entry-y: 160%; --delay: .68s; --period: 7.8s;
+  --drift-x: -37%; --drift-y: -33%; --turn: -15deg;
+}
+.instrument-scalpel img { clip-path: polygon(0 0, 100% 0, 100% 100%, 17% 100%, 17% 95%, 0 95%); }
+.instrument-scissors, .instrument-scalpel, .instrument-bayonet, .instrument-forceps {
+  mix-blend-mode: multiply;
+  filter: none;
+}
+.instrument-scissors img, .instrument-scalpel img { filter: grayscale(1) contrast(1.12); }
+.instrument-bayonet img, .instrument-forceps img { filter: contrast(1.08); }
+@keyframes instrument-arrive {
+  from { opacity: 0; transform: translate(var(--entry-x), var(--entry-y)) rotate(calc(var(--angle) + 29deg)) scale(.84); }
+  to { opacity: 1; transform: translate(-50%, -50%) rotate(var(--angle)); }
+}
+@keyframes instrument-float {
+  0%, 100% { transform: translate(-50%, -50%) rotate(var(--angle)); }
+  50% { transform: perspective(720px) translate(var(--drift-x), var(--drift-y)) rotate(calc(var(--angle) + var(--turn))) rotateY(var(--tilt)); }
+}
+.medical-quick { background: #fff; border: 0; padding-top: 13px; }
+.medical-quick > .wrap { gap: 12px; }
+.medical-quick > .wrap > a {
+  padding: 12px;
+  gap: 10px;
+  border: 1px solid #d6e2da;
+  border-radius: 12px;
+  background: #f8faf7;
+  transition: background .2s, border-color .2s;
+}
+.medical-quick > .wrap > a:hover { background: #eef5ef; border-color: #a5c8b7; }
+.medical-quick .quick-icon { width: 35px; height: 35px; padding: 8px; border-radius: 9px; background: #e1eee4; }
+.medical-quick a > svg:last-child { margin-left: auto; }
+.medical-home .medical-categories a { background: #eff4ef; border-radius: 5px; }
+.medical-categories img { transition: transform .35s ease; }
+.medical-categories a:hover img { transform: scale(1.06); }
+.medical-home .medical-capabilities article,
+.medical-home .medical-capabilities blockquote { border-radius: 5px; }
+.medical-home .medical-contact { background: #173833; }
+.medical-campaign {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 48px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  background: #f5f7f4;
+}
+.medical-campaign img { max-width: min(100%, 240px); max-height: 190px; object-fit: contain; }
+.medical-campaign > div { flex: 1 1 230px; }
+.medical-campaign h2 { margin: 0; }
+
+.medical-home { font-size: 14px; }
+.medical-home .medical-section { padding-block: clamp(25px, 4vw, 50px); }
+.medical-home .section-heading { margin-bottom: 17px; }
+.medical-home .section-heading h2 { margin-top: 8px; }
+.medical-home :is(.medical-section, .medical-contact, .medical-campaign) h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(23px, 3vw, 36px);
+}
+.medical-home .medical-section .eyebrow { margin-block: 0 6px; font-size: 10px; }
+.medical-home .medical-categories img { height: clamp(84px, 11vw, 127px); padding: 8px; }
+.medical-home .medical-categories span { min-height: 40px; padding-block: 8px; font-size: 12px; }
+.medical-home .medical-product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.medical-home .medical-product-grid .product-photo { height: clamp(120px, 14vw, 175px); }
+.medical-home .medical-product-grid h3 { font-size: 15px; }
+.medical-home .medical-product-grid p { font-size: 12px; }
+.medical-home .medical-company { gap: 18px; }
+.medical-home .medical-capabilities { margin-top: 18px; gap: 10px; }
+.medical-home .medical-capabilities :is(article, blockquote) { padding: 15px; }
+.medical-home .medical-capabilities h3 { margin-top: 8px; font-size: 16px; }
+.medical-home .medical-capabilities p { margin-block: 6px 9px; line-height: 1.5; }
+.medical-home .medical-contact { padding-block: 25px; }
+.medical-home .medical-contact h2 { margin: 0 0 8px; }
+.medical-home .medical-contact p { margin: 0; }
+.medical-campaign { padding: 15px; margin-bottom: 25px; }
+.medical-testimonials {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: min(85%, 340px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.medical-testimonials > * { scroll-snap-align: start; }
+
+.partner-heading { margin: 0 0 12px; }
+.partner-viewport { overflow: clip; container-type: inline-size; }
+.partner-track { display: flex; width: max-content; }
+.partner-track-loop { animation: partner-scroll calc(var(--logo-count) * 3s) linear infinite; }
+.partner-viewport:is(:hover, :focus-visible) .partner-track-loop { animation-play-state: paused; }
+.partner-list { display: flex; margin: 0; padding: 0; list-style: none; }
+.partner-list li {
+  flex: 0 0 auto;
+  width: clamp(130px, 17cqw, 215px);
+  padding-inline: 5px;
+}
+.partner-track-loop li { width: max(clamp(130px, 17cqw, 215px), calc(100cqw / var(--logo-count))); }
+@keyframes partner-scroll {
+  to { transform: translateX(-50%); }
+}
+.partner-track img {
+  display: block;
+  width: 100%;
+  height: 79px;
+  padding: 6px;
+  object-fit: contain;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+
+@media (max-width: 720px) {
+  .medical-hero { padding-bottom: 22px; }
+  .medical-hero-grid { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .medical-hero-copy { padding: 22px 0 0; }
+  .medical-hero .medical-lead { margin-bottom: 15px; }
+  .instrument-stage { --stage-height: clamp(206px, 34svh, 285px); }
+  .instrument-stage { margin-bottom: 6px; }
+  .medical-home .medical-product-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(148px, 42vw, 210px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    padding: 4px 5px 8px;
+  }
+  .medical-product-grid > * { scroll-snap-align: start; }
+}
+
+@media (max-width: 530px) {
+  .medical-hero h1 { font-size: clamp(29px, 8.5vw, 40px); }
+  .medical-hero .medical-lead { font-size: 14px; line-height: 1.5; }
+  .medical-hero .hero-actions { gap: 7px; }
+  .medical-hero .hero-actions .button { min-height: 42px; padding-inline: 9px; font-size: 12px; gap: 5px; }
+  .medical-hero .hero-actions svg { width: 15px; }
+  .medical-home .section-heading { flex-direction: row; align-items: end; }
+  .medical-home .section-heading > .button { margin: 0; padding-inline: 7px; gap: 4px; font-size: 10px; }
+  .medical-home .section-heading > .button svg { width: 13px; }
+}
+
+@media (max-width: 360px) {
+  .medical-hero-copy { padding-top: 16px; }
+  .medical-hero .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .medical-hero .hero-actions .button { font-size: 11px; white-space: nowrap; }
+  .instrument-stage { --stage-height: 195px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .instrument-shadow { animation: none; }
+  .partner-track-loop { animation: none; width: 100%; }
+  .partner-list { flex-wrap: wrap; row-gap: 8px; }
+  .partner-track-loop li { width: clamp(125px, 17cqw, 215px); }
+  .partner-list-copy { display: none; }
+}
