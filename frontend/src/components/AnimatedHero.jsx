@@ -34,6 +34,10 @@ export default function AnimatedHero({ children }) {
         </m.h1>
         <p className="medical-lead">Surgical instruments designed and manufactured in Kerala.</p>
       </div>
+      <div className="hero-actions hero-primary-actions">
+        <MagneticLink className="button medical-primary" to="/catalogue">Shop instruments <ArrowRight size={18}/></MagneticLink>
+        <MagneticLink className="button medical-secondary" to="/catalogue#catalogue-library">View catalogues <ArrowUpRight size={17}/></MagneticLink>
+      </div>
       <div className="hero-stage-slot">
         <div className="instrument-stage hero-experience-stage tray-sequence" ref={stage}>
           <div className="journey-hero-scene">
@@ -48,11 +52,6 @@ export default function AnimatedHero({ children }) {
           {children}
         </div>
       </div>
-      <m.div className="hero-actions" initial={reduced ? false : { opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }} transition={{ duration: .52, delay: .26 }}>
-        <MagneticLink className="button medical-primary" to="/catalogue">Shop instruments <ArrowRight size={18}/></MagneticLink>
-        <MagneticLink className="button medical-secondary" to="/catalogue#catalogue-library">View catalogues <ArrowUpRight size={17}/></MagneticLink>
-      </m.div>
     </div>
   </section>;
 }

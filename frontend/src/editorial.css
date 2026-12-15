@@ -23,12 +23,12 @@ html { scroll-padding-top: 82px; }
   border: 0;
   background: transparent;
   backdrop-filter: none;
-  padding-block: 8px;
+  padding-block: 4px;
 }
 .glass-navbar.is-scrolled { background: #f2fafaa8; backdrop-filter: blur(16px); box-shadow: none; }
 .glass-navbar .site-header.wrap {
   width: min(1240px, calc(100% - 34px));
-  height: 61px;
+  height: 56px;
   padding-inline: 13px;
   gap: 16px;
   border: 0;
@@ -72,7 +72,7 @@ body:has(.medical-home) .glass-navbar .jj-brand-name span { color: #68545c; }
 body:has(.medical-home) .jj-menu-toggle { background: #eee2e8; color: #6b2942; }
 body:has(.medical-home) .jj-menu-toggle:hover { background: #e7d4dd; }
 .medical-home .medical-hero {
-  padding: clamp(12px, 1.9vw, 27px) 0 29px;
+  padding: clamp(6px, 1.1vw, 16px) 0 29px;
   color: #39242c;
   background: radial-gradient(ellipse at 51% 66%, #dec9eb 0%, #efe3ee 39%, #faf5ed 76%);
 }
@@ -83,6 +83,8 @@ body:has(.medical-home) .jj-menu-toggle:hover { background: #e7d4dd; }
 .medical-home .hero-word-accent { display: inline-block; width: auto; margin-right: 0; color: #7c2b48; }
 .medical-home .medical-lead { margin: 0 auto; max-width: 580px; color: #68545c; }
 .medical-home .hero-actions { justify-content: center; }
+.medical-home .hero-primary-actions { position: relative; z-index: 4; gap: 8px; }
+.medical-home .medical-hero .hero-primary-actions .button { padding-inline: clamp(9px, 3vw, 16px); white-space: nowrap; }
 .medical-home .medical-hero .button { border-radius: 30px; padding-inline: 16px; }
 .medical-home .medical-hero .medical-primary { background: #7c2b48; color: white; }
 .medical-home .medical-hero .medical-primary:hover { background: #622038; }
