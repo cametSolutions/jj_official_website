@@ -1,13 +1,8 @@
 import PageHero from '../components/PageHero';
 import InteractiveGallery from '../components/InteractiveGallery';
 
-import { categories, catalogueLinks } from '../data/catalogue';
-
-const catalogGroups = [
-  { title: 'JJ Special Orthopaedic Instruments', category: 'Special Instruments', image: '/images/special-catalogue-page-25.jpg', pdf: catalogueLinks.special },
-  ...categories.filter(item => !['Special Instruments', 'Micro Surgery', 'Endoscopic Surgery', 'Maxillofacial Surgery', 'Rhinoplasty Surgery'].includes(item.name)).map(item => ({ title: item.name, category: item.name, image: item.image, pdf: item.catalog })),
-  { title: 'Catalogue Product Page', category: 'Orthopaedic Surgery', image: '/images/special-catalogue-page-20.jpg', pdf: catalogueLinks.special },
-];
+import { catalogueLinks } from '../data/catalogue';
+import { useStore } from '../store';
 
 const certificates = [
   { title: 'ISO 13485:2016 quality management', image: '/certificates/iso-13485.png' },
@@ -16,6 +11,8 @@ const certificates = [
 ];
 
 export default function Gallery() {
+  const { categories, catalogues } = useStore();
+  const catalogGroups = catalogues.map(item => ({ title: item.name, image: item.image, pdf: item.catalog, category: categories.find(c => c.catalog === item.catalog)?.name }));
   return <main className="inner-page">
     <PageHero variant="gallery" label="JJ Gallery" title="Certificates" accent="&amp; catalogues."
       description="Explore the instruments by specialty or view the quality documents published in our catalogues."

@@ -3,7 +3,7 @@ import { useReducedMotion } from 'framer-motion';
 
 export default function InstrumentTurntable({ product }) {
   const ref = useRef(null);
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotion() || product.image?.startsWith('https://res.cloudinary.com/');
   useEffect(() => {
     if (reduced) return;
     const canvas = ref.current;

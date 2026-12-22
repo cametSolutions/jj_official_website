@@ -1,0 +1,17 @@
+.admin-login .commerce-form { max-width:480px; margin:6vh auto; padding:clamp(24px,5vw,52px); border-radius:24px; background:white; box-shadow:0 20px 80px #3723641a; border:1px solid #e6def2 }
+.admin-login strong { letter-spacing:.12em; font-size:12px; color:#7341bf }
+.admin-login h1,.admin-panel h1 { font-size:clamp(29px,4vw,48px); letter-spacing:-.04em; margin:10px 0 20px }
+.admin-panel .shop-actions { display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin:24px 0 }
+.admin-panel .admin-tabs { display:flex; gap:8px; flex-wrap:wrap }
+.admin-panel .admin-tabs button { padding:10px 16px; min-height:40px }
+.admin-panel .admin-tabs [aria-pressed=true] { background:#57329a; color:white }
+.admin-panel input[type=search] { border:1px solid #dad2e5; padding:14px; border-radius:12px; max-width:100%; font:inherit }
+.admin-panel .admin-editor { scroll-margin-top:125px; background:#f8f6fc; border-radius:20px; padding:clamp(16px,3vw,32px); margin-bottom:24px }
+.admin-panel .admin-row { display:flex; gap:18px; align-items:center; overflow-wrap:anywhere }
+.admin-panel .admin-row div { flex:1; min-width:0 }
+.admin-panel img { width:68px; height:62px; object-fit:contain; background:white; border-radius:10px }
+.media-field { min-width:0; padding:16px; background:#fff; border-radius:16px }
+.media-field label { margin-bottom:12px }
+.media-field input { max-width:100% }
+.media-field [role=alert],.admin-login [role=alert] { color:#982344 }
+.admin-panel button:disabled { opacity:.5 }

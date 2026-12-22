@@ -1,3 +1,4 @@
+import { catalogues } from './data/library';
 import { createContext, useContext, useEffect, useState } from 'react';
 import { categories, products } from './data/catalogue';
 import { clients } from './data/clients';
@@ -19,7 +20,7 @@ export async function api(path, options = {}) {
 }
 
 export function StoreProvider({ children }) {
-  const [data, setData] = useState({ products: cleanSeedProducts, categories, logos: clients, banners: [], testimonials: [] });
+  const [data, setData] = useState({ products: cleanSeedProducts, categories, catalogues, logos: clients, banners: [], testimonials: [] });
   const [user, setUser] = useState(null);
   const [saved, setSaved] = useState(() => {
     try {
@@ -28,7 +29,7 @@ export function StoreProvider({ children }) {
     } catch { return []; }
   });
   const refresh = () => api('/storefront').then(storefront => {
-    setData({ ...storefront, products: storefront.products.map(withCleanProductPhoto) });
+    setData({ catalogues, ...storefront, products: storefront.products.map(withCleanProductPhoto) });
   });
   const refreshAccount = () => api('/account').then(setUser);
   useEffect(() => {

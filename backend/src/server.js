@@ -8,6 +8,11 @@ import { fileURLToPath } from 'node:url';
 import { categories, products } from '../../frontend/src/data/catalogue.js';
 import { clients } from '../../frontend/src/data/clients.js';
 
+import { catalogues } from '../../frontend/src/data/library.js';
+
+const envFile = fileURLToPath(new URL('../.env', import.meta.url));
+if (existsSync(envFile)) process.loadEnvFile(envFile);
+const local = process.env.NODE_ENV === 'development';
 const app = express();
 const origin = process.env.FRONTEND_ORIGIN;
 const secure = process.env.NODE_ENV === 'production';
@@ -55,6 +60,7 @@ transaction(() => {
     }
     seed.run('_updates', updateKey, '{}');
   }
+  for (const item of catalogues) seed.run('catalogues', item.id, JSON.stringify(item));
   for (const item of clients) seed.run('logos', item.id, JSON.stringify(item));
   const legacy = new URL('../data/orders.json', import.meta.url);
   if (existsSync(legacy)) {
@@ -72,8 +78,9 @@ async function passwordHash(password, salt = randomBytes(16).toString('hex')) {
   return salt + ':' + key.toString('hex');
 }
 const adminEmail = clean(process.env.JJ_ADMIN_EMAIL, 254).toLowerCase();
+const adminUsername = clean(process.env.JJ_ADMIN_USERNAME, 80).toLowerCase();
 const adminPassword = process.env.JJ_ADMIN_PASSWORD;
-if (adminPassword && (!validEmail(adminEmail) || adminPassword.length < 16)) throw new Error('Admin bootstrap requires a valid email and a password of at least 16 characters.');
+if (adminPassword && (!validEmail(adminEmail) || adminPassword.length < (local ? 10 : 16))) throw new Error('Admin bootstrap requires a valid email and a password of at least 16 characters (10 in development).');
 if (adminPassword && !db.prepare("SELECT 1 FROM users WHERE role='admin'").get()) {
   db.prepare('INSERT INTO users VALUES (?,?,?,?,?)').run(randomUUID(), adminEmail, 'JJ Administrator', await passwordHash(adminPassword), 'admin');
 }
@@ -139,11 +146,12 @@ app.post('/api/register', authLimit, handle(async (req, res) => {
 }));
 app.post('/api/login', authLimit, handle(async (req, res) => {
   const { email, password } = req.body || {};
-  const user = db.prepare('SELECT * FROM users WHERE email=?').get(clean(email, 254).toLowerCase());
+  const login = clean(req.body?.username ?? email, 254).toLowerCase();
+  const user = db.prepare('SELECT * FROM users WHERE email=?').get(login && login === adminUsername ? adminEmail : login);
   const expected = user?.password || '0'.repeat(32) + ':' + '0'.repeat(128);
   const candidate = typeof password === 'string' && password.length <= 128 ? password : '';
   const actual = await passwordHash(candidate, expected.split(':')[0]);
-  if (!user || !timingSafeEqual(Buffer.from(actual), Buffer.from(expected))) return res.status(401).json({ error: 'Email or password is incorrect.' });
+  if (!user || (req.body?.username !== undefined && user.role !== 'admin') || !timingSafeEqual(Buffer.from(actual), Buffer.from(expected))) return res.status(401).json({ error: 'Login or password is incorrect.' });
   signIn(req, res, user);
 }));
 app.post('/api/logout', (req, res) => {
@@ -160,7 +168,7 @@ app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
 app.get('/api/categories', (_req, res) => res.json(records('categories').map(item => item.name)));
 app.get('/api/products', (req, res) => res.json(records('products').filter(item => !item.archived && (!req.query.category || item.category === req.query.category))));
 app.get('/api/storefront', (_req, res) => {
-  res.json(Object.fromEntries(['products','categories','logos','banners','testimonials'].map(kind => [kind, records(kind).filter(item => !item.archived)])));
+  res.json(Object.fromEntries(['products','categories','catalogues','logos','banners','testimonials'].map(kind => [kind, records(kind).filter(item => !item.archived)])));
 });
 
 const statuses = { received: 'Request received', processing: 'Order being prepared', dispatched: 'Order dispatched', delivered: 'Order delivered' };
@@ -230,7 +238,7 @@ app.use('/api/admin', (req, res, next) => {
   next();
 });
 app.get('/api/admin', (_req, res) => {
-  const collections = Object.fromEntries(['products','categories','logos','banners','testimonials'].map(kind => [kind, records(kind)]));
+  const collections = Object.fromEntries(['products','categories','catalogues','logos','banners','testimonials'].map(kind => [kind, records(kind)]));
   res.json({
     ...collections,
     customers: db.prepare("SELECT id,name,email FROM users WHERE role='customer' ORDER BY name").all(),
@@ -269,6 +277,11 @@ app.put('/api/admin/records/:kind/:id', (req, res) => {
       put.run(kind, id, JSON.stringify(record));
     });
     return res.json(record);
+  } else if (kind === 'catalogues') {
+    record.catalog = imageUrl(clean(input.catalog, 1000));
+    if (!image || !record.catalog) return res.status(400).json({ error: 'Provide a cover image and a PDF link.' });
+  } else if (kind === 'logos' && !image) {
+    return res.status(400).json({ error: 'Provide a logo image.' });
   } else if (!['logos','banners','testimonials'].includes(kind)) {
     return res.status(404).json({ error: 'Unknown collection.' });
   }
@@ -326,7 +339,7 @@ app.use((error, _req, res, _next) => {
   console.error(error);
   res.status(500).json({ error: 'The service is temporarily unavailable.' });
 });
-app.listen(Number(process.env.PORT || 4000), () => console.log('JJ Instruments API ready'));
+app.listen(Number(process.env.PORT || 4000), local ? '127.0.0.1' : undefined, () => console.log('JJ Instruments API ready'));
 
 
 
