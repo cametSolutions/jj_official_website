@@ -1,0 +1,27 @@
+#track-order { padding: clamp(40px,7vw,105px) 0; background: linear-gradient(115deg,#fff9f2,#f0e5fa); color: #39274a; }
+#track-order .tracking-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4vw; align-items: center; }
+#track-order h1 { font: 650 clamp(48px,5.6vw,88px)/1 var(--sans); letter-spacing: -.065em; margin: 16px 0; }
+#track-order h1 em { font-family: var(--serif); color: #77419c; font-weight: 400; }
+#track-order .tracking-copy > p { font-size: 16px; color: #665474; line-height: 1.55; }
+#track-order form { margin-top: 26px; }
+#track-order label { font-weight: 650; font-size: 15px; }
+#track-order .tracking-form { margin-top: 8px; }
+#track-order input, #track-order button { height: 52px; border-radius: 12px; font-size: 15px; }
+#track-order button { background: #59347c; color: white; }
+#track-order .tracking-copy .tracking-error { color: #a02b38; }
+#track-order .text-link { font-size: 14px; }
+.parcel-scene { background: radial-gradient(closest-side,#dfc6f8,transparent); }
+.parcel-scene svg { width: 100%; display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .delivery-box { animation: float-parcel 2.8s ease-in-out infinite alternate; }
+  .delivery-pin { animation: float-parcel 1.4s ease-in-out infinite alternate-reverse; }
+  .delivery-route { animation: route-dashes 1s linear infinite; }
+}
+@keyframes float-parcel { to { transform: translateY(-12px); } }
+@keyframes route-dashes { to { stroke-dashoffset: -30; } }
+@media (max-width: 760px) {
+  #track-order .tracking-grid { grid-template-columns: minmax(0,1fr); }
+  .parcel-scene { grid-row: 1; width: min(70%,280px); margin: auto; }
+  #track-order .tracking-form { display: flex; flex-direction: column; }
+  #track-order input { flex: none; width: 100%; }
+}

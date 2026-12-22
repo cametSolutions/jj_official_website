@@ -1,3 +1,4 @@
+import InstrumentTurntable from '../components/InstrumentTurntable';
 import { useEffect, useState } from 'react';
 import { m, useReducedMotion } from 'framer-motion';
 import { Link, useParams } from 'react-router-dom';
@@ -24,6 +25,7 @@ export default function Product({ onAdd }) {
 function ProductDetails({ product, products, saved, toggleSaved, onAdd }) {
   const reduced = useReducedMotion();
   const [active, setActive] = useState(0);
+  const [photo, setPhoto] = useState(false);
   const [quantity, setQuantity] = useState(1);
   const [variation, setVariation] = useState(product.variations?.[0] || '');
   const images = [...new Set([product.image, ...(product.images || [])])];
@@ -32,9 +34,14 @@ function ProductDetails({ product, products, saved, toggleSaved, onAdd }) {
   return <main className="wrap shop-page">
     <Link className="text-link" to="/catalogue"><ArrowLeft size={16}/> Catalogue</Link>
     <div className="detail-layout" data-reveal>
-      <div><m.img className="detail-image" key={images[active]} src={images[active] || images[0]} alt={product.name}
+      <div><div className="detail-image instrument-frame"><m.img key={images[active]} src={images[active] || images[0]} alt={product.name}
         initial={reduced ? false : { opacity: .35, scale: .99 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .25 }}/>
-        {images.length > 1 && <div className="thumb-row">{images.map((image, index) => <button key={image} onClick={() => setActive(index)} aria-label={'View image ' + (index + 1)} aria-pressed={index === active}><img src={image} alt=""/></button>)}</div>}
+        {!photo && <InstrumentTurntable product={product}/>}
+        {!reduced && <button type="button" className="turntable-toggle" onClick={() => setPhoto(!photo)}>
+          {photo ? "Show 3D illustration" : "View product photo"}
+        </button>}
+        </div>
+        {images.length > 1 && <div className="thumb-row">{images.map((image, index) => <button key={image} onClick={() => { setActive(index); setPhoto(true); }} aria-label={'View image ' + (index + 1)} aria-pressed={index === active}><img src={image} alt=""/></button>)}</div>}
       </div>
       <div><p className="eyebrow">{product.category} · {product.code}</p><h1>{product.name}</h1>
         <p><strong>{Number.isFinite(product.price) ? priceFormat.format(product.price) : 'Price on request'}</strong></p>
@@ -58,4 +65,6 @@ function ProductDetails({ product, products, saved, toggleSaved, onAdd }) {
     {related.length > 0 && <section><h2>Related instruments</h2><div className="product-grid">{related.map(item => <ProductCard key={item.id} product={item} onAdd={onAdd}/>)}</div></section>}
   </main>;
 }
+
+
 

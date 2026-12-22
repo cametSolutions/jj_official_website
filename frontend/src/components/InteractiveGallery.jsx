@@ -18,8 +18,8 @@ export default function InteractiveGallery({ items }) {
         <img src={item.image} alt="" loading="lazy" data-reveal-image/><span><Maximize2 size={15}/></span>
       </button>
       <div className="gallery-card-copy">
-        <div><h2><Link to={categoryLink(item)}>{item.title}</Link></h2></div>
-        <a href={item.pdf} target="_blank" rel="noreferrer" aria-label={`Open ${item.title} catalogue`}><ArrowUpRight size={17}/></a>
+        <div><h2>{item.category ? <Link to={categoryLink(item)}>{item.title}</Link> : <a href={item.pdf || item.image} target="_blank" rel="noreferrer">{item.title}</a>}</h2></div>
+        <a href={item.pdf || item.image} target="_blank" rel="noreferrer" aria-label={`Open ${item.title}`}><ArrowUpRight size={17}/></a>
       </div>
     </article>)}</div>
     <AnimatePresence>
@@ -35,8 +35,9 @@ export default function InteractiveGallery({ items }) {
           </AnimatePresence>
           {items.length > 1 && <button className="icon-button" type="button" aria-label="Next gallery image" onClick={() => step(1)}><ChevronRight/></button>}
         </div>
-        <div className="shop-actions"><Link className="text-link" to={categoryLink(current)} onClick={close}>Browse instruments <ArrowUpRight size={15}/></Link></div>
+        <div className="shop-actions">{current.category ? <Link className="text-link" to={categoryLink(current)} onClick={close}>Browse instruments <ArrowUpRight size={15}/></Link> : <a className="text-link" href={current.pdf || current.image} target="_blank" rel="noreferrer">{current.pdf ? 'Open PDF' : 'Open full size'} <ArrowUpRight size={15}/></a>}</div>
       </AnimatedDialog>}
     </AnimatePresence>
   </>;
 }
+

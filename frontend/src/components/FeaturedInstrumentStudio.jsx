@@ -1,3 +1,4 @@
+import InstrumentTurntable from './InstrumentTurntable';
 import { useState } from 'react';
 import { AnimatePresence, m, useReducedMotion, useTransform } from 'framer-motion';
 import { ArrowUpRight, Heart, MessageSquare, ShoppingBag } from 'lucide-react';
@@ -25,6 +26,7 @@ function InstrumentStage({ product }) {
           exit={{ opacity: 0, x: reduced ? 0 : -23 }}
           transition={{ duration: reduced ? 0 : .45, ease: [.22, 1, .36, 1] }}/>
       </AnimatePresence>
+      <InstrumentTurntable product={product}/>
     </m.div>
   </div>;
 }
@@ -71,3 +73,4 @@ export default function FeaturedInstrumentStudio({ products, onAdd }) {
     </div>
   </div>;
 }
+

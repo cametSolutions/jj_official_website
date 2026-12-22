@@ -50,7 +50,7 @@ export default function Footer() {
       <Link className="button" to="/contact">Get a quote</Link>
       <div><Phones numbers={quotePhones}/></div>
       <nav className="jj-footer-links" aria-label="Footer navigation">
-        <Link to="/catalogue">Products</Link><Link to="/#specialties">Specialties</Link><Link to="/services">Services</Link>
+        <Link to="/catalogue">Products</Link><Link to="/#specialties">Specialties</Link><Link to="/services">Services</Link><Link to="/admin">Admin</Link>
       </nav>
     </div>
     <div className="wrap jj-footer-offices">

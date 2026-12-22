@@ -1,0 +1,65 @@
+.catalogue-page .folio-range { --glow: #d3c1ef; }
+.catalogue-page .folio-range .folio-intro { padding-block: clamp(28px,3.2vw,52px); }
+.catalogue-page .folio-range .folio-art { height: clamp(325px,30vw,438px); }
+.catalogue-page .folio-range h1 { font-size: clamp(52px,6vw,88px); margin-block: 12px; }
+.folio-range .folio-intro p { margin-bottom: 18px; }
+.range-display { position: relative; height: 94%; width: 100%; perspective: 850px; }
+.range-piece {
+  position: absolute; width: 58%; height: 80%; top: 11%; left: 21%;
+  transform-origin: center 88%; pointer-events: none;
+}
+.range-piece:first-child { transform: rotate(-46deg) translateX(-23%); }
+.range-piece:nth-child(2) { transform: rotate(-15deg) translateY(-8%); z-index: 1; }
+.range-piece:last-child { transform: rotate(18deg) translateX(23%); }
+.range-piece img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.range-piece:has([data-ready]) img, .catalogue-page .range-piece .instrument-turntable + .model-caption { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .range-display { animation: lift-range 4.5s ease-in-out infinite alternate; }
+}
+@keyframes lift-range { from { transform: translateY(6px); } to { transform: translateY(-8px); } }
+.catalogue-page #instrument-list { scroll-margin-top: 66px; padding-block: 34px 70px; }
+.catalogue-page .catalogue-results { min-width: 0; }
+.catalogue-page .results-head { align-items: center; gap: 14px; flex-wrap: wrap; }
+.catalogue-page .results-head h2 { font: 500 clamp(30px,3vw,44px)/1.1 var(--serif); letter-spacing: -.035em; }
+.catalogue-page .results-head p { font-size: 15px; color: #665572; }
+.catalogue-page .search-box { min-height: 46px; border-radius: 12px; width: min(100%,300px); padding-inline: 14px; }
+.catalogue-page .search-box input { font-size: 16px; min-width: 0; flex: 1; }
+.catalogue-page .filter-panel .filter-title { font-size: 15px; }
+.catalogue-page .filter-panel .filter-option { font-size: 14px; min-height: 42px; }
+.catalogue-page .catalogue-help :is(p,a,b) { font-size: 14px; line-height: 1.5; }
+.catalogue-page .catalogue-results .product-grid { grid-template-columns: repeat(auto-fill,minmax(min(100%,265px),1fr)); gap: 18px; }
+.catalogue-page #instrument-list .catalogue-results .product-card {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  grid-template-rows: auto auto auto 1fr; align-content: start; column-gap: 7px;
+  padding: 14px; border: 1px solid #e4dae9; border-radius: 18px; background: #fffdfc;
+  overflow-wrap: anywhere; box-shadow: 0 5px 18px #40235608;
+}
+.catalogue-page .product-card > :not(.add-to-cart-button) { grid-column: 1 / -1; }
+.catalogue-page #instrument-list .catalogue-results .product-card .product-photo {
+  height: clamp(190px,17vw,245px); border-radius: 12px;
+  background: radial-gradient(ellipse at 50% 35%,#fff,#efe6f6);
+}
+.catalogue-page .product-card .product-meta { flex-wrap: wrap; margin: 15px 0 2px; }
+.catalogue-page .product-card .product-meta, .catalogue-page .product-meta small {
+  font-size: 12px; color: #745881; line-height: 1.4; letter-spacing: .025em;
+}
+.catalogue-page .product-card h3 { font: 650 clamp(19px,1.5vw,23px)/1.23 var(--sans); color: #31203f; letter-spacing: -.025em; margin: 7px 0; }
+.catalogue-page .product-card > p { font-size: 15px; line-height: 1.55; color: #605369; margin-bottom: 10px; }
+.catalogue-page .product-card .product-card-bottom { flex-wrap: wrap; padding-block: 13px 8px; }
+.catalogue-page .product-card-bottom :is(.price-pending,.text-link) { font-size: 14px; color: #553363; }
+.catalogue-page .catalogue-results .product-card > .add-to-cart-button {
+  margin: 5px 0 0; padding: 9px 4px; width: 100%; min-height: 44px; justify-content: center;
+  align-items: center; gap: 4px; border-radius: 9px; font-size: 13px; line-height: 1.25; white-space: normal;
+}
+.catalogue-page .product-card > .add-to-cart-button:only-of-type { grid-column: 1 / -1; }
+.catalogue-page .catalogue-results .catalog-library-card { padding: 16px; font-size: 15px; }
+@media (max-width: 760px) {
+  .catalogue-page .folio-range h1 { font-size: clamp(42px,11.5vw,62px); }
+  .catalogue-page .folio-range .folio-art { height: min(64vw,285px); }
+  .range-display { max-width: 410px; }
+  .catalogue-page .search-box { width: 100%; }
+  .catalogue-page #instrument-list { padding-top: 20px; }
+}
+
+

@@ -1,3 +1,4 @@
+import InstrumentTurntable from './InstrumentTurntable';
 import { ArrowUpRight, Eye, Heart, MessageSquare, ShoppingBag } from 'lucide-react';
 import { m, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -20,7 +21,7 @@ export default function ProductCard({ product, onAdd, onQuickView, catalogueTarg
     transition={{ duration: reduced ? 0 : .23 }}>
     <div className={hasPhoto ? 'product-photo' : 'product-photo product-code-panel'}>
       <Link to={target} aria-label={`View ${product.name}`}>{hasPhoto
-        ? <img src={product.image} alt={product.name} loading="lazy"/>
+        ? <><img src={product.image} alt={product.name} loading="lazy"/><InstrumentTurntable product={product}/></>
         : <span aria-hidden="true">{product.code}<ArrowUpRight size={17}/></span>}</Link>
       <button className="wishlist-button" aria-label={'Wishlist ' + product.name} aria-pressed={active} onClick={event => {
         if (!active && catalogueTargets) flyProductImage(event.currentTarget.parentElement.querySelector('img'), catalogueTargets.wishlist.current);
@@ -42,4 +43,5 @@ export default function ProductCard({ product, onAdd, onQuickView, catalogueTarg
     </>}
   </m.article>;
 }
+
 
