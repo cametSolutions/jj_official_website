@@ -1,0 +1,60 @@
+.company-page { color: #382641; }
+.company-page .folio-label { font-size: 14px; }
+.company-page .folio-intro p { font-size: clamp(18px,1.55vw,22px); }
+.company-page .folio-link { font-size: 16px; min-height: 52px; }
+.folio-origin {
+  --ink-tone: #fffaf6;
+  --accent-tone: #e2caff;
+  background: radial-gradient(ellipse at 72% 48%,#684990,transparent 48%),linear-gradient(115deg,#21172f,#392451);
+}
+.folio-origin .folio-link { background: #ead7ff; color: #321e47; }
+.folio-origin .folio-halo { background: #ffffff08; border-color: #ffffff36; }
+.origin-story, .service-options { padding-block: clamp(42px,6vw,88px); }
+.origin-split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 6%; }
+.origin-split .company-connections { width: 100%; margin: 0; border-radius: 18px; }
+.origin-split .company-connections-legend { font-size: 14px; }
+.company-page :is(.origin-split,.service-options) h2 { font: 500 clamp(38px,4.25vw,65px)/1.08 var(--serif); letter-spacing: -.04em; margin: 16px 0 25px; }
+.origin-split h2 em { color: #77419c; }
+.company-page :is(.origin-story,.service-options) p { font-size: clamp(17px,1.32vw,20px); line-height: 1.65; margin: 0 0 16px; }
+.origin-principles { display: grid; grid-template-columns: repeat(3,1fr); gap: 4%; border-top: 1px solid #d9cde2; margin-top: 55px; padding-top: 40px; }
+.origin-principles > article > svg { color: #77419c; width: 34px; height: 34px; }
+.company-page article h3 { font: 600 clamp(23px,2vw,31px)/1.2 var(--sans); letter-spacing: -.035em; margin: 20px 0 12px; }
+.company-page article p { color: #65546e; }
+.company-page article a { display: inline-flex; align-items: center; gap: 7px; color: #71418f; font-size: 16px; font-weight: 650; }
+.company-page article a:hover { text-decoration: underline; }
+.company-page .show-invite h2 { margin: 0 0 10px; color: white; font: 500 clamp(30px,3vw,50px)/1.1 var(--serif); }
+.company-page .show-invite p { margin: 0; flex-wrap: wrap; }
+.repair-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+.repair-grid article { padding: clamp(24px,2.7vw,40px); background: linear-gradient(120deg,#fffdfb,#f2eaf9); border: 1px solid #dfd0ea; border-radius: 10px; display: flex; flex-direction: column; }
+.repair-grid header { display: flex; align-items: center; justify-content: space-between; color: #76469b; font: 500 16px ui-monospace,monospace; }
+.repair-grid article a { margin-top: auto; padding-top: 12px; align-self: flex-start; }
+@media (prefers-reduced-motion: no-preference) {
+  .repair-grid article { transition: transform .25s, box-shadow .25s; }
+  .repair-grid article:hover { transform: translateY(-4px); box-shadow: 0 14px 36px #48266914; }
+}
+@media (max-width: 800px) {
+  .origin-split, .origin-principles, .repair-grid { grid-template-columns: 1fr; gap: 22px; }
+  .company-page .folio-label { font-size: 12px; }
+  .company-page :is(.origin-story,.service-options) .folio-label { justify-content: flex-start; }
+  .company-page .show-invite p { font-size: 16px; }
+}
+
+.jj-workshop, .care-tools { position: absolute; width: 100%; height: 100%; filter: drop-shadow(0 16px 12px #2e133526); }
+.folio-origin .folio-halo { border: none; background: radial-gradient(#bf92fc44,transparent 70%); }
+.spanner-turn { transform: rotate(32deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .spanner-turn { animation: tighten 3.8s ease-in-out infinite alternate; }
+  .cog-spin { animation: cog-rotate 16s linear infinite; }
+  .dispatch-travel { animation: dispatch-box 5s ease-in-out infinite; }
+  .shop-signal { animation: shop-pulse 1.5s ease-in-out infinite alternate; }
+  .jj-workshop { animation: workshop-float 5s ease-in-out infinite alternate; }
+}
+@keyframes tighten { from { transform: rotate(20deg); } to { transform: rotate(49deg); } }
+@keyframes cog-rotate { to { transform: rotate(360deg); } }
+@keyframes dispatch-box {
+  0% { opacity: 0; transform: translate(0,0); }
+  15%,80% { opacity: 1; }
+  100% { opacity: 0; transform: translate(118px,-59px); }
+}
+@keyframes shop-pulse { to { opacity: .25; } }
+@keyframes workshop-float { to { transform: translateY(-10px); } }

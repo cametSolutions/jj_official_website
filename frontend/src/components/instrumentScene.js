@@ -103,7 +103,7 @@ function createScissors() {
 export function mountInstrumentScene(host, reveal, signal, mode = 'orbit', forgeProgress, traySequence = false) {
   if (signal.aborted) return () => {};
   const renderer = new WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
   renderer.domElement.setAttribute('aria-hidden', 'true');
   host.append(renderer.domElement);
 
@@ -123,8 +123,38 @@ export function mountInstrumentScene(host, reveal, signal, mode = 'orbit', forge
   rim.position.set(1, 3, -5);
 
   const { scissors, arms, resources } = createScissors();
-  const { instruments, resources: displayResources } = buildInstrumentModels();
+  const story = host.parentElement.hasAttribute("data-cut-story");
+  const { instruments, resources: displayResources } = story
+    ? { instruments: [], resources: [] } : buildInstrumentModels();
   const orbit = [scissors, ...instruments];
+  const kit = host.closest("[data-kit]");
+  if (kit) {
+    const retractor = new Group();
+    const finish = new MeshPhysicalMaterial({ metalness: .65, roughness: .23 });
+    resources.push(finish);
+    for (const [w, h, x, y] of [[.115, 1.42, 0, 0], [.36, .09, .12, .69], [.1, .22, .265, .61], [.2, .6, 0, -.45]]) {
+      const geometry = new BoxGeometry(w, h, .098);
+      resources.push(geometry);
+      const part = new Mesh(geometry, finish);
+      part.position.set(x, y, 0);
+      retractor.add(part);
+    }
+    orbit.push(retractor);
+    const colors = [0xa053c4, 0xf1a635, 0x10b5ae, 0x487cee, 0xf45b80, 0x39af70];
+    orbit.forEach((item, index) => {
+      const enamel = new MeshPhysicalMaterial({
+        color: colors[index], metalness: .52, roughness: .22, clearcoat: .65,
+      });
+      resources.push(enamel);
+      item.traverse(part => {
+        if (!part.isMesh) return;
+        if (index === 0 && part.geometry !== resources[3] && part.geometry !== resources[4]) return;
+        if (index === 2 && part.geometry.type !== "CapsuleGeometry") return;
+        if (index === 3 && part.geometry.type === "BoxGeometry") return;
+        part.material = enamel;
+      });
+    });
+  }
   const stageGroup = new Group();
   stageGroup.position.y = .21;
   stageGroup.add(...orbit);
@@ -165,13 +195,22 @@ export function mountInstrumentScene(host, reveal, signal, mode = 'orbit', forge
     scroll = Math.max(0, Math.min(1, (78 - box.top) / (box.height * .78)));
   }
 
+  let assemblyProgress = forgeProgress?.current ?? 0;
   function render(now) {
     if (!visible || document.hidden || contextLost) { frame = 0; previous = 0; return; }
+    // Idle reflections can run at half rate. Keep full cadence while scrubbing.
+    if ((story || (kit && elapsed > 2)) && previous && now - previous < 31 && Math.abs((forgeProgress?.current ?? 0) - assemblyProgress) < .002) {
+      frame = requestAnimationFrame(render);
+      return;
+    }
     elapsed += previous ? Math.max(0, Math.min(.15, (now - previous) / 1000)) : 0;
     previous = now;
     motionScroll += (scroll - motionScroll) * .095;
     stageGroup.rotation.y += (pointerX * .22 + motionScroll * .45 - stageGroup.rotation.y) * .08;
     stageGroup.rotation.x += (-pointerY * .1 - stageGroup.rotation.x) * .08;
+    if (kit) {
+      stageGroup.rotation.set(-pointerY * .04, pointerX * .065, 0);
+    }
     if (!isPreview || hero) {
       camera.position.x += (pointerX * .32 - camera.position.x) * .045;
     }
@@ -183,11 +222,31 @@ export function mountInstrumentScene(host, reveal, signal, mode = 'orbit', forge
       if (isPreview) {
         if (!item.visible) return;
         const settle = easeEntrance(Math.max(0, Math.min(1, (elapsed - selectionAt) / .7)));
+        if (story) return;
         const forge = forgeProgress?.current;
         const heroOffset = hero ? Math.min(3.3, camera.aspect * .95) : 0;
         item.position.set(heroOffset + .68 * (1 - settle), .28 + Math.sin(elapsed * 1.4) * .10, forge === undefined ? 0 : forge * .8);
         item.rotation.set(.22, forge === undefined ? elapsed * .42 + (1 - settle) * 1.25 : -.65 + forge * 1.7, -.62);
         item.scale.setScalar((index === 0 ? .86 : 1.62) * (.65 + settle * .35));
+        return;
+      }
+      if (kit) {
+        const side = index % 2 ? 1 : -1;
+        const row = Math.floor(index / 2);
+        const phase = elapsed * 1.6 + index * 1.4;
+        const arrival = easeEntrance(Math.max(0, Math.min(1, (elapsed - index * .085) / 1.25)));
+        // Smoothly bring each instrument forward in turn using the scene clock.
+        const turn = (elapsed / 3.6 - index) * 2 * Math.PI / orbit.length;
+        const emphasis = ((1 + Math.cos(turn)) / 2) ** 8;
+        const depth = .23 * Math.cos(phase) + emphasis * .48;
+        const half = (camera.position.z - depth) * .325;
+        const x = side * ((row === 1 ? .81 : .51) + .45 * (1 - arrival));
+        const y = (1 - row) * .59 + Math.sin(phase) * .045;
+        item.position.set(x * half * camera.aspect, y * half - .21, depth);
+        item.rotation.set(.19 * Math.sin(phase), .75 * Math.sin(phase * .68) + 3 * (1 - arrival),
+          side * (.78 + .19 * Math.cos(phase)) + (1 - arrival) * 1.6);
+        const height = Math.min(.53, camera.aspect * .34) * half;
+        item.scale.setScalar(height / (index === 0 ? 4 : 1.65) * arrival * (1 + emphasis * .24));
         return;
       }
       const flight = heroFlights[index];
@@ -230,18 +289,44 @@ export function mountInstrumentScene(host, reveal, signal, mode = 'orbit', forge
       item.scale.setScalar((index === 0 ? .62 : 1.05) * mobileScale * (.78 + arrival * .22));
       item.visible = time >= 0;
     });
-    const opening = .09 + Math.sin(elapsed * 1.35) * .013;
-    arms[0].rotation.z = -opening;
-    arms[1].rotation.z = opening;
-    if (forgeProgress) {
-      // Pull the two actual model halves back onto their pivot as the visitor scrolls.
-      const gap = 1 - forgeProgress.current;
-      arms[0].position.x = -.95 * gap;
-      arms[1].position.x = .95 * gap;
-      rim.color.setRGB(.89 - gap * .24, .94 - gap * .51, 1);
-      rim.intensity = 1.4 + gap * 2.1;
-    } else if (hero && isPreview) {
-      rim.color.set('#c193dd');
+    if (story) {
+      assemblyProgress += (forgeProgress.current - assemblyProgress) * .15;
+      const p = assemblyProgress;
+      const split = Math.sin(p * Math.PI) ** 4;
+      const intro = easeEntrance(Math.min(1, elapsed / 1.6));
+      const breathe = Math.sin(elapsed * 1.55);
+      const angle = .035 + .13 * breathe * (1 - split);
+      stageGroup.position.y = 0;
+      scissors.rotation.set(.15 + .26 * split, -.32 + .48 * Math.sin(elapsed * .85) * (1 - split) + p * Math.PI * 2 + 1 - intro - .45 * split,
+        -.78 + split * .82 + .07 * breathe);
+      scissors.position.set(0, .06 * breathe, 0);
+      scissors.scale.setScalar((.96 + .13 * intro) * (1 - .17 * split));
+      arms.forEach((arm, index) => {
+        const side = index ? 1 : -1;
+        arm.position.set(-side * .87 * split, side * .16 * split, side * (.072 + .28 * split));
+        arm.rotation.z = side * angle;
+      });
+      // Separate both washers, screws and slots along the pivot axis.
+      scissors.children.slice(2).forEach((part, index) => {
+        const side = index < 3 ? -1 : 1;
+        part.position.z = side * ([.144, .174, .204][index % 3] + split * (index % 3 ? 1.75 : 1.12));
+      });
+      rim.color.set(0xc7a6ff);
+      rim.intensity = 4;
+    } else {
+      const opening = .09 + Math.sin(elapsed * 1.35) * .013;
+      arms[0].rotation.z = -opening;
+      arms[1].rotation.z = opening;
+      if (forgeProgress) {
+        // Pull the two actual model halves back onto their pivot as the visitor scrolls.
+        const gap = 1 - forgeProgress.current;
+        arms[0].position.x = -.95 * gap;
+        arms[1].position.x = .95 * gap;
+        rim.color.setRGB(.89 - gap * .24, .94 - gap * .51, 1);
+        rim.intensity = 1.4 + gap * 2.1;
+      } else if (hero && isPreview) {
+        rim.color.set('#c193dd');
+      }
     }
     key.position.x = -3 + Math.sin(elapsed * .62) * 6 + motionScroll * 2;
     scene.environmentRotation.y = elapsed * .21 + motionScroll * .6;
@@ -280,3 +365,8 @@ export function mountInstrumentScene(host, reveal, signal, mode = 'orbit', forge
     renderer.domElement.remove();
   };
 }
+
+
+
+
+

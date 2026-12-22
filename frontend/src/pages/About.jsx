@@ -1,7 +1,35 @@
-import CompanyConnections from '../components/CompanyConnections';
+import Workshop from '../components/Workshop';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Globe2, HeartHandshake, Lightbulb, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, HeartHandshake, Lightbulb, ShieldCheck } from 'lucide-react';
+import CompanyConnections from '../components/CompanyConnections';
+import PageHero from '../components/PageHero';
+import './companyPages.css';
 
 export default function About() {
-  return <main className="inner-page"><section className="editorial-hero wrap" data-reveal><div><div className="eyebrow"><span className="eyebrow-line"/> OUR STORY · EST. 1999</div><h1>A Kerala story,<br/><em>made to travel.</em></h1><p>Good instruments begin with listening. That belief has shaped JJ International from the very beginning.</p><div className="breadcrumbs">Home <span>/</span> Our story</div></div><CompanyConnections/></section><section className="story-body wrap" data-reveal><div className="section-kicker">01 &nbsp; / &nbsp; WHO WE ARE</div><div className="story-grid"><h2>Made with care.<br/><em>Built on trust.</em></h2><div><p>JJ “International Instruments” is a well established company from south Indian state, Kerala – The renowned ‘Gods Own Country’. We are engaged in manufacturing and distribution of 100% pure quality stainless steel surgical instruments for all department of surgery since 1999. Our instruments are distributed throughout India and Middle East.</p><p>Our dedicated research and development team works closely with surgeons to modify, design and manufacture complex instruments around their requirements. That partnership is at the heart of everything we make.</p></div></div><div className="values-grid"><article data-reveal-item><span>01</span><HeartHandshake/><h3>Made together</h3><p>We listen to the people who use our instruments and build around what they need.</p></article><article data-reveal-item><span>02</span><ShieldCheck/><h3>Quality minded</h3><p>Careful material selection and attention to detail guide our manufacturing work.</p></article><article data-reveal-item><span>03</span><Lightbulb/><h3>Always curious</h3><p>Our R&amp;D team takes on complex ideas and makes them practical.</p></article><article data-reveal-item><span>04</span><Globe2/><h3>Open to the world</h3><p>Made in Kerala and shared with customers across global markets.</p></article></div></section><section className="about-cta"><div className="wrap"><div><span className="eyebrow"><span className="eyebrow-line"/> WORK WITH JJ</span><h2>Let’s make something<br/><em>that works better.</em></h2></div><Link className="button button-white" to="/services">Explore our services <ArrowRight size={16}/></Link></div></section></main>;
+  return <main className="inner-page company-page">
+    <PageHero variant="origin" label="About JJ · Established 1999" title="Made in" accent="Kerala."
+      description="Since 1999, JJ International Instruments has worked with surgeons to design and manufacture stainless steel surgical instruments."
+      href="#our-story" action="Our story"><Workshop/></PageHero>
+    <section className="wrap origin-story" id="our-story" data-reveal>
+      <div className="origin-split">
+        <div>
+          <div className="folio-label">Our story</div>
+          <h2>From Kerala to <em>operating theatres.</em></h2>
+          <p>Our manufacturing base is in Koratty, Kerala. From here, we supply surgical instruments across India and the Middle East.</p>
+          <p>When a surgeon needs a different grip, reach or tip, our research and development team works with them to adapt an existing instrument or design a new one.</p>
+        </div>
+        <CompanyConnections/>
+      </div>
+      <div className="origin-principles">
+        <article><HeartHandshake/><h3>Surgeon collaboration</h3><p>We start with the procedure and how the instrument needs to feel in the hand.</p></article>
+        <article><Lightbulb/><h3>Custom design</h3><p>Bring us a sketch, a reference instrument or a change you’d like to make.</p></article>
+        <article><ShieldCheck/><h3>Quality documentation</h3><p>Explore our published certificates and registrations.</p><Link to="/gallery#certificates">View documents <ArrowUpRight size={17}/></Link></article>
+      </div>
+      <div className="show-invite"><div><h2>Care for your instruments</h2><p>Explore sharpening, alignment and repair services.</p></div>
+        <Link className="folio-link" to="/services">Explore services <ArrowUpRight size={17}/></Link>
+      </div>
+    </section>
+  </main>;
 }
+
+

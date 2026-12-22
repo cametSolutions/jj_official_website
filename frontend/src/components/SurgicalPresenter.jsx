@@ -1,5 +1,5 @@
-import { useLayoutEffect, useRef } from 'react';
-import { m, useReducedMotion } from 'framer-motion';
+import { useEffect, useRef } from 'react';
+import { useReducedMotion } from 'framer-motion';
 
 function WalkingLeg({ back = false }) {
   return <g className={back ? 'profile-step profile-step-back' : 'profile-step'}>
@@ -17,44 +17,64 @@ function WalkingBody() {
   </>;
 }
 
-export default function SurgicalPresenter({ scope, cue }) {
+export default function SurgicalPresenter({ scope }) {
   const anchor = useRef(null);
   const reduced = useReducedMotion();
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (reduced) return;
     const slot = anchor.current;
     const travel = slot.firstElementChild;
     let frame = 0;
     function update() {
       frame = 0;
-      const dock = scope.current?.querySelector('.surgical-presenter-dock');
-      if (!dock) return;
+      const docks = [...scope.current.querySelectorAll('.guide-dock')];
       const from = slot.getBoundingClientRect();
-      const to = dock.getBoundingClientRect();
-      const x = to.left + to.width / 2 - from.left;
-      const y = to.top + to.height / 2 - from.top;
-      const start = Math.min(window.innerHeight * .68, from.top + window.scrollY - 24);
-      const distance = Math.max(1, y + start - window.innerHeight * .48);
-      const progress = Math.min(1, Math.max(0, (start - from.top) / distance));
-      // Reach the left lane early, then follow it down to the specialty list.
-      const lateral = Math.min(1, progress / .46);
-      const left = x * lateral * lateral * (3 - 2 * lateral);
-      const stride = Math.sin(progress * Math.PI * 16);
-      const gait = Math.min(1, progress * 12, (1 - progress) * 12);
-      const descent = y * progress - Math.abs(stride) * gait * 6;
-      travel.style.transform = `translate3d(${left}px, ${descent}px, 0) scale(${1 - .42 * progress})`;
-      travel.style.setProperty('--presenter-stride', `${stride * gait * 22}deg`);
-      travel.style.setProperty('--presenter-lean', `${(-5 + stride * 2) * gait}deg`);
-      slot.toggleAttribute('data-presenter-travelling', progress > 0);
+      const width = slot.querySelector("svg").clientWidth || 1;
+      const targets = [{ x: 0, y: 0, scale: 1, at: 0 }];
+      for (const dock of docks) {
+        const rect = dock.getBoundingClientRect();
+        const center = rect.top + rect.height / 2;
+        targets.push({
+          x: rect.left + rect.width / 2 - from.left,
+          y: center - from.top,
+          scale: rect.width / width,
+          at: Math.max(1, center + scrollY - innerHeight * .67),
+        });
+      }
+      const index = targets.findIndex(point => point.at > scrollY);
+      const next = targets[index < 0 ? targets.length - 1 : Math.max(1, index)];
+      const prev = targets[index < 0 ? targets.length - 1 : Math.max(0, index - 1)];
+      const start = Math.max(prev.at, next.at - Math.min(innerHeight * .56, (next.at - prev.at) * .85));
+      const t = Math.min(1, Math.max(0, (scrollY - start) / Math.max(1, next.at - start)));
+      const eased = t * t * (3 - 2 * t);
+      const mix = key => prev[key] + (next[key] - prev[key]) * eased;
+      const stride = Math.sin(t * Math.PI * 6);
+      const walking = Math.sin(t * Math.PI);
+      const first = prev.at === 0;
+      // For long gaps enter at the next chapter instead of crossing product cards.
+      const x = first ? mix('x') : next.x - 38 * (1 - eased);
+      const y = first ? mix('y') : next.y;
+      const waiting = !first && scrollY < start && index > 0;
+      const target = waiting ? prev : next;
+      const parked = index < 0 || waiting;
+      travel.style.transform = parked
+        ? `translate3d(${target.x}px,${target.y}px,0) scale(${target.scale})`
+        : `translate3d(${x}px,${y - Math.abs(stride) * walking * 6}px,0) scale(${mix('scale')})`;
+      travel.style.opacity = first || parked ? 1 : Math.min(1, t * 3);
+      travel.style.setProperty('--presenter-stride', `${stride * walking * 21}deg`);
+      slot.toggleAttribute('data-presenter-travelling', scrollY > 0);
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(update);
     }
+    const observer = new ResizeObserver(schedule);
+    if (scope.current) observer.observe(scope.current);
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
     schedule();
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
@@ -99,13 +119,10 @@ export default function SurgicalPresenter({ scope, cue }) {
             <path d="m28 201-1 5m5-4-1 6" stroke="#9a624c" strokeWidth="1" strokeLinecap="round"/>
           </g>
           <g className="performer-arm performer-arm-right">
-            <m.g key={cue} style={{ transformOrigin: '135px 143px' }} initial={{ rotate: 0 }}
-              animate={cue > 0 && !reduced ? { rotate: [0, -88, 0] } : { rotate: 0 }}
-              transition={{ duration: reduced ? 0 : .68, ease: 'easeInOut' }}>
               <path d="M135 137Q144 134 148 148L154 168L137 172L127 149Z" fill="url(#presenter-scrubs)"/>
               <path d="M151 166L138 170L143 193Q138 197 141 201L144 199L145 206Q147 214 154 209Q158 206 156 199Z" fill="url(#presenter-skin)"/>
               <path d="m152 201 1 5m-5-4 1 6" stroke="#9a624c" strokeWidth="1" strokeLinecap="round"/>
-            </m.g>
+            
           </g>
         </g>
         <path d="M75 108H105V128L90 144 75 128Z" fill="url(#presenter-skin)"/>
@@ -161,3 +178,7 @@ export default function SurgicalPresenter({ scope, cue }) {
     </div>
   </div>;
 }
+
+
+
+

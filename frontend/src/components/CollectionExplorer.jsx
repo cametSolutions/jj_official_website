@@ -12,7 +12,7 @@ const groups = [
   { slug: 'cardiac-surgery', model: 1, image: '/images/instrument-detail.jpg', position: '76% 32%' },
 ];
 
-export default function CollectionExplorer({ categories, onSelect }) {
+export default function CollectionExplorer({ categories }) {
   const [selection, setSelection] = useState(groups[0].slug);
   const options = useRef(null);
   const reduced = useReducedMotion();
@@ -45,13 +45,12 @@ export default function CollectionExplorer({ categories, onSelect }) {
     </div>
     <div className="collection-layout">
       <div className="collection-index">
-        <div className="surgical-presenter-dock" aria-hidden="true"/>
         <div className="collection-options" ref={options} role="group" aria-label="Select a surgical specialty">
           {collections.map((item, index) => <m.button key={item.slug} type="button" aria-pressed={item.slug === active.slug}
             initial={false} whileInView={reduced ? undefined : { opacity: [.65, 1], x: [-8, 0] }}
             viewport={{ once: true }} transition={{ duration: reduced ? 0 : .42, delay: reduced ? 0 : index * .026 }}
             whileHover={reduced ? undefined : { x: 3, rotateY: -3, transformPerspective: 500 }}
-            aria-controls="collection-preview" onClick={() => { setSelection(item.slug); onSelect(); }}>
+            aria-controls="collection-preview" onClick={() => setSelection(item.slug)}>
             {item.name}<ArrowRight size={17}/>
           </m.button>)}
         </div>
@@ -75,3 +74,4 @@ export default function CollectionExplorer({ categories, onSelect }) {
     </div>
   </section>;
 }
+

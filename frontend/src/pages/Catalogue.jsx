@@ -1,3 +1,6 @@
+import PageHero from '../components/PageHero';
+import InstrumentTurntable from '../components/InstrumentTurntable';
+import './catalogue.css';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, FileText, Heart, Search, ShoppingBag, SlidersHorizontal } from 'lucide-react';
@@ -38,20 +41,26 @@ export default function Catalogue({ onAdd, cartCount, onCart }) {
   const catalogUrl = categories.find(category => category.name === active)?.catalog;
 
   return <main className="inner-page catalogue-page">
-    <section className="catalogue-hero"><div className="wrap">
-      <h1>Instrument catalogue</h1>
-      <p>Search by instrument name or code, or browse by surgical specialty.</p>
-    </div></section>
+    <PageHero variant="range" label="The JJ collection" title="Instrument" accent="catalogue."
+      description="Explore the collection by specialty, instrument name or product code."
+      href="#instrument-list" action="Browse instruments">
+      <div className="range-display">
+        {['19726','19735','1330'].map(code => <div className="range-piece" key={code}>
+          <img src={'/images/jj-shop/' + code + '.jpg'} alt=""/>
+          <InstrumentTurntable product={{id: 'jj-shop-' + code}}/>
+        </div>)}
+      </div>
+    </PageHero>
     <div className="catalogue-toolbar"><div className="wrap">
       <Link className="button" ref={wishlist} to="/wishlist"><Heart size={17}/> Wishlist <span>{saved.length}</span></Link>
       <button className="button" ref={cart} type="button" onClick={onCart}><ShoppingBag size={17}/> Cart <span>{cartCount}</span></button>
     </div></div>
-    <section className="wrap catalogue-layout">
+    <section id="instrument-list" className="wrap catalogue-layout">
       <aside className="filter-panel">
         <div className="filter-title"><SlidersHorizontal size={16}/> Browse by specialty</div>
         <button className={isAll ? 'filter-option selected' : 'filter-option'} aria-pressed={isAll} onClick={() => setParams({})}>All instruments <span>{products.length}</span></button>
         {categories.map(category => <button key={category.slug} className={active === category.name ? 'filter-option selected' : 'filter-option'} aria-pressed={active === category.name} onClick={() => setParams({ category: category.name })}>{category.name}<span>›</span></button>)}
-        <div className="catalogue-help"><b>Need the complete range?</b><p>Open the local catalogue for product photographs, names, codes, and specifications.</p><a href={catalogUrl || "/catalogue#catalogue-library"} target={catalogUrl ? "_blank" : undefined} rel="noreferrer">{catalogUrl ? "View catalogue" : "View catalogue library"} <ArrowUpRight size={14}/></a></div>
+        <div className="catalogue-help"><b>Need the complete range?</b><p>Find product photos, item codes and specifications in our PDF catalogues.</p><a href={catalogUrl || "/catalogue#catalogue-library"} target={catalogUrl ? "_blank" : undefined} rel="noreferrer">{catalogUrl ? "View catalogue" : "View catalogue library"} <ArrowUpRight size={14}/></a></div>
       </aside>
       <div className="catalogue-results">
         <div className="results-head"><div><h2>{active}</h2><p>{shown.length} {shown.length === 1 ? 'instrument' : 'instruments'}</p></div><label className="search-box"><Search size={17}/><input ref={searchField} aria-label="Search instruments" value={search} onChange={event => setSearch(event.target.value)} placeholder="Search instruments…"/></label></div>
@@ -62,4 +71,5 @@ export default function Catalogue({ onAdd, cartCount, onCart }) {
     </section>
   </main>;
 }
+
 

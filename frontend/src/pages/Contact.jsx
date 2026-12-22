@@ -1,3 +1,4 @@
+import PageHero from '../components/PageHero';
 import { useState } from 'react';
 import { ArrowUpRight, Check, LoaderCircle, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { api } from '../store';
@@ -27,23 +28,11 @@ function resetPointer({ currentTarget }) {
 }
 
 function ContactHero() {
-  return <div className="jj-contact-hero-shell" onPointerMove={trackPointer} onPointerLeave={resetPointer}>
-    <div className="jj-contact-atmosphere" aria-hidden="true">
-      <div className="jj-contact-beam"/>
-      <div className="jj-contact-dust"/>
-      <svg className="jj-contact-forceps" viewBox="0 0 180 240">
-        <defs><linearGradient id="jj-contact-steel" x2="1" y2="1"><stop stopColor="var(--editorial-accent)"/><stop offset=".5" stopColor="var(--editorial-lavender)"/><stop offset="1" stopColor="var(--editorial-muted)"/></linearGradient></defs>
-        <path pathLength="1" d="M88 202Q46 129 38 29L47 17Q61 127 91 170Q120 122 133 17L142 29Q134 129 94 202L91 220Z"/>
-        <path pathLength="1" d="m48 52 9-2m-7 13 9-2m-7 13 9-2m62-24 8 2m-10 9 8 2m-10 9 8 2"/>
-      </svg>
-    </div>
-    <section className="contact-hero wrap" aria-labelledby="jj-contact-title">
-      <div>
-        <div className="eyebrow"><span className="eyebrow-line"/> WE’RE HERE TO HELP</div>
-        <h1 id="jj-contact-title"><span className="jj-contact-mask"><span>Let’s talk</span></span><span className="jj-contact-mask"><em>instruments.</em></span></h1>
-        <p>Product question, custom idea, or a simple hello — our team would love to hear from you.</p>
-        <div className="breadcrumbs">Home <span>/</span> Contact</div>
-      </div>
+  return <>
+    <PageHero variant="contact" label="Contact JJ" title="Let’s talk" accent="instruments."
+      description="Ask about a product, request a quote or tell us what you need for a custom instrument."
+      href="#enquiry" action="Send an enquiry"/>
+    <div className="wrap channel-strip">
       <div className="contact-info">
         {channels.map(({ icon: Icon, type, label, value, href }, index) => {
           const content = <><Icon className={type ? 'jj-contact-' + type : undefined} aria-hidden="true"/><span><small>{label}</small><b>{value}</b></span>{href && <ArrowUpRight className="jj-contact-arrow" aria-hidden="true"/>}</>;
@@ -53,8 +42,8 @@ function ContactHero() {
             : <div key={label} className="contact-location" style={style}>{content}</div>;
         })}
       </div>
-    </section>
-  </div>;
+    </div>
+  </>;
 }
 
 function Field({ label, name, as: Control = 'input', children, ...props }) {
@@ -99,8 +88,8 @@ export default function Contact() {
 
   return <main className="inner-page jj-contact">
     <ContactHero/>
-    <ContactWorldMap/>
-    <section className="wrap contact-form-section" data-reveal aria-labelledby="jj-contact-form-title">
+
+    <section id="enquiry" className="wrap contact-form-section" data-reveal aria-labelledby="jj-contact-form-title">
       <div data-reveal-item>
         <div className="section-kicker">A NOTE TO OUR TEAM</div>
         <h2 id="jj-contact-form-title"><span>How can we</span><br/><em>help you?</em></h2>
@@ -130,6 +119,8 @@ export default function Contact() {
         </form>}
       </div>
     </section>
+    <ContactWorldMap/>
     <div className="wrap jj-contact-ending" data-reveal><p data-reveal-item>Every instrument starts with a conversation.</p></div>
   </main>;
 }
+
